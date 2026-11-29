@@ -1,0 +1,16 @@
+[project]
+name = "hybrid-scam-detection"
+version = "0.1.0"
+description = "Гибридная система обнаружения мошеннических сообщений на основе классического машинного обучения и LLM"
+authors = [
+    { name = "Vladislav Shilov" }
+]
+requires-python = ">=3.12,<3.13"
+dependencies = []
+
+[tool.poetry]
+package-mode = true
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
