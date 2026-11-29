@@ -1,0 +1,131 @@
+class,category,n,feature,count,pct
+Non-scam,all,1834,url,416,22.682661
+Non-scam,all,1834,email,94,5.125409
+Non-scam,all,1834,phone,69,3.762268
+Non-scam,all,1834,money,780,42.529989
+Non-scam,all,1834,currency_symbol,781,42.584515
+Non-scam,all,1834,multiline,1833,99.945474
+Non-scam,all,1834,list_marker,442,24.100327
+Non-scam,all,1834,reporting_phrase,15,0.817884
+Non-scam,all,1834,placeholder,14,0.763359
+Non-scam,all,1834,html,0,0.000000
+Scam,all,1836,url,327,17.810458
+Scam,all,1836,email,235,12.799564
+Scam,all,1836,phone,783,42.647059
+Scam,all,1836,money,1099,59.858388
+Scam,all,1836,currency_symbol,1076,58.605664
+Scam,all,1836,multiline,1168,63.616558
+Scam,all,1836,list_marker,159,8.660131
+Scam,all,1836,reporting_phrase,48,2.614379
+Scam,all,1836,placeholder,36,1.960784
+Scam,all,1836,html,1,0.054466
+Scam,advance fee loan,269,url,37,13.754647
+Scam,advance fee loan,269,email,10,3.717472
+Scam,advance fee loan,269,phone,146,54.275093
+Scam,advance fee loan,269,money,141,52.416357
+Scam,advance fee loan,269,currency_symbol,142,52.788104
+Scam,advance fee loan,269,multiline,86,31.970260
+Scam,advance fee loan,269,list_marker,13,4.832714
+Scam,advance fee loan,269,reporting_phrase,2,0.743494
+Scam,advance fee loan,269,placeholder,7,2.602230
+Scam,advance fee loan,269,html,0,0.000000
+Non-scam,employment,899,url,236,26.251390
+Non-scam,employment,899,email,92,10.233593
+Non-scam,employment,899,phone,55,6.117909
+Non-scam,employment,899,money,762,84.760845
+Non-scam,employment,899,currency_symbol,745,82.869855
+Non-scam,employment,899,multiline,898,99.888765
+Non-scam,employment,899,list_marker,343,38.153504
+Non-scam,employment,899,reporting_phrase,1,0.111235
+Non-scam,employment,899,placeholder,0,0.000000
+Non-scam,employment,899,html,0,0.000000
+Scam,employment,566,url,130,22.968198
+Scam,employment,566,email,62,10.954064
+Scam,employment,566,phone,168,29.681979
+Scam,employment,566,money,335,59.187279
+Scam,employment,566,currency_symbol,333,58.833922
+Scam,employment,566,multiline,435,76.855124
+Scam,employment,566,list_marker,84,14.840989
+Scam,employment,566,reporting_phrase,21,3.710247
+Scam,employment,566,placeholder,8,1.413428
+Scam,employment,566,html,0,0.000000
+Non-scam,imposter,9,url,7,77.777778
+Non-scam,imposter,9,email,0,0.000000
+Non-scam,imposter,9,phone,5,55.555556
+Non-scam,imposter,9,money,2,22.222222
+Non-scam,imposter,9,currency_symbol,2,22.222222
+Non-scam,imposter,9,multiline,9,100.000000
+Non-scam,imposter,9,list_marker,5,55.555556
+Non-scam,imposter,9,reporting_phrase,0,0.000000
+Non-scam,imposter,9,placeholder,6,66.666667
+Non-scam,imposter,9,html,0,0.000000
+Scam,imposter,293,url,71,24.232082
+Scam,imposter,293,email,60,20.477816
+Scam,imposter,293,phone,107,36.518771
+Scam,imposter,293,money,130,44.368601
+Scam,imposter,293,currency_symbol,129,44.027304
+Scam,imposter,293,multiline,209,71.331058
+Scam,imposter,293,list_marker,28,9.556314
+Scam,imposter,293,reporting_phrase,17,5.802048
+Scam,imposter,293,placeholder,9,3.071672
+Scam,imposter,293,html,0,0.000000
+Non-scam,investment,6,url,3,50.000000
+Non-scam,investment,6,email,0,0.000000
+Non-scam,investment,6,phone,3,50.000000
+Non-scam,investment,6,money,4,66.666667
+Non-scam,investment,6,currency_symbol,4,66.666667
+Non-scam,investment,6,multiline,6,100.000000
+Non-scam,investment,6,list_marker,1,16.666667
+Non-scam,investment,6,reporting_phrase,0,0.000000
+Non-scam,investment,6,placeholder,0,0.000000
+Non-scam,investment,6,html,0,0.000000
+Scam,investment,39,url,4,10.256410
+Scam,investment,39,email,10,25.641026
+Scam,investment,39,phone,6,15.384615
+Scam,investment,39,money,25,64.102564
+Scam,investment,39,currency_symbol,25,64.102564
+Scam,investment,39,multiline,28,71.794872
+Scam,investment,39,list_marker,3,7.692308
+Scam,investment,39,reporting_phrase,1,2.564103
+Scam,investment,39,placeholder,0,0.000000
+Scam,investment,39,html,0,0.000000
+Non-scam,lottery,12,url,0,0.000000
+Non-scam,lottery,12,email,0,0.000000
+Non-scam,lottery,12,phone,0,0.000000
+Non-scam,lottery,12,money,11,91.666667
+Non-scam,lottery,12,currency_symbol,11,91.666667
+Non-scam,lottery,12,multiline,12,100.000000
+Non-scam,lottery,12,list_marker,0,0.000000
+Non-scam,lottery,12,reporting_phrase,0,0.000000
+Non-scam,lottery,12,placeholder,0,0.000000
+Non-scam,lottery,12,html,0,0.000000
+Scam,lottery,364,url,63,17.307692
+Scam,lottery,364,email,30,8.241758
+Scam,lottery,364,phone,175,48.076923
+Scam,lottery,364,money,255,70.054945
+Scam,lottery,364,currency_symbol,254,69.780220
+Scam,lottery,364,multiline,173,47.527473
+Scam,lottery,364,list_marker,10,2.747253
+Scam,lottery,364,reporting_phrase,2,0.549451
+Scam,lottery,364,placeholder,5,1.373626
+Scam,lottery,364,html,1,0.274725
+Non-scam,tech support,908,url,170,18.722467
+Non-scam,tech support,908,email,2,0.220264
+Non-scam,tech support,908,phone,6,0.660793
+Non-scam,tech support,908,money,1,0.110132
+Non-scam,tech support,908,currency_symbol,19,2.092511
+Non-scam,tech support,908,multiline,908,100.000000
+Non-scam,tech support,908,list_marker,93,10.242291
+Non-scam,tech support,908,reporting_phrase,14,1.541850
+Non-scam,tech support,908,placeholder,8,0.881057
+Non-scam,tech support,908,html,0,0.000000
+Scam,tech support,305,url,22,7.213115
+Scam,tech support,305,email,63,20.655738
+Scam,tech support,305,phone,181,59.344262
+Scam,tech support,305,money,213,69.836066
+Scam,tech support,305,currency_symbol,193,63.278689
+Scam,tech support,305,multiline,237,77.704918
+Scam,tech support,305,list_marker,21,6.885246
+Scam,tech support,305,reporting_phrase,5,1.639344
+Scam,tech support,305,placeholder,7,2.295082
+Scam,tech support,305,html,0,0.000000

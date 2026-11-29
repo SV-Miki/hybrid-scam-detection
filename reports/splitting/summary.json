@@ -1,0 +1,378 @@
+{
+  "dataset_id": "Shouninger/ScamBench",
+  "revision": "48c8cb284a7f454644f4006103587da13c05a2ed",
+  "prepared_manifest_sha256": "c764d0156557106c0d741b3768764d65d691f184803a40b3bbada12c7f63f139",
+  "algorithm_version": "1",
+  "random_seed": 42,
+  "grouping_parameters": {
+    "threshold": 0.7,
+    "inclusive": true,
+    "metric": "exact binary character n-gram Jaccard",
+    "ngram_length": 5,
+    "normalization": "diagnostic_key",
+    "component_rule": "connected components with alias and rewrite links"
+  },
+  "splitting_parameters": {
+    "method": "seeded shuffled-order greedy stratification with class coverage",
+    "fractions": {
+      "train": 0.7,
+      "validation": 0.15,
+      "test": 0.15
+    },
+    "candidates": 32,
+    "objective": "weighted squared deviations of allocated shares from target shares, summed over splits; each feature divided by its global count before squaring",
+    "weights": {
+      "size": 4,
+      "per_class": 2,
+      "class_category_family_total": 1
+    },
+    "class_coverage": "seed each split with small groups covering both classes",
+    "ties": "seeded shuffle for equal seed sizes; split order; lowest candidate index"
+  },
+  "selected_candidate": 5,
+  "candidate_score": 0.0010525430961894795,
+  "grouping": {
+    "pairs": 603,
+    "pairs_by_type": {
+      "original_original": 603,
+      "original_rewrite": 0,
+      "rewrite_rewrite": 0
+    },
+    "pairs_involving_removed_original": 7,
+    "canonical_edges": 596,
+    "edges_added_by_rewrites": 0,
+    "groups": 3397,
+    "singleton_groups": 3238,
+    "multi_groups": 159,
+    "members_in_multi_groups": 412,
+    "largest_group": 21,
+    "largest_group_by_target": {
+      "0": 21
+    },
+    "largest_group_by_category": {
+      "employment": 21
+    },
+    "size_distribution": {
+      "1": 3238,
+      "2": 122,
+      "3": 22,
+      "4": 6,
+      "5": 3,
+      "6": 1,
+      "7": 1,
+      "8": 1,
+      "9": 1,
+      "12": 1,
+      "21": 1
+    },
+    "mixed_target_groups": 0,
+    "mixed_category_groups": 7
+  },
+  "splits": {
+    "train": {
+      "messages": 2555,
+      "share": 0.7,
+      "target_share": 0.7,
+      "deviation_percentage_points": 0.0,
+      "groups": 2370,
+      "singleton_groups": 2261,
+      "multi_groups": 109,
+      "largest_group": 21,
+      "by_class": {
+        "Non-scam": 1271,
+        "Scam": 1284
+      }
+    },
+    "validation": {
+      "messages": 548,
+      "share": 0.15013698630136987,
+      "target_share": 0.15,
+      "deviation_percentage_points": 0.01369863013698791,
+      "groups": 514,
+      "singleton_groups": 486,
+      "multi_groups": 28,
+      "largest_group": 4,
+      "by_class": {
+        "Non-scam": 272,
+        "Scam": 276
+      }
+    },
+    "test": {
+      "messages": 547,
+      "share": 0.14986301369863014,
+      "target_share": 0.15,
+      "deviation_percentage_points": -0.013698630136985135,
+      "groups": 513,
+      "singleton_groups": 491,
+      "multi_groups": 22,
+      "largest_group": 7,
+      "by_class": {
+        "Non-scam": 272,
+        "Scam": 275
+      }
+    }
+  },
+  "class_category": [
+    {
+      "class": "Non-scam",
+      "category": "advance fee loan",
+      "total_messages": 0,
+      "independent_groups": 0,
+      "by_split": {
+        "train": {
+          "messages": 0,
+          "groups": 0
+        },
+        "validation": {
+          "messages": 0,
+          "groups": 0
+        },
+        "test": {
+          "messages": 0,
+          "groups": 0
+        }
+      }
+    },
+    {
+      "class": "Non-scam",
+      "category": "employment",
+      "total_messages": 886,
+      "independent_groups": 779,
+      "by_split": {
+        "train": {
+          "messages": 621,
+          "groups": 535
+        },
+        "validation": {
+          "messages": 133,
+          "groups": 125
+        },
+        "test": {
+          "messages": 132,
+          "groups": 119
+        }
+      }
+    },
+    {
+      "class": "Non-scam",
+      "category": "imposter",
+      "total_messages": 9,
+      "independent_groups": 9,
+      "by_split": {
+        "train": {
+          "messages": 6,
+          "groups": 6
+        },
+        "validation": {
+          "messages": 1,
+          "groups": 1
+        },
+        "test": {
+          "messages": 2,
+          "groups": 2
+        }
+      }
+    },
+    {
+      "class": "Non-scam",
+      "category": "investment",
+      "total_messages": 6,
+      "independent_groups": 6,
+      "by_split": {
+        "train": {
+          "messages": 4,
+          "groups": 4
+        },
+        "validation": {
+          "messages": 1,
+          "groups": 1
+        },
+        "test": {
+          "messages": 1,
+          "groups": 1
+        }
+      }
+    },
+    {
+      "class": "Non-scam",
+      "category": "lottery",
+      "total_messages": 12,
+      "independent_groups": 12,
+      "by_split": {
+        "train": {
+          "messages": 8,
+          "groups": 8
+        },
+        "validation": {
+          "messages": 2,
+          "groups": 2
+        },
+        "test": {
+          "messages": 2,
+          "groups": 2
+        }
+      }
+    },
+    {
+      "class": "Non-scam",
+      "category": "tech support",
+      "total_messages": 902,
+      "independent_groups": 826,
+      "by_split": {
+        "train": {
+          "messages": 632,
+          "groups": 578
+        },
+        "validation": {
+          "messages": 135,
+          "groups": 123
+        },
+        "test": {
+          "messages": 135,
+          "groups": 125
+        }
+      }
+    },
+    {
+      "class": "Scam",
+      "category": "advance fee loan",
+      "total_messages": 269,
+      "independent_groups": 258,
+      "by_split": {
+        "train": {
+          "messages": 189,
+          "groups": 180
+        },
+        "validation": {
+          "messages": 40,
+          "groups": 39
+        },
+        "test": {
+          "messages": 40,
+          "groups": 39
+        }
+      }
+    },
+    {
+      "class": "Scam",
+      "category": "employment",
+      "total_messages": 566,
+      "independent_groups": 522,
+      "by_split": {
+        "train": {
+          "messages": 396,
+          "groups": 369
+        },
+        "validation": {
+          "messages": 85,
+          "groups": 74
+        },
+        "test": {
+          "messages": 85,
+          "groups": 79
+        }
+      }
+    },
+    {
+      "class": "Scam",
+      "category": "imposter",
+      "total_messages": 293,
+      "independent_groups": 289,
+      "by_split": {
+        "train": {
+          "messages": 205,
+          "groups": 202
+        },
+        "validation": {
+          "messages": 44,
+          "groups": 44
+        },
+        "test": {
+          "messages": 44,
+          "groups": 43
+        }
+      }
+    },
+    {
+      "class": "Scam",
+      "category": "investment",
+      "total_messages": 38,
+      "independent_groups": 38,
+      "by_split": {
+        "train": {
+          "messages": 26,
+          "groups": 26
+        },
+        "validation": {
+          "messages": 6,
+          "groups": 6
+        },
+        "test": {
+          "messages": 6,
+          "groups": 6
+        }
+      }
+    },
+    {
+      "class": "Scam",
+      "category": "lottery",
+      "total_messages": 364,
+      "independent_groups": 362,
+      "by_split": {
+        "train": {
+          "messages": 255,
+          "groups": 253
+        },
+        "validation": {
+          "messages": 55,
+          "groups": 55
+        },
+        "test": {
+          "messages": 54,
+          "groups": 54
+        }
+      }
+    },
+    {
+      "class": "Scam",
+      "category": "tech support",
+      "total_messages": 305,
+      "independent_groups": 303,
+      "by_split": {
+        "train": {
+          "messages": 213,
+          "groups": 212
+        },
+        "validation": {
+          "messages": 46,
+          "groups": 46
+        },
+        "test": {
+          "messages": 46,
+          "groups": 45
+        }
+      }
+    }
+  ],
+  "assignment_counts": {
+    "originals": 3670,
+    "removed_duplicates": 20,
+    "rewrites": 1836,
+    "unassigned": 0
+  },
+  "test_rewrites": 275,
+  "leakage_checks": {
+    "repeated_message_ids": 0,
+    "cross_split_group_ids": 0,
+    "invalid_canonical_rows": 0,
+    "exact_text_keys_across_splits": 0,
+    "normalized_text_keys_across_splits": 0,
+    "jaccard_pairs_checked": 603,
+    "cross_split_jaccard_pairs": 0,
+    "cross_group_jaccard_pairs": 0,
+    "invalid_source_or_rewrite_assignments": 0,
+    "invalid_test_rewrite_links": 0,
+    "duplicate_test_rewrite_originals": 0
+  },
+  "limitation": "Лексическая группировка не гарантирует обнаружение всех семантических связей."
+}

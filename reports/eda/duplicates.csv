@@ -1,0 +1,16 @@
+mode,scope,groups,rows,extra_rows,class
+exact,all,13,29,16,
+exact,cross_class,0,0,0,
+exact,cross_category,0,0,0,
+exact,within_class,13,29,16,Non-scam
+exact,within_class,0,0,0,Scam
+normalized,all,17,37,20,
+normalized,cross_class,0,0,0,
+normalized,cross_category,1,2,1,
+normalized,within_class,16,35,19,Non-scam
+normalized,within_class,1,2,1,Scam
+opening_five_words,all,271,839,568,
+opening_five_words,cross_class,0,0,0,
+opening_five_words,cross_category,12,40,28,
+opening_five_words,within_class,195,646,451,Non-scam
+opening_five_words,within_class,76,193,117,Scam

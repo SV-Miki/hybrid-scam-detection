@@ -1,0 +1,2547 @@
+{
+  "dataset_id": "Shouninger/ScamBench",
+  "revision": "48c8cb284a7f454644f4006103587da13c05a2ed",
+  "file_count": 11,
+  "field_roles": {
+    "description": "Оригинальный текст, доступный модели при предсказании.",
+    "rewrite_description": "Парная версия сообщения для отдельной оценки устойчивости.",
+    "annotation": "Служебная разметка стратегий убеждения, флагов и серьёзности.",
+    "category": "Категория сообщения для диагностики и оценки по подгруппам.",
+    "dollars_lost": "Заявленная денежная потеря, метаданные о последствиях.",
+    "location": "Географические метаданные записи.",
+    "date_reported": "Дата и время регистрации записи.",
+    "business_name_used": "Название организации, указанное в записи."
+  },
+  "rows": 3670,
+  "fully_empty_rows": 0,
+  "descriptions": {
+    "missing": 0,
+    "whitespace_only": 0,
+    "nonempty": 3670
+  },
+  "files": [
+    {
+      "file": "Non-scam/Employment.csv",
+      "class": "Non-scam",
+      "target": 0,
+      "rows": 899,
+      "column_count": 2,
+      "fully_empty_rows": 0,
+      "columns": [
+        {
+          "name": "description",
+          "dtype": "string",
+          "observed_type": "text",
+          "missing": 0,
+          "whitespace_only": 0,
+          "nonempty": 899
+        },
+        {
+          "name": "category",
+          "dtype": "string",
+          "observed_type": "categorical",
+          "missing": 0,
+          "whitespace_only": 0,
+          "nonempty": 899
+        }
+      ],
+      "category_check": {
+        "column_present": true,
+        "filename_category": "employment",
+        "missing_or_blank": 0,
+        "unrecognized": 0,
+        "mismatched": 0
+      },
+      "annotation_check": null
+    },
+    {
+      "file": "Non-scam/Imposter.csv",
+      "class": "Non-scam",
+      "target": 0,
+      "rows": 9,
+      "column_count": 2,
+      "fully_empty_rows": 0,
+      "columns": [
+        {
+          "name": "description",
+          "dtype": "string",
+          "observed_type": "text",
+          "missing": 0,
+          "whitespace_only": 0,
+          "nonempty": 9
+        },
+        {
+          "name": "category",
+          "dtype": "string",
+          "observed_type": "categorical",
+          "missing": 0,
+          "whitespace_only": 0,
+          "nonempty": 9
+        }
+      ],
+      "category_check": {
+        "column_present": true,
+        "filename_category": "imposter",
+        "missing_or_blank": 0,
+        "unrecognized": 0,
+        "mismatched": 0
+      },
+      "annotation_check": null
+    },
+    {
+      "file": "Non-scam/Investment.csv",
+      "class": "Non-scam",
+      "target": 0,
+      "rows": 6,
+      "column_count": 2,
+      "fully_empty_rows": 0,
+      "columns": [
+        {
+          "name": "description",
+          "dtype": "string",
+          "observed_type": "text",
+          "missing": 0,
+          "whitespace_only": 0,
+          "nonempty": 6
+        },
+        {
+          "name": "category",
+          "dtype": "string",
+          "observed_type": "categorical",
+          "missing": 0,
+          "whitespace_only": 0,
+          "nonempty": 6
+        }
+      ],
+      "category_check": {
+        "column_present": true,
+        "filename_category": "investment",
+        "missing_or_blank": 0,
+        "unrecognized": 0,
+        "mismatched": 0
+      },
+      "annotation_check": null
+    },
+    {
+      "file": "Non-scam/Lottery.csv",
+      "class": "Non-scam",
+      "target": 0,
+      "rows": 12,
+      "column_count": 2,
+      "fully_empty_rows": 0,
+      "columns": [
+        {
+          "name": "description",
+          "dtype": "string",
+          "observed_type": "text",
+          "missing": 0,
+          "whitespace_only": 0,
+          "nonempty": 12
+        },
+        {
+          "name": "category",
+          "dtype": "string",
+          "observed_type": "categorical",
+          "missing": 0,
+          "whitespace_only": 0,
+          "nonempty": 12
+        }
+      ],
+      "category_check": {
+        "column_present": true,
+        "filename_category": "lottery",
+        "missing_or_blank": 0,
+        "unrecognized": 0,
+        "mismatched": 0
+      },
+      "annotation_check": null
+    },
+    {
+      "file": "Non-scam/Tech_support.csv",
+      "class": "Non-scam",
+      "target": 0,
+      "rows": 908,
+      "column_count": 2,
+      "fully_empty_rows": 0,
+      "columns": [
+        {
+          "name": "description",
+          "dtype": "string",
+          "observed_type": "text",
+          "missing": 0,
+          "whitespace_only": 0,
+          "nonempty": 908
+        },
+        {
+          "name": "category",
+          "dtype": "string",
+          "observed_type": "categorical",
+          "missing": 0,
+          "whitespace_only": 0,
+          "nonempty": 908
+        }
+      ],
+      "category_check": {
+        "column_present": true,
+        "filename_category": "tech support",
+        "missing_or_blank": 0,
+        "unrecognized": 0,
+        "mismatched": 0
+      },
+      "annotation_check": null
+    },
+    {
+      "file": "Scam/Advance_loan_fee.csv",
+      "class": "Scam",
+      "target": 1,
+      "rows": 269,
+      "column_count": 8,
+      "fully_empty_rows": 0,
+      "columns": [
+        {
+          "name": "description",
+          "dtype": "string",
+          "observed_type": "text",
+          "missing": 0,
+          "whitespace_only": 0,
+          "nonempty": 269
+        },
+        {
+          "name": "rewrite_description",
+          "dtype": "string",
+          "observed_type": "text",
+          "missing": 0,
+          "whitespace_only": 0,
+          "nonempty": 269
+        },
+        {
+          "name": "dollars_lost",
+          "dtype": "string",
+          "observed_type": "numeric",
+          "missing": 0,
+          "whitespace_only": 0,
+          "nonempty": 269
+        },
+        {
+          "name": "location",
+          "dtype": "string",
+          "observed_type": "text",
+          "missing": 0,
+          "whitespace_only": 0,
+          "nonempty": 269
+        },
+        {
+          "name": "date_reported",
+          "dtype": "string",
+          "observed_type": "datetime",
+          "missing": 0,
+          "whitespace_only": 0,
+          "nonempty": 269
+        },
+        {
+          "name": "business_name_used",
+          "dtype": "string",
+          "observed_type": "text",
+          "missing": 44,
+          "whitespace_only": 0,
+          "nonempty": 225
+        },
+        {
+          "name": "annotation",
+          "dtype": "string",
+          "observed_type": "serialized_annotation",
+          "missing": 0,
+          "whitespace_only": 0,
+          "nonempty": 269
+        },
+        {
+          "name": "category",
+          "dtype": "string",
+          "observed_type": "categorical",
+          "missing": 0,
+          "whitespace_only": 0,
+          "nonempty": 269
+        }
+      ],
+      "category_check": {
+        "column_present": true,
+        "filename_category": "advance fee loan",
+        "missing_or_blank": 0,
+        "unrecognized": 0,
+        "mismatched": 0
+      },
+      "annotation_check": {
+        "expected_structure": 269,
+        "other_valid_json": 0,
+        "invalid_json": 0
+      }
+    },
+    {
+      "file": "Scam/Employment.csv",
+      "class": "Scam",
+      "target": 1,
+      "rows": 566,
+      "column_count": 8,
+      "fully_empty_rows": 0,
+      "columns": [
+        {
+          "name": "description",
+          "dtype": "string",
+          "observed_type": "text",
+          "missing": 0,
+          "whitespace_only": 0,
+          "nonempty": 566
+        },
+        {
+          "name": "rewrite_description",
+          "dtype": "string",
+          "observed_type": "text",
+          "missing": 0,
+          "whitespace_only": 0,
+          "nonempty": 566
+        },
+        {
+          "name": "dollars_lost",
+          "dtype": "string",
+          "observed_type": "numeric",
+          "missing": 0,
+          "whitespace_only": 0,
+          "nonempty": 566
+        },
+        {
+          "name": "location",
+          "dtype": "string",
+          "observed_type": "text",
+          "missing": 0,
+          "whitespace_only": 0,
+          "nonempty": 566
+        },
+        {
+          "name": "date_reported",
+          "dtype": "string",
+          "observed_type": "datetime",
+          "missing": 0,
+          "whitespace_only": 0,
+          "nonempty": 566
+        },
+        {
+          "name": "business_name_used",
+          "dtype": "string",
+          "observed_type": "text",
+          "missing": 60,
+          "whitespace_only": 0,
+          "nonempty": 506
+        },
+        {
+          "name": "annotation",
+          "dtype": "string",
+          "observed_type": "serialized_annotation",
+          "missing": 0,
+          "whitespace_only": 0,
+          "nonempty": 566
+        },
+        {
+          "name": "category",
+          "dtype": "string",
+          "observed_type": "categorical",
+          "missing": 0,
+          "whitespace_only": 0,
+          "nonempty": 566
+        }
+      ],
+      "category_check": {
+        "column_present": true,
+        "filename_category": "employment",
+        "missing_or_blank": 0,
+        "unrecognized": 0,
+        "mismatched": 0
+      },
+      "annotation_check": {
+        "expected_structure": 565,
+        "other_valid_json": 0,
+        "invalid_json": 1
+      }
+    },
+    {
+      "file": "Scam/Imposter.csv",
+      "class": "Scam",
+      "target": 1,
+      "rows": 293,
+      "column_count": 8,
+      "fully_empty_rows": 0,
+      "columns": [
+        {
+          "name": "description",
+          "dtype": "string",
+          "observed_type": "text",
+          "missing": 0,
+          "whitespace_only": 0,
+          "nonempty": 293
+        },
+        {
+          "name": "rewrite_description",
+          "dtype": "string",
+          "observed_type": "text",
+          "missing": 0,
+          "whitespace_only": 0,
+          "nonempty": 293
+        },
+        {
+          "name": "dollars_lost",
+          "dtype": "string",
+          "observed_type": "numeric",
+          "missing": 0,
+          "whitespace_only": 0,
+          "nonempty": 293
+        },
+        {
+          "name": "location",
+          "dtype": "string",
+          "observed_type": "text",
+          "missing": 0,
+          "whitespace_only": 0,
+          "nonempty": 293
+        },
+        {
+          "name": "date_reported",
+          "dtype": "string",
+          "observed_type": "datetime",
+          "missing": 0,
+          "whitespace_only": 0,
+          "nonempty": 293
+        },
+        {
+          "name": "business_name_used",
+          "dtype": "string",
+          "observed_type": "text",
+          "missing": 58,
+          "whitespace_only": 0,
+          "nonempty": 235
+        },
+        {
+          "name": "annotation",
+          "dtype": "string",
+          "observed_type": "serialized_annotation",
+          "missing": 0,
+          "whitespace_only": 0,
+          "nonempty": 293
+        },
+        {
+          "name": "category",
+          "dtype": "string",
+          "observed_type": "categorical",
+          "missing": 0,
+          "whitespace_only": 0,
+          "nonempty": 293
+        }
+      ],
+      "category_check": {
+        "column_present": true,
+        "filename_category": "imposter",
+        "missing_or_blank": 0,
+        "unrecognized": 0,
+        "mismatched": 0
+      },
+      "annotation_check": {
+        "expected_structure": 293,
+        "other_valid_json": 0,
+        "invalid_json": 0
+      }
+    },
+    {
+      "file": "Scam/Investment.csv",
+      "class": "Scam",
+      "target": 1,
+      "rows": 39,
+      "column_count": 8,
+      "fully_empty_rows": 0,
+      "columns": [
+        {
+          "name": "description",
+          "dtype": "string",
+          "observed_type": "text",
+          "missing": 0,
+          "whitespace_only": 0,
+          "nonempty": 39
+        },
+        {
+          "name": "rewrite_description",
+          "dtype": "string",
+          "observed_type": "text",
+          "missing": 0,
+          "whitespace_only": 0,
+          "nonempty": 39
+        },
+        {
+          "name": "dollars_lost",
+          "dtype": "string",
+          "observed_type": "numeric",
+          "missing": 0,
+          "whitespace_only": 0,
+          "nonempty": 39
+        },
+        {
+          "name": "location",
+          "dtype": "string",
+          "observed_type": "text",
+          "missing": 0,
+          "whitespace_only": 0,
+          "nonempty": 39
+        },
+        {
+          "name": "date_reported",
+          "dtype": "string",
+          "observed_type": "datetime",
+          "missing": 0,
+          "whitespace_only": 0,
+          "nonempty": 39
+        },
+        {
+          "name": "business_name_used",
+          "dtype": "string",
+          "observed_type": "text",
+          "missing": 3,
+          "whitespace_only": 0,
+          "nonempty": 36
+        },
+        {
+          "name": "annotation",
+          "dtype": "string",
+          "observed_type": "serialized_annotation",
+          "missing": 0,
+          "whitespace_only": 0,
+          "nonempty": 39
+        },
+        {
+          "name": "category",
+          "dtype": "string",
+          "observed_type": "categorical",
+          "missing": 0,
+          "whitespace_only": 0,
+          "nonempty": 39
+        }
+      ],
+      "category_check": {
+        "column_present": true,
+        "filename_category": "investment",
+        "missing_or_blank": 0,
+        "unrecognized": 0,
+        "mismatched": 0
+      },
+      "annotation_check": {
+        "expected_structure": 39,
+        "other_valid_json": 0,
+        "invalid_json": 0
+      }
+    },
+    {
+      "file": "Scam/Lottery.csv",
+      "class": "Scam",
+      "target": 1,
+      "rows": 364,
+      "column_count": 8,
+      "fully_empty_rows": 0,
+      "columns": [
+        {
+          "name": "description",
+          "dtype": "string",
+          "observed_type": "text",
+          "missing": 0,
+          "whitespace_only": 0,
+          "nonempty": 364
+        },
+        {
+          "name": "rewrite_description",
+          "dtype": "string",
+          "observed_type": "text",
+          "missing": 0,
+          "whitespace_only": 0,
+          "nonempty": 364
+        },
+        {
+          "name": "dollars_lost",
+          "dtype": "string",
+          "observed_type": "numeric",
+          "missing": 0,
+          "whitespace_only": 0,
+          "nonempty": 364
+        },
+        {
+          "name": "location",
+          "dtype": "string",
+          "observed_type": "text",
+          "missing": 0,
+          "whitespace_only": 0,
+          "nonempty": 364
+        },
+        {
+          "name": "date_reported",
+          "dtype": "string",
+          "observed_type": "datetime",
+          "missing": 0,
+          "whitespace_only": 0,
+          "nonempty": 364
+        },
+        {
+          "name": "business_name_used",
+          "dtype": "string",
+          "observed_type": "text",
+          "missing": 89,
+          "whitespace_only": 0,
+          "nonempty": 275
+        },
+        {
+          "name": "annotation",
+          "dtype": "string",
+          "observed_type": "serialized_annotation",
+          "missing": 0,
+          "whitespace_only": 0,
+          "nonempty": 364
+        },
+        {
+          "name": "category",
+          "dtype": "string",
+          "observed_type": "categorical",
+          "missing": 0,
+          "whitespace_only": 0,
+          "nonempty": 364
+        }
+      ],
+      "category_check": {
+        "column_present": true,
+        "filename_category": "lottery",
+        "missing_or_blank": 0,
+        "unrecognized": 0,
+        "mismatched": 0
+      },
+      "annotation_check": {
+        "expected_structure": 354,
+        "other_valid_json": 0,
+        "invalid_json": 10
+      }
+    },
+    {
+      "file": "Scam/Tech_support.csv",
+      "class": "Scam",
+      "target": 1,
+      "rows": 305,
+      "column_count": 8,
+      "fully_empty_rows": 0,
+      "columns": [
+        {
+          "name": "description",
+          "dtype": "string",
+          "observed_type": "text",
+          "missing": 0,
+          "whitespace_only": 0,
+          "nonempty": 305
+        },
+        {
+          "name": "rewrite_description",
+          "dtype": "string",
+          "observed_type": "text",
+          "missing": 0,
+          "whitespace_only": 0,
+          "nonempty": 305
+        },
+        {
+          "name": "dollars_lost",
+          "dtype": "string",
+          "observed_type": "numeric",
+          "missing": 0,
+          "whitespace_only": 0,
+          "nonempty": 305
+        },
+        {
+          "name": "location",
+          "dtype": "string",
+          "observed_type": "text",
+          "missing": 0,
+          "whitespace_only": 0,
+          "nonempty": 305
+        },
+        {
+          "name": "date_reported",
+          "dtype": "string",
+          "observed_type": "datetime",
+          "missing": 0,
+          "whitespace_only": 0,
+          "nonempty": 305
+        },
+        {
+          "name": "business_name_used",
+          "dtype": "string",
+          "observed_type": "text",
+          "missing": 36,
+          "whitespace_only": 0,
+          "nonempty": 269
+        },
+        {
+          "name": "annotation",
+          "dtype": "string",
+          "observed_type": "serialized_annotation",
+          "missing": 0,
+          "whitespace_only": 0,
+          "nonempty": 305
+        },
+        {
+          "name": "category",
+          "dtype": "string",
+          "observed_type": "categorical",
+          "missing": 0,
+          "whitespace_only": 0,
+          "nonempty": 305
+        }
+      ],
+      "category_check": {
+        "column_present": true,
+        "filename_category": "tech support",
+        "missing_or_blank": 0,
+        "unrecognized": 0,
+        "mismatched": 0
+      },
+      "annotation_check": {
+        "expected_structure": 302,
+        "other_valid_json": 0,
+        "invalid_json": 3
+      }
+    }
+  ],
+  "classes": [
+    {
+      "class": "Non-scam",
+      "target": 0,
+      "rows": 1834,
+      "originals": 1834,
+      "share_pct": 49.97275204359673,
+      "descriptions": {
+        "missing": 0,
+        "whitespace_only": 0,
+        "nonempty": 1834
+      }
+    },
+    {
+      "class": "Scam",
+      "target": 1,
+      "rows": 1836,
+      "originals": 1836,
+      "share_pct": 50.02724795640327,
+      "descriptions": {
+        "missing": 0,
+        "whitespace_only": 0,
+        "nonempty": 1836
+      }
+    }
+  ],
+  "categories": [
+    {
+      "category": "advance fee loan",
+      "rows": {
+        "Non-scam": 0,
+        "Scam": 269
+      },
+      "originals": {
+        "Non-scam": 0,
+        "Scam": 269
+      }
+    },
+    {
+      "category": "employment",
+      "rows": {
+        "Non-scam": 899,
+        "Scam": 566
+      },
+      "originals": {
+        "Non-scam": 899,
+        "Scam": 566
+      }
+    },
+    {
+      "category": "imposter",
+      "rows": {
+        "Non-scam": 9,
+        "Scam": 293
+      },
+      "originals": {
+        "Non-scam": 9,
+        "Scam": 293
+      }
+    },
+    {
+      "category": "investment",
+      "rows": {
+        "Non-scam": 6,
+        "Scam": 39
+      },
+      "originals": {
+        "Non-scam": 6,
+        "Scam": 39
+      }
+    },
+    {
+      "category": "lottery",
+      "rows": {
+        "Non-scam": 12,
+        "Scam": 364
+      },
+      "originals": {
+        "Non-scam": 12,
+        "Scam": 364
+      }
+    },
+    {
+      "category": "tech support",
+      "rows": {
+        "Non-scam": 908,
+        "Scam": 305
+      },
+      "originals": {
+        "Non-scam": 908,
+        "Scam": 305
+      }
+    }
+  ],
+  "single_class_categories": [
+    "advance fee loan"
+  ],
+  "duplicates": {
+    "exact": {
+      "all": {
+        "groups": 13,
+        "rows": 29,
+        "extra_rows": 16
+      },
+      "within_class": {
+        "Non-scam": {
+          "groups": 13,
+          "rows": 29,
+          "extra_rows": 16
+        },
+        "Scam": {
+          "groups": 0,
+          "rows": 0,
+          "extra_rows": 0
+        }
+      },
+      "cross_class": {
+        "groups": 0,
+        "rows": 0,
+        "extra_rows": 0
+      },
+      "cross_category": {
+        "groups": 0,
+        "rows": 0,
+        "extra_rows": 0
+      }
+    },
+    "normalized": {
+      "all": {
+        "groups": 17,
+        "rows": 37,
+        "extra_rows": 20
+      },
+      "within_class": {
+        "Non-scam": {
+          "groups": 16,
+          "rows": 35,
+          "extra_rows": 19
+        },
+        "Scam": {
+          "groups": 1,
+          "rows": 2,
+          "extra_rows": 1
+        }
+      },
+      "cross_class": {
+        "groups": 0,
+        "rows": 0,
+        "extra_rows": 0
+      },
+      "cross_category": {
+        "groups": 1,
+        "rows": 2,
+        "extra_rows": 1
+      }
+    },
+    "opening_five_words": {
+      "all": {
+        "groups": 271,
+        "rows": 839,
+        "extra_rows": 568
+      },
+      "within_class": {
+        "Non-scam": {
+          "groups": 195,
+          "rows": 646,
+          "extra_rows": 451
+        },
+        "Scam": {
+          "groups": 76,
+          "rows": 193,
+          "extra_rows": 117
+        }
+      },
+      "cross_class": {
+        "groups": 0,
+        "rows": 0,
+        "extra_rows": 0
+      },
+      "cross_category": {
+        "groups": 12,
+        "rows": 40,
+        "extra_rows": 28
+      }
+    }
+  },
+  "text_by_class": {
+    "Non-scam": {
+      "n": 1834,
+      "numeric": {
+        "characters": {
+          "min": 50.0,
+          "p05": 238.0,
+          "p25": 513.25,
+          "median": 1290.5,
+          "p75": 4191.25,
+          "p95": 7839.849999999997,
+          "max": 22403.0,
+          "mean": 2658.1592148309705
+        },
+        "words": {
+          "min": 5.0,
+          "p05": 36.0,
+          "p25": 76.0,
+          "median": 172.0,
+          "p75": 577.75,
+          "p95": 1096.0499999999997,
+          "max": 3256.0,
+          "mean": 371.9165757906216
+        },
+        "uppercase_pct": {
+          "min": 0.6960556844547564,
+          "p05": 2.1873074553296363,
+          "p25": 3.0960098472898827,
+          "median": 4.614637426682108,
+          "p75": 8.309921284122348,
+          "p95": 14.236112747755179,
+          "max": 79.39202526648243,
+          "mean": 6.310092441004736
+        },
+        "digit_pct": {
+          "min": 0.0,
+          "p05": 0.0,
+          "p25": 0.3509442847532833,
+          "median": 0.788951024663952,
+          "p75": 2.5216577013667933,
+          "p95": 6.707021022395074,
+          "max": 30.483271375464685,
+          "mean": 1.8953034657102164
+        },
+        "punctuation_pct": {
+          "min": 0.9419152276295133,
+          "p05": 2.0035621387380194,
+          "p25": 2.677316106619264,
+          "median": 3.395677069249329,
+          "p75": 4.812774651360925,
+          "p95": 8.346590691560637,
+          "max": 14.133333333333333,
+          "mean": 4.045086075530462
+        }
+      },
+      "features": {
+        "url": {
+          "count": 416,
+          "pct": 22.68266085059978
+        },
+        "email": {
+          "count": 94,
+          "pct": 5.125408942202835
+        },
+        "phone": {
+          "count": 69,
+          "pct": 3.76226826608506
+        },
+        "money": {
+          "count": 780,
+          "pct": 42.529989094874594
+        },
+        "currency_symbol": {
+          "count": 781,
+          "pct": 42.584514721919305
+        },
+        "multiline": {
+          "count": 1833,
+          "pct": 99.94547437295529
+        },
+        "list_marker": {
+          "count": 442,
+          "pct": 24.10032715376227
+        },
+        "reporting_phrase": {
+          "count": 15,
+          "pct": 0.8178844056706652
+        },
+        "placeholder": {
+          "count": 14,
+          "pct": 0.7633587786259542
+        },
+        "html": {
+          "count": 0,
+          "pct": 0.0
+        }
+      }
+    },
+    "Scam": {
+      "n": 1836,
+      "numeric": {
+        "characters": {
+          "min": 80.0,
+          "p05": 146.0,
+          "p25": 330.5,
+          "median": 572.0,
+          "p75": 886.0,
+          "p95": 2304.0,
+          "max": 9888.0,
+          "mean": 826.8518518518518
+        },
+        "words": {
+          "min": 9.0,
+          "p05": 24.0,
+          "p25": 54.0,
+          "median": 94.5,
+          "p75": 145.0,
+          "p95": 372.25,
+          "max": 1625.0,
+          "mean": 133.9504357298475
+        },
+        "uppercase_pct": {
+          "min": 0.0,
+          "p05": 1.2982758620689656,
+          "p25": 2.6950151278547727,
+          "median": 4.353099750224768,
+          "p75": 6.689205505916445,
+          "p95": 12.711864406779661,
+          "max": 80.33707865168539,
+          "mean": 5.727130397512216
+        },
+        "digit_pct": {
+          "min": 0.0,
+          "p05": 0.0,
+          "p25": 1.2269938650306749,
+          "median": 3.1402151394044555,
+          "p75": 5.481131444620289,
+          "p95": 9.877763138632703,
+          "max": 34.642857142857146,
+          "mean": 3.7682130783737917
+        },
+        "punctuation_pct": {
+          "min": 0.0,
+          "p05": 1.3811920187984734,
+          "p25": 2.5641025641025643,
+          "median": 3.508771929824561,
+          "p75": 4.801401317962348,
+          "p95": 8.494024401976057,
+          "max": 44.938650306748464,
+          "mean": 4.202289380098008
+        }
+      },
+      "features": {
+        "url": {
+          "count": 327,
+          "pct": 17.81045751633987
+        },
+        "email": {
+          "count": 235,
+          "pct": 12.799564270152505
+        },
+        "phone": {
+          "count": 783,
+          "pct": 42.64705882352941
+        },
+        "money": {
+          "count": 1099,
+          "pct": 59.85838779956427
+        },
+        "currency_symbol": {
+          "count": 1076,
+          "pct": 58.60566448801743
+        },
+        "multiline": {
+          "count": 1168,
+          "pct": 63.61655773420479
+        },
+        "list_marker": {
+          "count": 159,
+          "pct": 8.660130718954248
+        },
+        "reporting_phrase": {
+          "count": 48,
+          "pct": 2.6143790849673203
+        },
+        "placeholder": {
+          "count": 36,
+          "pct": 1.9607843137254901
+        },
+        "html": {
+          "count": 1,
+          "pct": 0.054466230936819175
+        }
+      }
+    }
+  },
+  "text_by_category_and_class": [
+    {
+      "category": "advance fee loan",
+      "class": "Scam",
+      "n": 269,
+      "numeric": {
+        "characters": {
+          "min": 91.0,
+          "p05": 127.2,
+          "p25": 231.0,
+          "median": 398.0,
+          "p75": 618.0,
+          "p95": 1332.1999999999998,
+          "max": 6122.0,
+          "mean": 556.6096654275093
+        },
+        "words": {
+          "min": 15.0,
+          "p05": 22.0,
+          "p25": 40.0,
+          "median": 72.0,
+          "p75": 108.0,
+          "p95": 212.99999999999991,
+          "max": 795.0,
+          "mean": 94.47955390334573
+        },
+        "uppercase_pct": {
+          "min": 0.22321428571428573,
+          "p05": 0.6585670290700387,
+          "p25": 1.8518518518518519,
+          "median": 3.3980582524271843,
+          "p75": 5.390835579514825,
+          "p95": 8.930319851969335,
+          "max": 45.97249508840864,
+          "mean": 4.024250382864535
+        },
+        "digit_pct": {
+          "min": 0.0,
+          "p05": 0.0,
+          "p25": 1.8115942028985508,
+          "median": 3.2467532467532467,
+          "p75": 5.024424284717377,
+          "p95": 9.247296100371354,
+          "max": 19.740777666999,
+          "mean": 3.7564061130016726
+        },
+        "punctuation_pct": {
+          "min": 0.21052631578947367,
+          "p05": 1.0887154234684993,
+          "p25": 1.951219512195122,
+          "median": 3.3684210526315788,
+          "p75": 4.705882352941177,
+          "p95": 8.542431660546715,
+          "max": 19.148936170212767,
+          "mean": 3.8442803520277167
+        }
+      },
+      "features": {
+        "url": {
+          "count": 37,
+          "pct": 13.754646840148698
+        },
+        "email": {
+          "count": 10,
+          "pct": 3.717472118959108
+        },
+        "phone": {
+          "count": 146,
+          "pct": 54.27509293680298
+        },
+        "money": {
+          "count": 141,
+          "pct": 52.41635687732342
+        },
+        "currency_symbol": {
+          "count": 142,
+          "pct": 52.78810408921933
+        },
+        "multiline": {
+          "count": 86,
+          "pct": 31.970260223048328
+        },
+        "list_marker": {
+          "count": 13,
+          "pct": 4.83271375464684
+        },
+        "reporting_phrase": {
+          "count": 2,
+          "pct": 0.7434944237918215
+        },
+        "placeholder": {
+          "count": 7,
+          "pct": 2.6022304832713754
+        },
+        "html": {
+          "count": 0,
+          "pct": 0.0
+        }
+      }
+    },
+    {
+      "category": "employment",
+      "class": "Non-scam",
+      "n": 899,
+      "numeric": {
+        "characters": {
+          "min": 431.0,
+          "p05": 1415.3000000000002,
+          "p25": 2885.5,
+          "median": 4229.0,
+          "p75": 6056.5,
+          "p95": 9481.299999999997,
+          "max": 22403.0,
+          "mean": 4755.957730812013
+        },
+        "words": {
+          "min": 61.0,
+          "p05": 193.70000000000002,
+          "p25": 398.0,
+          "median": 583.0,
+          "p75": 846.5,
+          "p95": 1332.3999999999996,
+          "max": 3256.0,
+          "mean": 665.4004449388209
+        },
+        "uppercase_pct": {
+          "min": 0.6960556844547564,
+          "p05": 2.0411242574833017,
+          "p25": 2.6996275171691306,
+          "median": 3.2387312186978297,
+          "p75": 4.20931027087417,
+          "p95": 6.515012870540946,
+          "max": 43.737769080234834,
+          "mean": 3.7758558842700327
+        },
+        "digit_pct": {
+          "min": 0.0,
+          "p05": 0.14147735931663916,
+          "p25": 0.3471638047786385,
+          "median": 0.5593025168613259,
+          "p75": 0.897726977304436,
+          "p95": 1.9949764606846614,
+          "max": 9.29549902152642,
+          "mean": 0.8121292565351579
+        },
+        "punctuation_pct": {
+          "min": 1.2063492063492063,
+          "p05": 2.0172461729753968,
+          "p25": 2.560290709836705,
+          "median": 3.0101814962372733,
+          "p75": 3.589755558108807,
+          "p95": 5.483370360321574,
+          "max": 10.451612903225806,
+          "mean": 3.2853963710932086
+        }
+      },
+      "features": {
+        "url": {
+          "count": 236,
+          "pct": 26.25139043381535
+        },
+        "email": {
+          "count": 92,
+          "pct": 10.233592880978865
+        },
+        "phone": {
+          "count": 55,
+          "pct": 6.117908787541713
+        },
+        "money": {
+          "count": 762,
+          "pct": 84.76084538375973
+        },
+        "currency_symbol": {
+          "count": 745,
+          "pct": 82.8698553948832
+        },
+        "multiline": {
+          "count": 898,
+          "pct": 99.88876529477197
+        },
+        "list_marker": {
+          "count": 343,
+          "pct": 38.15350389321468
+        },
+        "reporting_phrase": {
+          "count": 1,
+          "pct": 0.11123470522803114
+        },
+        "placeholder": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "html": {
+          "count": 0,
+          "pct": 0.0
+        }
+      }
+    },
+    {
+      "category": "employment",
+      "class": "Scam",
+      "n": 566,
+      "numeric": {
+        "characters": {
+          "min": 91.0,
+          "p05": 180.5,
+          "p25": 456.25,
+          "median": 709.0,
+          "p75": 1158.75,
+          "p95": 3354.5,
+          "max": 9888.0,
+          "mean": 1105.7650176678446
+        },
+        "words": {
+          "min": 19.0,
+          "p05": 32.0,
+          "p25": 76.25,
+          "median": 117.0,
+          "p75": 191.25,
+          "p95": 549.25,
+          "max": 1625.0,
+          "mean": 178.434628975265
+        },
+        "uppercase_pct": {
+          "min": 0.0,
+          "p05": 1.7410968631563302,
+          "p25": 2.5826719576719577,
+          "median": 3.690527336366507,
+          "p75": 5.365842914409058,
+          "p95": 9.288215208716409,
+          "max": 46.666666666666664,
+          "mean": 4.445147691126124
+        },
+        "digit_pct": {
+          "min": 0.0,
+          "p05": 0.0,
+          "p25": 0.5251067901107911,
+          "median": 1.572178654622535,
+          "p75": 3.5822153327551103,
+          "p95": 6.2007444561570155,
+          "max": 11.560693641618498,
+          "mean": 2.2358218783498742
+        },
+        "punctuation_pct": {
+          "min": 0.5943536404160475,
+          "p05": 1.9142092739191627,
+          "p25": 2.749151739919514,
+          "median": 3.4923552754435105,
+          "p75": 4.3835797319040095,
+          "p95": 6.675943104514533,
+          "max": 28.236744759556103,
+          "mean": 3.8702216368344105
+        }
+      },
+      "features": {
+        "url": {
+          "count": 130,
+          "pct": 22.968197879858657
+        },
+        "email": {
+          "count": 62,
+          "pct": 10.954063604240282
+        },
+        "phone": {
+          "count": 168,
+          "pct": 29.681978798586574
+        },
+        "money": {
+          "count": 335,
+          "pct": 59.187279151943464
+        },
+        "currency_symbol": {
+          "count": 333,
+          "pct": 58.8339222614841
+        },
+        "multiline": {
+          "count": 435,
+          "pct": 76.85512367491167
+        },
+        "list_marker": {
+          "count": 84,
+          "pct": 14.840989399293287
+        },
+        "reporting_phrase": {
+          "count": 21,
+          "pct": 3.7102473498233217
+        },
+        "placeholder": {
+          "count": 8,
+          "pct": 1.4134275618374559
+        },
+        "html": {
+          "count": 0,
+          "pct": 0.0
+        }
+      }
+    },
+    {
+      "category": "imposter",
+      "class": "Non-scam",
+      "n": 9,
+      "numeric": {
+        "characters": {
+          "min": 684.0,
+          "p05": 933.2,
+          "p25": 1309.0,
+          "median": 2533.0,
+          "p75": 2851.0,
+          "p95": 4221.4,
+          "max": 4945.0,
+          "mean": 2392.777777777778
+        },
+        "words": {
+          "min": 109.0,
+          "p05": 150.6,
+          "p25": 220.0,
+          "median": 387.0,
+          "p75": 477.0,
+          "p95": 664.1999999999999,
+          "max": 767.0,
+          "mean": 385.77777777777777
+        },
+        "uppercase_pct": {
+          "min": 2.588473205257836,
+          "p05": 3.2489903559032394,
+          "p25": 5.355776587605202,
+          "median": 6.243423360224483,
+          "p75": 6.3671736823487795,
+          "p95": 55.07143964968536,
+          "max": 79.39202526648243,
+          "mean": 14.949830148687852
+        },
+        "digit_pct": {
+          "min": 0.0,
+          "p05": 0.4770256050508594,
+          "p25": 1.6380182002022246,
+          "median": 3.9264237707817475,
+          "p75": 5.9311224489795915,
+          "p95": 7.233694340224787,
+          "max": 7.421576128538638,
+          "mean": 3.806084219413808
+        },
+        "punctuation_pct": {
+          "min": 2.447690485590209,
+          "p05": 2.7278997529742175,
+          "p25": 3.2620133286566118,
+          "median": 3.4580384226491407,
+          "p75": 3.654143077714874,
+          "p95": 4.145792288207149,
+          "max": 4.278074866310161,
+          "mean": 3.455730134792311
+        }
+      },
+      "features": {
+        "url": {
+          "count": 7,
+          "pct": 77.77777777777777
+        },
+        "email": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "phone": {
+          "count": 5,
+          "pct": 55.55555555555556
+        },
+        "money": {
+          "count": 2,
+          "pct": 22.22222222222222
+        },
+        "currency_symbol": {
+          "count": 2,
+          "pct": 22.22222222222222
+        },
+        "multiline": {
+          "count": 9,
+          "pct": 100.0
+        },
+        "list_marker": {
+          "count": 5,
+          "pct": 55.55555555555556
+        },
+        "reporting_phrase": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "placeholder": {
+          "count": 6,
+          "pct": 66.66666666666667
+        },
+        "html": {
+          "count": 0,
+          "pct": 0.0
+        }
+      }
+    },
+    {
+      "category": "imposter",
+      "class": "Scam",
+      "n": 293,
+      "numeric": {
+        "characters": {
+          "min": 112.0,
+          "p05": 203.6,
+          "p25": 400.0,
+          "median": 644.0,
+          "p75": 1163.0,
+          "p95": 3003.3999999999987,
+          "max": 6991.0,
+          "mean": 984.2013651877133
+        },
+        "words": {
+          "min": 18.0,
+          "p05": 34.0,
+          "p25": 65.0,
+          "median": 103.0,
+          "p75": 180.0,
+          "p95": 490.7999999999997,
+          "max": 1174.0,
+          "mean": 159.5938566552901
+        },
+        "uppercase_pct": {
+          "min": 0.2457002457002457,
+          "p05": 1.2682338758288125,
+          "p25": 2.816901408450704,
+          "median": 4.428904428904429,
+          "p75": 7.3584905660377355,
+          "p95": 14.762876547813743,
+          "max": 79.46127946127946,
+          "mean": 6.7543089608998805
+        },
+        "digit_pct": {
+          "min": 0.0,
+          "p05": 0.0,
+          "p25": 1.186623516720604,
+          "median": 2.6755852842809364,
+          "p75": 4.285714285714286,
+          "p95": 8.2349670012106,
+          "max": 34.642857142857146,
+          "mean": 3.2312856555134797
+        },
+        "punctuation_pct": {
+          "min": 0.0,
+          "p05": 1.2714013950539,
+          "p25": 2.310924369747899,
+          "median": 3.2998565279770444,
+          "p75": 4.493773687060098,
+          "p95": 7.990344315348291,
+          "max": 34.03973509933775,
+          "mean": 4.00461618829706
+        }
+      },
+      "features": {
+        "url": {
+          "count": 71,
+          "pct": 24.2320819112628
+        },
+        "email": {
+          "count": 60,
+          "pct": 20.477815699658702
+        },
+        "phone": {
+          "count": 107,
+          "pct": 36.51877133105802
+        },
+        "money": {
+          "count": 130,
+          "pct": 44.36860068259386
+        },
+        "currency_symbol": {
+          "count": 129,
+          "pct": 44.027303754266214
+        },
+        "multiline": {
+          "count": 209,
+          "pct": 71.33105802047781
+        },
+        "list_marker": {
+          "count": 28,
+          "pct": 9.556313993174061
+        },
+        "reporting_phrase": {
+          "count": 17,
+          "pct": 5.802047781569966
+        },
+        "placeholder": {
+          "count": 9,
+          "pct": 3.0716723549488054
+        },
+        "html": {
+          "count": 0,
+          "pct": 0.0
+        }
+      }
+    },
+    {
+      "category": "investment",
+      "class": "Non-scam",
+      "n": 6,
+      "numeric": {
+        "characters": {
+          "min": 960.0,
+          "p05": 976.75,
+          "p25": 1076.0,
+          "median": 1400.0,
+          "p75": 1596.5,
+          "p95": 1681.75,
+          "max": 1708.0,
+          "mean": 1349.6666666666667
+        },
+        "words": {
+          "min": 163.0,
+          "p05": 163.0,
+          "p25": 173.0,
+          "median": 226.5,
+          "p75": 264.25,
+          "p95": 289.25,
+          "max": 296.0,
+          "mean": 224.0
+        },
+        "uppercase_pct": {
+          "min": 2.1875,
+          "p05": 2.981860184029944,
+          "p25": 5.370309767546506,
+          "median": 6.022314328186653,
+          "p75": 11.476490806363552,
+          "p95": 19.19080174614915,
+          "max": 21.226874391431352,
+          "mean": 8.984421265704496
+        },
+        "digit_pct": {
+          "min": 2.432938240798503,
+          "p05": 2.439457778959533,
+          "p25": 2.494230589311517,
+          "median": 2.608194969489353,
+          "p75": 2.919754190515127,
+          "p95": 4.114507262252515,
+          "max": 4.47906523855891,
+          "mean": 2.934707190852013
+        },
+        "punctuation_pct": {
+          "min": 2.2248243559718968,
+          "p05": 2.228501421798786,
+          "p25": 2.2786077977929247,
+          "median": 3.069407621127054,
+          "p75": 3.836823473425501,
+          "p95": 4.033256579271426,
+          "max": 4.088307440719542,
+          "mean": 3.093263942192013
+        }
+      },
+      "features": {
+        "url": {
+          "count": 3,
+          "pct": 50.0
+        },
+        "email": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "phone": {
+          "count": 3,
+          "pct": 50.0
+        },
+        "money": {
+          "count": 4,
+          "pct": 66.66666666666667
+        },
+        "currency_symbol": {
+          "count": 4,
+          "pct": 66.66666666666667
+        },
+        "multiline": {
+          "count": 6,
+          "pct": 100.0
+        },
+        "list_marker": {
+          "count": 1,
+          "pct": 16.666666666666668
+        },
+        "reporting_phrase": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "placeholder": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "html": {
+          "count": 0,
+          "pct": 0.0
+        }
+      }
+    },
+    {
+      "category": "investment",
+      "class": "Scam",
+      "n": 39,
+      "numeric": {
+        "characters": {
+          "min": 136.0,
+          "p05": 158.2,
+          "p25": 439.5,
+          "median": 657.0,
+          "p75": 1121.5,
+          "p95": 2455.5000000000005,
+          "max": 7118.0,
+          "mean": 1042.4358974358975
+        },
+        "words": {
+          "min": 17.0,
+          "p05": 30.6,
+          "p25": 71.5,
+          "median": 118.0,
+          "p75": 192.0,
+          "p95": 401.3000000000002,
+          "max": 1203.0,
+          "mean": 176.23076923076923
+        },
+        "uppercase_pct": {
+          "min": 0.8035714285714286,
+          "p05": 1.2613242009132422,
+          "p25": 2.0571342379538384,
+          "median": 3.064066852367688,
+          "p75": 5.222536034281262,
+          "p95": 10.065579641542973,
+          "max": 16.56441717791411,
+          "mean": 4.193154124054912
+        },
+        "digit_pct": {
+          "min": 0.0,
+          "p05": 0.0,
+          "p25": 0.33149470041098855,
+          "median": 1.5429122468659595,
+          "p75": 4.23089802130898,
+          "p95": 6.853563921595436,
+          "max": 9.933774834437086,
+          "mean": 2.571043377028837
+        },
+        "punctuation_pct": {
+          "min": 0.1620745542949757,
+          "p05": 1.5642271337600224,
+          "p25": 2.2751151827212674,
+          "median": 2.903225806451613,
+          "p75": 4.094594594594595,
+          "p95": 6.308262255535453,
+          "max": 7.947019867549669,
+          "mean": 3.413026562440764
+        }
+      },
+      "features": {
+        "url": {
+          "count": 4,
+          "pct": 10.256410256410257
+        },
+        "email": {
+          "count": 10,
+          "pct": 25.641025641025642
+        },
+        "phone": {
+          "count": 6,
+          "pct": 15.384615384615385
+        },
+        "money": {
+          "count": 25,
+          "pct": 64.1025641025641
+        },
+        "currency_symbol": {
+          "count": 25,
+          "pct": 64.1025641025641
+        },
+        "multiline": {
+          "count": 28,
+          "pct": 71.7948717948718
+        },
+        "list_marker": {
+          "count": 3,
+          "pct": 7.6923076923076925
+        },
+        "reporting_phrase": {
+          "count": 1,
+          "pct": 2.5641025641025643
+        },
+        "placeholder": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "html": {
+          "count": 0,
+          "pct": 0.0
+        }
+      }
+    },
+    {
+      "category": "lottery",
+      "class": "Non-scam",
+      "n": 12,
+      "numeric": {
+        "characters": {
+          "min": 348.0,
+          "p05": 426.1,
+          "p25": 580.75,
+          "median": 634.0,
+          "p75": 682.25,
+          "p95": 903.6499999999999,
+          "max": 1012.0,
+          "mean": 641.5
+        },
+        "words": {
+          "min": 64.0,
+          "p05": 72.25,
+          "p25": 93.75,
+          "median": 113.0,
+          "p75": 121.5,
+          "p95": 145.34999999999997,
+          "max": 169.0,
+          "mean": 110.08333333333333
+        },
+        "uppercase_pct": {
+          "min": 3.7848605577689245,
+          "p05": 4.179895325530177,
+          "p25": 5.003236595101953,
+          "median": 5.339728976697062,
+          "p75": 6.413483714912528,
+          "p95": 9.224489795918368,
+          "max": 9.387755102040817,
+          "mean": 5.927693162749786
+        },
+        "digit_pct": {
+          "min": 0.9615384615384616,
+          "p05": 1.0874542124542126,
+          "p25": 2.1480846799138846,
+          "median": 2.4154846103546515,
+          "p75": 4.33203399694464,
+          "p95": 6.621633318906682,
+          "max": 6.938775510204081,
+          "mean": 3.3201932128378107
+        },
+        "punctuation_pct": {
+          "min": 2.191235059760956,
+          "p05": 2.2137343483210015,
+          "p25": 2.5574475941600863,
+          "median": 2.7652966829655083,
+          "p75": 3.8262993024349723,
+          "p95": 4.156832298136646,
+          "max": 4.285714285714286,
+          "mean": 3.0682687478954658
+        }
+      },
+      "features": {
+        "url": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "email": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "phone": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "money": {
+          "count": 11,
+          "pct": 91.66666666666667
+        },
+        "currency_symbol": {
+          "count": 11,
+          "pct": 91.66666666666667
+        },
+        "multiline": {
+          "count": 12,
+          "pct": 100.0
+        },
+        "list_marker": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "reporting_phrase": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "placeholder": {
+          "count": 0,
+          "pct": 0.0
+        },
+        "html": {
+          "count": 0,
+          "pct": 0.0
+        }
+      }
+    },
+    {
+      "category": "lottery",
+      "class": "Scam",
+      "n": 364,
+      "numeric": {
+        "characters": {
+          "min": 100.0,
+          "p05": 139.0,
+          "p25": 289.0,
+          "median": 466.0,
+          "p75": 704.0,
+          "p95": 1686.1499999999967,
+          "max": 6911.0,
+          "mean": 601.0989010989011
+        },
+        "words": {
+          "min": 16.0,
+          "p05": 22.0,
+          "p25": 48.0,
+          "median": 76.0,
+          "p75": 118.0,
+          "p95": 257.5499999999999,
+          "max": 1108.0,
+          "mean": 99.26373626373626
+        },
+        "uppercase_pct": {
+          "min": 0.0,
+          "p05": 1.6900480989464042,
+          "p25": 3.311788008063382,
+          "median": 5.1202320730742485,
+          "p75": 8.025533545435545,
+          "p95": 17.044773874813608,
+          "max": 80.33707865168539,
+          "mean": 7.200181894272986
+        },
+        "digit_pct": {
+          "min": 0.0,
+          "p05": 0.27074201715350044,
+          "p25": 1.9802212223472067,
+          "median": 3.975391330523781,
+          "p75": 6.0145584178923155,
+          "p95": 8.870967741935484,
+          "max": 16.3265306122449,
+          "mean": 4.202563997521151
+        },
+        "punctuation_pct": {
+          "min": 0.39267015706806285,
+          "p05": 1.3289036544850499,
+          "p25": 2.5559883154819865,
+          "median": 3.382153179928711,
+          "p75": 4.601851681591674,
+          "p95": 9.213436123348009,
+          "max": 28.68988391376451,
+          "mean": 4.17106982420995
+        }
+      },
+      "features": {
+        "url": {
+          "count": 63,
+          "pct": 17.307692307692307
+        },
+        "email": {
+          "count": 30,
+          "pct": 8.241758241758241
+        },
+        "phone": {
+          "count": 175,
+          "pct": 48.07692307692308
+        },
+        "money": {
+          "count": 255,
+          "pct": 70.05494505494505
+        },
+        "currency_symbol": {
+          "count": 254,
+          "pct": 69.78021978021978
+        },
+        "multiline": {
+          "count": 173,
+          "pct": 47.527472527472526
+        },
+        "list_marker": {
+          "count": 10,
+          "pct": 2.7472527472527473
+        },
+        "reporting_phrase": {
+          "count": 2,
+          "pct": 0.5494505494505495
+        },
+        "placeholder": {
+          "count": 5,
+          "pct": 1.3736263736263736
+        },
+        "html": {
+          "count": 1,
+          "pct": 0.27472527472527475
+        }
+      }
+    },
+    {
+      "category": "tech support",
+      "class": "Non-scam",
+      "n": 908,
+      "numeric": {
+        "characters": {
+          "min": 50.0,
+          "p05": 195.35,
+          "p25": 347.0,
+          "median": 513.0,
+          "p75": 835.25,
+          "p95": 1302.25,
+          "max": 2682.0,
+          "mean": 619.0825991189428
+        },
+        "words": {
+          "min": 5.0,
+          "p05": 29.0,
+          "p25": 51.0,
+          "median": 75.0,
+          "p75": 108.25,
+          "p95": 167.64999999999998,
+          "max": 348.0,
+          "mean": 85.6420704845815
+        },
+        "uppercase_pct": {
+          "min": 0.9043927648578811,
+          "p05": 2.8872418532630446,
+          "p25": 5.128205128205129,
+          "median": 7.896097915227518,
+          "p75": 11.429955703211517,
+          "p95": 16.703389830508474,
+          "max": 42.0,
+          "mean": 8.720955704800122
+        },
+        "digit_pct": {
+          "min": 0.0,
+          "p05": 0.0,
+          "p25": 0.34443304663457747,
+          "median": 1.9632640770852152,
+          "p75": 4.506784923916213,
+          "p95": 8.761863675582399,
+          "max": 30.483271375464685,
+          "mean": 2.9231024612483916
+        },
+        "punctuation_pct": {
+          "min": 0.9419152276295133,
+          "p05": 1.9500703559318124,
+          "p25": 3.0925293693540863,
+          "median": 4.32303742064094,
+          "p75": 6.197741837046078,
+          "p95": 9.021489989097036,
+          "max": 14.133333333333333,
+          "mean": 4.8222865033800035
+        }
+      },
+      "features": {
+        "url": {
+          "count": 170,
+          "pct": 18.722466960352424
+        },
+        "email": {
+          "count": 2,
+          "pct": 0.22026431718061673
+        },
+        "phone": {
+          "count": 6,
+          "pct": 0.6607929515418502
+        },
+        "money": {
+          "count": 1,
+          "pct": 0.11013215859030837
+        },
+        "currency_symbol": {
+          "count": 19,
+          "pct": 2.092511013215859
+        },
+        "multiline": {
+          "count": 908,
+          "pct": 100.0
+        },
+        "list_marker": {
+          "count": 93,
+          "pct": 10.242290748898679
+        },
+        "reporting_phrase": {
+          "count": 14,
+          "pct": 1.5418502202643172
+        },
+        "placeholder": {
+          "count": 8,
+          "pct": 0.8810572687224669
+        },
+        "html": {
+          "count": 0,
+          "pct": 0.0
+        }
+      }
+    },
+    {
+      "category": "tech support",
+      "class": "Scam",
+      "n": 305,
+      "numeric": {
+        "characters": {
+          "min": 80.0,
+          "p05": 131.2,
+          "p25": 304.0,
+          "median": 550.0,
+          "p75": 836.0,
+          "p95": 1334.8000000000002,
+          "max": 4670.0,
+          "mean": 638.3049180327869
+        },
+        "words": {
+          "min": 9.0,
+          "p05": 20.0,
+          "p25": 45.0,
+          "median": 86.0,
+          "p75": 130.0,
+          "p95": 203.8,
+          "max": 813.0,
+          "mean": 97.5672131147541
+        },
+        "uppercase_pct": {
+          "min": 0.0,
+          "p05": 1.3927044742091765,
+          "p25": 3.9215686274509802,
+          "median": 5.861244019138756,
+          "p75": 8.221024258760108,
+          "p95": 14.21377690575375,
+          "max": 76.8025078369906,
+          "mean": 7.0594187467780625
+        },
+        "digit_pct": {
+          "min": 0.0,
+          "p05": 0.0,
+          "p25": 3.794642857142857,
+          "median": 6.5392354124748495,
+          "p75": 8.846153846153847,
+          "p95": 13.405412588872963,
+          "max": 33.57142857142857,
+          "mean": 6.772852788470589
+        },
+        "punctuation_pct": {
+          "min": 0.0,
+          "p05": 1.274221961244862,
+          "p25": 3.0405405405405403,
+          "median": 4.285714285714286,
+          "p75": 6.065318818040436,
+          "p95": 13.233003132672948,
+          "max": 44.938650306748464,
+          "mean": 5.462349001959212
+        }
+      },
+      "features": {
+        "url": {
+          "count": 22,
+          "pct": 7.213114754098361
+        },
+        "email": {
+          "count": 63,
+          "pct": 20.65573770491803
+        },
+        "phone": {
+          "count": 181,
+          "pct": 59.34426229508197
+        },
+        "money": {
+          "count": 213,
+          "pct": 69.8360655737705
+        },
+        "currency_symbol": {
+          "count": 193,
+          "pct": 63.278688524590166
+        },
+        "multiline": {
+          "count": 237,
+          "pct": 77.70491803278688
+        },
+        "list_marker": {
+          "count": 21,
+          "pct": 6.885245901639344
+        },
+        "reporting_phrase": {
+          "count": 5,
+          "pct": 1.639344262295082
+        },
+        "placeholder": {
+          "count": 7,
+          "pct": 2.2950819672131146
+        },
+        "html": {
+          "count": 0,
+          "pct": 0.0
+        }
+      }
+    }
+  ],
+  "rewrites": {
+    "rows_with_column": 1836,
+    "rows_without_column": 1834,
+    "missing": 0,
+    "whitespace_only": 0,
+    "nonempty": 1836,
+    "available_pairs": 1836,
+    "rewrites_without_original": 0,
+    "pairs_by_category": {
+      "employment": 566,
+      "lottery": 364,
+      "tech support": 305,
+      "imposter": 293,
+      "advance fee loan": 269,
+      "investment": 39
+    },
+    "overlap": {
+      "exact": {
+        "shared_text_groups": 0,
+        "original_rows": 0,
+        "rewrite_rows": 0,
+        "same_pair_rows": 0,
+        "rewrite_rows_matching_other_original": 0
+      },
+      "normalized": {
+        "shared_text_groups": 0,
+        "original_rows": 0,
+        "rewrite_rows": 0,
+        "same_pair_rows": 0,
+        "rewrite_rows_matching_other_original": 0
+      }
+    },
+    "rewrite_duplicates_normalized": {
+      "all": {
+        "groups": 0,
+        "rows": 0,
+        "extra_rows": 0
+      },
+      "within_class": {
+        "Non-scam": {
+          "groups": 0,
+          "rows": 0,
+          "extra_rows": 0
+        },
+        "Scam": {
+          "groups": 0,
+          "rows": 0,
+          "extra_rows": 0
+        }
+      },
+      "cross_class": {
+        "groups": 0,
+        "rows": 0,
+        "extra_rows": 0
+      },
+      "cross_category": {
+        "groups": 0,
+        "rows": 0,
+        "extra_rows": 0
+      }
+    },
+    "original_in_pairs": {
+      "n": 1836,
+      "numeric": {
+        "characters": {
+          "min": 80.0,
+          "p05": 146.0,
+          "p25": 330.5,
+          "median": 572.0,
+          "p75": 886.0,
+          "p95": 2304.0,
+          "max": 9888.0,
+          "mean": 826.8518518518518
+        },
+        "words": {
+          "min": 9.0,
+          "p05": 24.0,
+          "p25": 54.0,
+          "median": 94.5,
+          "p75": 145.0,
+          "p95": 372.25,
+          "max": 1625.0,
+          "mean": 133.9504357298475
+        },
+        "uppercase_pct": {
+          "min": 0.0,
+          "p05": 1.2982758620689656,
+          "p25": 2.6950151278547727,
+          "median": 4.353099750224768,
+          "p75": 6.689205505916445,
+          "p95": 12.711864406779661,
+          "max": 80.33707865168539,
+          "mean": 5.727130397512216
+        },
+        "digit_pct": {
+          "min": 0.0,
+          "p05": 0.0,
+          "p25": 1.2269938650306749,
+          "median": 3.1402151394044555,
+          "p75": 5.481131444620289,
+          "p95": 9.877763138632703,
+          "max": 34.642857142857146,
+          "mean": 3.7682130783737917
+        },
+        "punctuation_pct": {
+          "min": 0.0,
+          "p05": 1.3811920187984734,
+          "p25": 2.5641025641025643,
+          "median": 3.508771929824561,
+          "p75": 4.801401317962348,
+          "p95": 8.494024401976057,
+          "max": 44.938650306748464,
+          "mean": 4.202289380098008
+        }
+      },
+      "features": {
+        "url": {
+          "count": 327,
+          "pct": 17.81045751633987
+        },
+        "email": {
+          "count": 235,
+          "pct": 12.799564270152505
+        },
+        "phone": {
+          "count": 783,
+          "pct": 42.64705882352941
+        },
+        "money": {
+          "count": 1099,
+          "pct": 59.85838779956427
+        },
+        "currency_symbol": {
+          "count": 1076,
+          "pct": 58.60566448801743
+        },
+        "multiline": {
+          "count": 1168,
+          "pct": 63.61655773420479
+        },
+        "list_marker": {
+          "count": 159,
+          "pct": 8.660130718954248
+        },
+        "reporting_phrase": {
+          "count": 48,
+          "pct": 2.6143790849673203
+        },
+        "placeholder": {
+          "count": 36,
+          "pct": 1.9607843137254901
+        },
+        "html": {
+          "count": 1,
+          "pct": 0.054466230936819175
+        }
+      }
+    },
+    "rewrite_in_pairs": {
+      "n": 1836,
+      "numeric": {
+        "characters": {
+          "min": 82.0,
+          "p05": 176.75,
+          "p25": 322.75,
+          "median": 497.5,
+          "p75": 733.0,
+          "p95": 1335.0,
+          "max": 4217.0,
+          "mean": 602.1045751633987
+        },
+        "words": {
+          "min": 13.0,
+          "p05": 29.0,
+          "p25": 52.0,
+          "median": 78.0,
+          "p75": 111.0,
+          "p95": 203.25,
+          "max": 601.0,
+          "mean": 91.68028322440087
+        },
+        "uppercase_pct": {
+          "min": 0.4484304932735426,
+          "p05": 1.06610452508859,
+          "p25": 1.7634594349039743,
+          "median": 2.562051282051282,
+          "p75": 3.838939078761812,
+          "p95": 6.530648610121169,
+          "max": 21.925133689839573,
+          "mean": 3.0439822406363635
+        },
+        "digit_pct": {
+          "min": 0.0,
+          "p05": 0.0,
+          "p25": 0.0,
+          "median": 1.4194024982251472,
+          "p75": 3.48426455106031,
+          "p95": 7.128456221198157,
+          "max": 20.408163265306122,
+          "mean": 2.196940938926589
+        },
+        "punctuation_pct": {
+          "min": 0.5102040816326531,
+          "p05": 1.731227250258392,
+          "p25": 2.414818217758803,
+          "median": 2.982603538598399,
+          "p75": 3.7918777578035625,
+          "p95": 6.342997442366094,
+          "max": 31.95020746887967,
+          "mean": 3.4362944532505955
+        }
+      },
+      "features": {
+        "url": {
+          "count": 251,
+          "pct": 13.671023965141613
+        },
+        "email": {
+          "count": 177,
+          "pct": 9.640522875816993
+        },
+        "phone": {
+          "count": 583,
+          "pct": 31.753812636165577
+        },
+        "money": {
+          "count": 566,
+          "pct": 30.82788671023965
+        },
+        "currency_symbol": {
+          "count": 550,
+          "pct": 29.956427015250544
+        },
+        "multiline": {
+          "count": 1251,
+          "pct": 68.13725490196079
+        },
+        "list_marker": {
+          "count": 147,
+          "pct": 8.006535947712418
+        },
+        "reporting_phrase": {
+          "count": 21,
+          "pct": 1.1437908496732025
+        },
+        "placeholder": {
+          "count": 33,
+          "pct": 1.7973856209150327
+        },
+        "html": {
+          "count": 0,
+          "pct": 0.0
+        }
+      }
+    },
+    "paired_delta": {
+      "characters": {
+        "min": -7671.0,
+        "p05": -1077.75,
+        "p25": -203.0,
+        "median": -54.0,
+        "p75": 22.0,
+        "p95": 106.0,
+        "max": 428.0,
+        "mean": -224.74727668845316
+      },
+      "words": {
+        "min": -1291.0,
+        "p05": -189.25,
+        "p25": -39.0,
+        "median": -14.0,
+        "p75": 1.0,
+        "p95": 15.0,
+        "max": 53.0,
+        "mean": -42.270152505446625
+      },
+      "uppercase_pct": {
+        "min": -79.3469796417844,
+        "p05": -8.759521024327242,
+        "p25": -3.0155864755418196,
+        "median": -1.256647624442597,
+        "p75": -0.3138195279069562,
+        "p95": 0.6859939213823167,
+        "max": 3.474388644192521,
+        "mean": -2.6831481568758524
+      },
+      "digit_pct": {
+        "min": -17.90877796901893,
+        "p05": -5.637335831086879,
+        "p25": -2.6423207851287547,
+        "median": -0.9342990648201457,
+        "p75": 0.0,
+        "p95": 0.8183246257936638,
+        "max": 4.148000663680104,
+        "mean": -1.5712721394472025
+      },
+      "punctuation_pct": {
+        "min": -41.802761805006305,
+        "p05": -4.028950758018015,
+        "p25": -1.3266724908995777,
+        "median": -0.43782377170715736,
+        "p75": 0.40384748258373626,
+        "p95": 1.8761594388278982,
+        "max": 6.663096932377023,
+        "mean": -0.7659949268474123
+      }
+    },
+    "paired_feature_changes": {
+      "url": {
+        "gained": 15,
+        "lost": 91
+      },
+      "email": {
+        "gained": 6,
+        "lost": 64
+      },
+      "phone": {
+        "gained": 51,
+        "lost": 251
+      },
+      "money": {
+        "gained": 16,
+        "lost": 549
+      },
+      "currency_symbol": {
+        "gained": 20,
+        "lost": 546
+      },
+      "multiline": {
+        "gained": 169,
+        "lost": 86
+      },
+      "list_marker": {
+        "gained": 53,
+        "lost": 65
+      },
+      "reporting_phrase": {
+        "gained": 17,
+        "lost": 44
+      },
+      "placeholder": {
+        "gained": 7,
+        "lost": 10
+      },
+      "html": {
+        "gained": 0,
+        "lost": 1
+      }
+    },
+    "shorter": 1223,
+    "same_character_length": 5,
+    "longer": 608
+  },
+  "methodology": {
+    "missing": "Пустое поле CSV; пробельные поля посчитаны отдельно.",
+    "normalization": "Диагностический casefold и схлопывание пробелов.",
+    "words": "Непустые фрагменты, разделённые пробельными символами.",
+    "duplicate_rows": "Строки группы. extra_rows — повторы сверх первой.",
+    "cross_class": "Разные целевые классы при одинаковом ключе текста.",
+    "text_features": "Эвристики. Доли рассчитаны среди непустых текстов.",
+    "character_pct": "Средняя по сообщениям доля от полной длины текста.",
+    "opening_five_words": "Совпадение первых пяти слов требует проверки.",
+    "paired_delta": "Переформулировка минус оригинал в одной строке."
+  }
+}
