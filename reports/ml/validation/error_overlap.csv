@@ -1,0 +1,16 @@
+left_model,right_model,shared_errors,left_only,right_only,union,jaccard
+dummy_prior,logistic_format,38,234,41,313,0.12140575079872204
+dummy_prior,logistic_word_tfidf,4,268,1,273,0.014652014652014652
+dummy_prior,logistic_char_tfidf,5,267,1,273,0.018315018315018316
+dummy_prior,logistic_word_char_tfidf,5,267,0,272,0.01838235294117647
+dummy_prior,catboost_structured,12,260,25,297,0.04040404040404041
+logistic_format,logistic_word_tfidf,2,77,3,82,0.024390243902439025
+logistic_format,logistic_char_tfidf,2,77,4,83,0.024096385542168676
+logistic_format,logistic_word_char_tfidf,2,77,3,82,0.024390243902439025
+logistic_format,catboost_structured,21,58,16,95,0.22105263157894736
+logistic_word_tfidf,logistic_char_tfidf,4,1,2,7,0.5714285714285714
+logistic_word_tfidf,logistic_word_char_tfidf,4,1,1,6,0.6666666666666666
+logistic_word_tfidf,catboost_structured,2,3,35,40,0.05
+logistic_char_tfidf,logistic_word_char_tfidf,5,1,0,6,0.8333333333333334
+logistic_char_tfidf,catboost_structured,2,4,35,41,0.04878048780487805
+logistic_word_char_tfidf,catboost_structured,2,3,35,40,0.05

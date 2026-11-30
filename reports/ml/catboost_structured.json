@@ -1,0 +1,167 @@
+{
+  "model_id": "catboost_structured",
+  "classifier_parameters": {
+    "iterations": 500,
+    "learning_rate": 0.05,
+    "depth": 5,
+    "l2_leaf_reg": 3.0,
+    "loss_function": "Logloss",
+    "thread_count": 4,
+    "random_seed": 42,
+    "use_best_model": false,
+    "verbose": false,
+    "allow_writing_files": false,
+    "task_type": "CPU"
+  },
+  "dataset_id": "Shouninger/ScamBench",
+  "dataset_revision": "48c8cb284a7f454644f4006103587da13c05a2ed",
+  "split_manifest_sha256": "d1e07cf17d8f16eedb0758dffbaab761518de4f210314457ed4bf1000cfa12e3",
+  "classification_threshold": 0.5,
+  "library_versions": {
+    "scikit-learn": "1.9.1",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "joblib": "1.6.0",
+    "catboost": "1.2.10"
+  },
+  "feature_names": [
+    "char_count",
+    "word_count",
+    "line_count",
+    "uppercase_ratio",
+    "digit_ratio",
+    "punctuation_ratio",
+    "whitespace_ratio",
+    "has_url",
+    "has_email",
+    "has_phone",
+    "has_money",
+    "has_currency_symbol",
+    "has_list_marker",
+    "has_html"
+  ],
+  "feature_definitions": {
+    "char_count": "Число символов Unicode в исходном тексте (len).",
+    "word_count": "Число фрагментов, разделённых пробельными символами (split).",
+    "line_count": "Число строк по splitlines, без добавочной строки в конце.",
+    "uppercase_ratio": "Доля заглавных букв (isupper) среди букв (isalpha).",
+    "digit_ratio": "Доля цифр (isdigit) среди всех символов.",
+    "punctuation_ratio": "Доля символов категории Unicode P среди всех символов.",
+    "whitespace_ratio": "Доля пробельных символов (isspace) среди всех символов.",
+    "has_url": "Совпадение с шаблоном URL: (?i)(?<![@\\w.])(?:https?://[^\\s<>]+|www\\.[^\\s<>]+|(?:[a-z0-9][a-z0-9-]*\\.)+(?:com|org|net|gov|edu|io|co|uk)\\b)",
+    "has_email": "Совпадение с шаблоном email: (?i)\\b[\\w.+-]+@[a-z0-9-]+(?:\\.[a-z0-9-]+)+\\b",
+    "has_phone": "Совпадение с шаблоном возможного номера: (?<![\\w$€£¥₹])(?:\\+\\d{1,3}[ .-]?)?(?:\\(\\d{3}\\)|\\d{3})[ .-]?\\d{3}[ .-]?\\d{4}(?![\\w])",
+    "has_money": "Совпадение с шаблоном суммы: (?i)(?:[$€£¥₹]\\s*\\d|\\b(?:USD|EUR|GBP|CAD|AUD)\\s*\\d|\\b\\d[\\d.,]*\\s*(?:USD|EUR|GBP|CAD|AUD|dollars?|euros?|pounds?)\\b)",
+    "has_currency_symbol": "Есть хотя бы один символ категории Unicode Sc.",
+    "has_list_marker": "Шаблон маркера списка: (?m)^[ \\t]*(?:[-*•]|\\d+[.)])[ \\t]+",
+    "has_html": "Совпадение с шаблоном HTML: (?i)</?(?:a|p|div|br|span|html|body)\\b"
+  },
+  "resolved_classifier_parameters": {
+    "nan_mode": "Min",
+    "eval_metric": "Logloss",
+    "iterations": 500,
+    "sampling_frequency": "PerTree",
+    "leaf_estimation_method": "Newton",
+    "random_score_type": "NormalWithModelSizeDecrease",
+    "grow_policy": "SymmetricTree",
+    "penalties_coefficient": 1,
+    "boosting_type": "Plain",
+    "model_shrink_mode": "Constant",
+    "feature_border_type": "GreedyLogSum",
+    "bayesian_matrix_reg": 0.10000000149011612,
+    "eval_fraction": 0,
+    "force_unit_auto_pair_weights": false,
+    "l2_leaf_reg": 3,
+    "random_strength": 1,
+    "rsm": 1,
+    "boost_from_average": false,
+    "model_size_reg": 0.5,
+    "pool_metainfo_options": {
+      "tags": {}
+    },
+    "subsample": 0.800000011920929,
+    "use_best_model": false,
+    "class_names": [
+      0,
+      1
+    ],
+    "random_seed": 42,
+    "depth": 5,
+    "posterior_sampling": false,
+    "border_count": 254,
+    "classes_count": 0,
+    "auto_class_weights": "None",
+    "sparse_features_conflict_fraction": 0,
+    "leaf_estimation_backtracking": "AnyImprovement",
+    "best_model_min_trees": 1,
+    "model_shrink_rate": 0,
+    "min_data_in_leaf": 1,
+    "loss_function": "Logloss",
+    "learning_rate": 0.05000000074505806,
+    "score_function": "Cosine",
+    "task_type": "CPU",
+    "leaf_estimation_iterations": 10,
+    "bootstrap_type": "MVS",
+    "max_leaves": 32
+  },
+  "tree_count": 500,
+  "feature_importance_method": "PredictionValuesChange",
+  "feature_importances": {
+    "char_count": 7.489418044397155,
+    "word_count": 6.129653096842169,
+    "line_count": 39.01131637906583,
+    "uppercase_ratio": 6.353469663256574,
+    "digit_ratio": 4.426181325661612,
+    "punctuation_ratio": 6.464199208695499,
+    "whitespace_ratio": 8.66732797785317,
+    "has_url": 1.6557207071995919,
+    "has_email": 2.406617938519849,
+    "has_phone": 5.976131833693777,
+    "has_money": 6.653936671739864,
+    "has_currency_symbol": 3.387050139574001,
+    "has_list_marker": 1.378977013500911,
+    "has_html": 0.0
+  },
+  "training_split": "train",
+  "evaluation_split": "validation",
+  "train": {
+    "count": 2555,
+    "class_counts": {
+      "Non-scam": 1271,
+      "Scam": 1284
+    }
+  },
+  "validation": {
+    "count": 548,
+    "class_counts": {
+      "Non-scam": 272,
+      "Scam": 276
+    }
+  },
+  "primary_metric": "f1",
+  "metrics": {
+    "f1": 0.9313543599257885,
+    "precision": 0.9543726235741445,
+    "recall": 0.9094202898550725,
+    "accuracy": 0.9324817518248175,
+    "roc_auc": 0.9835224850809888,
+    "average_precision": 0.9860665337500581,
+    "brier_score": 0.04731861714975027
+  },
+  "confusion_matrix": [
+    [
+      260,
+      12
+    ],
+    [
+      25,
+      251
+    ]
+  ],
+  "positive_score_range": {
+    "min": 0.0006726756873520234,
+    "max": 0.999983232604899
+  },
+  "training_seconds": 2.43279233307112,
+  "prediction_seconds": 0.41504437499679625
+}

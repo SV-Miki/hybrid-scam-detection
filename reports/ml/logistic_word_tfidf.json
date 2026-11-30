@@ -1,0 +1,110 @@
+{
+  "model_id": "logistic_word_tfidf",
+  "classifier_parameters": {
+    "C": 1.0,
+    "class_weight": null,
+    "dual": false,
+    "fit_intercept": true,
+    "intercept_scaling": 1,
+    "l1_ratio": 0.0,
+    "max_iter": 1000,
+    "n_jobs": null,
+    "random_state": 42,
+    "solver": "lbfgs",
+    "tol": 0.0001,
+    "verbose": 0,
+    "warm_start": false,
+    "regularization": "l2"
+  },
+  "dataset_id": "Shouninger/ScamBench",
+  "dataset_revision": "48c8cb284a7f454644f4006103587da13c05a2ed",
+  "split_manifest_sha256": "d1e07cf17d8f16eedb0758dffbaab761518de4f210314457ed4bf1000cfa12e3",
+  "classification_threshold": 0.5,
+  "library_versions": {
+    "scikit-learn": "1.9.1",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "joblib": "1.6.0"
+  },
+  "vectorization": {
+    "combination": null,
+    "transformer_weights": null,
+    "vectorizers": {
+      "word": {
+        "parameters": {
+          "analyzer": "word",
+          "binary": false,
+          "decode_error": "strict",
+          "dtype": "float64",
+          "encoding": "utf-8",
+          "input": "content",
+          "lowercase": true,
+          "max_df": 1.0,
+          "max_features": 50000,
+          "min_df": 2,
+          "ngram_range": [
+            1,
+            2
+          ],
+          "norm": "l2",
+          "preprocessor": null,
+          "smooth_idf": true,
+          "stop_words": null,
+          "strip_accents": null,
+          "sublinear_tf": true,
+          "token_pattern": "(?u)\\b\\w\\w+\\b",
+          "tokenizer": null,
+          "use_idf": true
+        },
+        "feature_count": 50000
+      }
+    },
+    "total_features": 50000
+  },
+  "n_iter": [
+    20
+  ],
+  "convergence_warning": false,
+  "training_split": "train",
+  "evaluation_split": "validation",
+  "train": {
+    "count": 2555,
+    "class_counts": {
+      "Non-scam": 1271,
+      "Scam": 1284
+    }
+  },
+  "validation": {
+    "count": 548,
+    "class_counts": {
+      "Non-scam": 272,
+      "Scam": 276
+    }
+  },
+  "primary_metric": "f1",
+  "metrics": {
+    "f1": 0.990990990990991,
+    "precision": 0.985663082437276,
+    "recall": 0.9963768115942029,
+    "accuracy": 0.9908759124087592,
+    "roc_auc": 0.9993739343563512,
+    "average_precision": 0.9993519339843984,
+    "brier_score": 0.027200763140160088
+  },
+  "confusion_matrix": [
+    [
+      268,
+      4
+    ],
+    [
+      1,
+      275
+    ]
+  ],
+  "positive_score_range": {
+    "min": 0.0362990241315951,
+    "max": 0.9750220366478494
+  },
+  "training_seconds": 1.0103191249072552,
+  "prediction_seconds": 0.10993191704619676
+}

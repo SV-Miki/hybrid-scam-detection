@@ -1,0 +1,128 @@
+{
+  "model_id": "logistic_format",
+  "classifier_parameters": {
+    "C": 1.0,
+    "class_weight": null,
+    "dual": false,
+    "fit_intercept": true,
+    "intercept_scaling": 1,
+    "l1_ratio": 0.0,
+    "max_iter": 1000,
+    "n_jobs": null,
+    "random_state": 42,
+    "solver": "lbfgs",
+    "tol": 0.0001,
+    "verbose": 0,
+    "warm_start": false,
+    "regularization": "l2"
+  },
+  "dataset_id": "Shouninger/ScamBench",
+  "dataset_revision": "48c8cb284a7f454644f4006103587da13c05a2ed",
+  "split_manifest_sha256": "d1e07cf17d8f16eedb0758dffbaab761518de4f210314457ed4bf1000cfa12e3",
+  "classification_threshold": 0.5,
+  "library_versions": {
+    "scikit-learn": "1.9.1",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "joblib": "1.6.0"
+  },
+  "feature_names": [
+    "char_count",
+    "word_count",
+    "line_count",
+    "uppercase_ratio",
+    "digit_ratio",
+    "punctuation_ratio",
+    "whitespace_ratio"
+  ],
+  "feature_definitions": {
+    "char_count": "Число символов Unicode в исходном тексте (len).",
+    "word_count": "Число фрагментов, разделённых пробельными символами (split).",
+    "line_count": "Число строк по splitlines, без добавочной строки в конце.",
+    "uppercase_ratio": "Доля заглавных букв (isupper) среди букв (isalpha).",
+    "digit_ratio": "Доля цифр (isdigit) среди всех символов.",
+    "punctuation_ratio": "Доля символов категории Unicode P среди всех символов.",
+    "whitespace_ratio": "Доля пробельных символов (isspace) среди всех символов."
+  },
+  "transformations": [
+    {
+      "name": "extract_format_features",
+      "features": [
+        "char_count",
+        "word_count",
+        "line_count",
+        "uppercase_ratio",
+        "digit_ratio",
+        "punctuation_ratio",
+        "whitespace_ratio"
+      ]
+    },
+    {
+      "name": "log1p",
+      "features": [
+        "char_count",
+        "word_count",
+        "line_count"
+      ]
+    },
+    {
+      "name": "StandardScaler",
+      "parameters": {
+        "copy": true,
+        "with_mean": true,
+        "with_std": true
+      }
+    }
+  ],
+  "standardized_coefficients": {
+    "char_count": -11.32214993523223,
+    "word_count": 11.102687124296775,
+    "line_count": -1.1725156664633014,
+    "uppercase_ratio": -0.245151459546794,
+    "digit_ratio": 0.7177354557535363,
+    "punctuation_ratio": 0.19536075719315363,
+    "whitespace_ratio": -1.1700970390246634
+  },
+  "training_split": "train",
+  "evaluation_split": "validation",
+  "train": {
+    "count": 2555,
+    "class_counts": {
+      "Non-scam": 1271,
+      "Scam": 1284
+    }
+  },
+  "validation": {
+    "count": 548,
+    "class_counts": {
+      "Non-scam": 272,
+      "Scam": 276
+    }
+  },
+  "primary_metric": "f1",
+  "metrics": {
+    "f1": 0.8561020036429873,
+    "precision": 0.8608058608058609,
+    "recall": 0.8514492753623188,
+    "accuracy": 0.8558394160583942,
+    "roc_auc": 0.9338235294117646,
+    "average_precision": 0.9231394619894049,
+    "brier_score": 0.10677577868114932
+  },
+  "confusion_matrix": [
+    [
+      234,
+      38
+    ],
+    [
+      41,
+      235
+    ]
+  ],
+  "positive_score_range": {
+    "min": 0.0021941707437561696,
+    "max": 0.9954344878498073
+  },
+  "training_seconds": 1.234935750020668,
+  "prediction_seconds": 0.2627499169902876
+}
