@@ -7,6 +7,7 @@ import numpy as np
 from numpy.typing import NDArray
 
 from hybrid_scam_detection.data.text_metrics import PATTERNS, PHONE
+from hybrid_scam_detection.ml.constants import EMBEDDING_DIMENSION
 
 # Порядок определений соответствует столбцам матрицы и коэффициентам модели.
 FORMAT_FEATURE_DEFINITIONS = {
@@ -87,3 +88,42 @@ def extract_structured_features(texts: Sequence[str]) -> NDArray[np.float64]:
     binary_count = len(STRUCTURED_FEATURE_NAMES) - len(FORMAT_FEATURE_NAMES)
     binary_features = np.asarray(flags, dtype=np.float64).reshape(-1, binary_count)
     return np.column_stack((format_features, binary_features))
+
+
+def semantic_feature_metadata(
+    *, include_structured: bool
+) -> dict[str, str | int | list[str]]:
+    """Описывает числовой вход в порядке столбцов обученной модели."""
+    names = [f"embedding_{index:03d}" for index in range(EMBEDDING_DIMENSION)]
+    if include_structured:
+        names = [*STRUCTURED_FEATURE_NAMES, *names]
+
+    return {
+        "input_type": "structured_and_embeddings"
+        if include_structured
+        else "embeddings",
+        "feature_count": len(names),
+        "feature_names": names,
+    }
+
+
+def build_semantic_features(
+    texts: Sequence[str],
+    embeddings: NDArray[np.float32],
+    *,
+    include_structured: bool,
+) -> NDArray[np.float32] | NDArray[np.float64]:
+    """Формирует числовой вход из выровненных текстов и эмбеддингов."""
+    from hybrid_scam_detection.ml.embeddings import validate_embeddings
+
+    validate_embeddings(embeddings, len(texts))
+    if not include_structured:
+        return embeddings
+
+    structured = extract_structured_features(texts)
+    if structured.shape != (len(texts), len(STRUCTURED_FEATURE_NAMES)) or not (
+        np.isfinite(structured).all()
+    ):
+        raise ValueError("Некорректная матрица структурированных признаков.")
+
+    return np.concatenate((structured, embeddings), axis=1)

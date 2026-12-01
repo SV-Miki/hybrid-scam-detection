@@ -25,9 +25,10 @@ class Partition:
 
     texts: tuple[str, ...]
     targets: tuple[int, ...]
-    message_ids: frozenset[str]
-    group_ids: frozenset[str]
+    message_ids: tuple[str, ...]
+    group_ids: tuple[str, ...]
     categories: tuple[str, ...]
+    table_sha256: str
 
 
 @dataclass(frozen=True)
@@ -53,8 +54,9 @@ def _read_partition(path: Path, expected_sha256: str) -> Partition:
         texts: list[str] = []
         targets: list[int] = []
         categories: list[str] = []
-        message_ids: set[str] = set()
-        group_ids: set[str] = set()
+        message_ids: list[str] = []
+        group_ids: list[str] = []
+        seen_message_ids: set[str] = set()
         with StringIO(contents.decode("utf-8"), newline="") as stream:
             records = csv.reader(stream, strict=True)
             if tuple(next(records, ())) != PARTITION_COLUMNS:
@@ -77,7 +79,7 @@ def _read_partition(path: Path, expected_sha256: str) -> Partition:
                         f"{path.name}, запись {number} — неверные данные."
                     )
 
-                if message_id in message_ids:
+                if message_id in seen_message_ids:
                     raise DatasetReadError(
                         f"{path.name} содержит повторяющийся message_id."
                     )
@@ -85,8 +87,9 @@ def _read_partition(path: Path, expected_sha256: str) -> Partition:
                 texts.append(text)
                 targets.append(TARGET_VALUES[target])
                 categories.append(category)
-                message_ids.add(message_id)
-                group_ids.add(group_id)
+                message_ids.append(message_id)
+                group_ids.append(group_id)
+                seen_message_ids.add(message_id)
     except (OSError, UnicodeError, csv.Error):
         raise DatasetReadError(f"Не удалось прочитать {path.name}.") from None
 
@@ -96,9 +99,10 @@ def _read_partition(path: Path, expected_sha256: str) -> Partition:
     return Partition(
         tuple(texts),
         tuple(targets),
-        frozenset(message_ids),
-        frozenset(group_ids),
+        tuple(message_ids),
+        tuple(group_ids),
         tuple(categories),
+        expected_sha256,
     )
 
 
@@ -129,10 +133,10 @@ def read_training_data(manifest_path: Path) -> TrainingData:
         _read_partition(manifest_path.parent / name, hashes[name]) for name in filenames
     )
 
-    if train.message_ids & validation.message_ids:
+    if not set(train.message_ids).isdisjoint(validation.message_ids):
         raise DatasetReadError("Train и Validation пересекаются по message_id.")
 
-    if train.group_ids & validation.group_ids:
+    if not set(train.group_ids).isdisjoint(validation.group_ids):
         raise DatasetReadError("Train и Validation пересекаются по group_id.")
 
     return TrainingData(revision, sha256(contents).hexdigest(), train, validation)

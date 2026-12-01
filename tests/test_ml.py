@@ -71,6 +71,14 @@ def test_reader_preserves_text_and_converts_targets(manifest: Path) -> None:
     assert data.train.texts == (ORIGINAL_TEXT, "NA", "Synthetic offer")
     assert data.train.targets == (0, 1, 1)
     assert all(type(target) is int for target in data.train.targets)
+    assert data.train.categories == ("employment",) * 3
+    assert data.train.message_ids == ("train-0", "train-1", "train-2")
+    assert data.train.group_ids == (
+        "train-group-0",
+        "train-group-1",
+        "train-group-2",
+    )
+    assert data.train.table_sha256 == sha256_file(manifest.with_name("train.csv"))
     assert data.validation.texts == ("Synthetic notice", "Synthetic claim")
     assert data.validation.targets == (0, 1)
     assert data.manifest_sha256 == sha256_file(manifest)

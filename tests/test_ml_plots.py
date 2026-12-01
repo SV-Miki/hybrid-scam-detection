@@ -7,16 +7,21 @@ from matplotlib.figure import Figure
 from sklearn.metrics import average_precision_score
 
 from hybrid_scam_detection.ml.metrics import evaluate_binary
-from hybrid_scam_detection.ml.models import MODEL_IDS
-from hybrid_scam_detection.ml.plots import PLOT_FILES, write_comparison_plots
+from hybrid_scam_detection.ml.models import MODEL_IDS, TEXT_MODEL_IDS
+from hybrid_scam_detection.ml.plots import (
+    MODEL_LABELS,
+    PLOT_FILES,
+    write_comparison_plots,
+)
 
 
 @pytest.mark.parametrize(
     ("names", "expected_axes"),
     [
         (("single-model",), 1),
-        (tuple(reversed(MODEL_IDS)), 6),
-        ((*MODEL_IDS, "future-model-1", "future-model-2"), 9),
+        (tuple(reversed(TEXT_MODEL_IDS)), 6),
+        (MODEL_IDS, 8),
+        ((*TEXT_MODEL_IDS, "future-model-1", "future-model-2"), 8),
     ],
 )
 def test_comparison_plots_adapt_to_model_count_and_split(
@@ -69,8 +74,9 @@ def test_comparison_plots_adapt_to_model_count_and_split(
     assert len(matrices) == expected_axes
     assert sum(axis.get_visible() for axis in matrices) == len(names)
     for name in names:
-        if name.startswith(("future-", "single-")):
-            assert name in {axis.get_title() for axis in matrices}
+        assert MODEL_LABELS.get(name, name) in {
+            axis.get_title().replace("\n", " ") for axis in matrices
+        }
 
     roc = drawn["roc_curves.png"].axes[0].lines
     pr = drawn["precision_recall_curves.png"].axes[0].lines

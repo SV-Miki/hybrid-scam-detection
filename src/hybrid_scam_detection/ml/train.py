@@ -6,12 +6,14 @@ from pathlib import Path
 
 from catboost import CatBoostError
 
+from hybrid_scam_detection.ml.constants import (
+    EMBEDDING_CACHE_DIR,
+    ML_REPORT_DIR,
+    MODEL_DIR,
+    MODEL_IDS,
+)
 from hybrid_scam_detection.ml.dataset import read_training_data
-from hybrid_scam_detection.ml.models import MODEL_IDS
 from hybrid_scam_detection.ml.training import train_and_save
-
-DEFAULT_MODEL_DIR = Path("artifacts/models")
-DEFAULT_REPORT_DIR = Path("reports/ml")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -24,14 +26,20 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--model-dir",
         type=Path,
-        default=DEFAULT_MODEL_DIR,
+        default=MODEL_DIR,
         help="Каталог модели (%(default)s).",
     )
     parser.add_argument(
         "--report-dir",
         type=Path,
-        default=DEFAULT_REPORT_DIR,
+        default=ML_REPORT_DIR,
         help="Каталог отчёта (%(default)s).",
+    )
+    parser.add_argument(
+        "--embedding-cache-dir",
+        type=Path,
+        default=EMBEDDING_CACHE_DIR,
+        help="Каталог проверенного кеша для моделей с эмбеддингами (%(default)s).",
     )
     args = parser.parse_args(argv)
 
@@ -45,7 +53,13 @@ def main(argv: list[str] | None = None) -> int:
             raise ValueError("Сохраняйте результаты вне каталога входного снимка.")
 
         data = read_training_data(manifest)
-        report = train_and_save(data, args.model, model_dir, report_dir)
+        report = train_and_save(
+            data,
+            args.model,
+            model_dir,
+            report_dir,
+            embedding_cache_dir=args.embedding_cache_dir.expanduser().resolve(),
+        )
     except (CatBoostError, ValueError, OSError) as error:
         print(f"Ошибка обучения. {error}", file=sys.stderr)
         return 1

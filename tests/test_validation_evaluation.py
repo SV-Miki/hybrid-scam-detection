@@ -8,15 +8,22 @@ import pytest
 from hybrid_scam_detection.common.file_io import sha256_file, write_csv
 from hybrid_scam_detection.data.constants import DATASET_ID
 from hybrid_scam_detection.data.schemas import PARTITION_COLUMNS
-from hybrid_scam_detection.ml import evaluation
+from hybrid_scam_detection.ml import embedding_cache, evaluation
 from hybrid_scam_detection.ml.dataset import TrainingData, read_training_data
+from hybrid_scam_detection.ml.embeddings import EMBEDDING_DIMENSION, EmbeddingResult
 from hybrid_scam_detection.ml.evaluate import main
 from hybrid_scam_detection.ml.evaluation import (
     category_metrics,
     error_overlap,
     evaluate_saved_model,
 )
-from hybrid_scam_detection.ml.models import DUMMY_PRIOR, MODEL_IDS
+from hybrid_scam_detection.ml.models import (
+    CATBOOST_EMBEDDINGS,
+    DUMMY_PRIOR,
+    EMBEDDING_MODEL_IDS,
+    MODEL_IDS,
+    TEXT_MODEL_IDS,
+)
 from hybrid_scam_detection.ml.training import train_and_save
 
 SECRET = "synthetic secret alpha alpha"
@@ -182,12 +189,146 @@ def test_overlap_distinguishes_pairwise_and_all_model_exclusive_errors() -> None
     assert totals["per_model"]["c"] == {"errors": 2, "exclusive_errors": 0}
 
 
-def test_cli_writes_only_aggregate_reports(snapshot: Path, tmp_path: Path) -> None:
+@pytest.fixture
+def semantic_artifacts(
+    snapshot: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> tuple[TrainingData, Path, Path, Path]:
+    """Сохраняет классификаторы с синтетическим кешем без MiniLM."""
+    cache, models, reports = (tmp_path / name for name in ("cache", "models", "saved"))
+
+    def fake_extract(
+        _: object, texts: tuple[str, ...], batch_size: int
+    ) -> EmbeddingResult:
+        vectors = np.zeros((len(texts), EMBEDDING_DIMENSION), dtype=np.float32)
+        for index, text in enumerate(texts):
+            vectors[index, len(text)] = 1
+        return EmbeddingResult(vectors, len(texts), 0.0, 0.0)
+
+    with monkeypatch.context() as patch:
+        patch.setattr(embedding_cache, "load_encoder", lambda **_: object())
+        patch.setattr(embedding_cache, "extract_embeddings", fake_extract)
+        embedding_cache.generate_embeddings(snapshot, cache, tmp_path / "cache.json")
+
+    def unexpected_encoder(*args: object, **kwargs: object) -> None:
+        pytest.fail("Энкодер не должен запускаться при оценке сохранённых моделей.")
+
+    monkeypatch.setattr(embedding_cache, "load_encoder", unexpected_encoder)
+    monkeypatch.setattr(embedding_cache, "extract_embeddings", unexpected_encoder)
     data = read_training_data(snapshot)
-    models, reports, output = (
-        tmp_path / name for name in ("models", "saved", "comparison")
+    for model_id in EMBEDDING_MODEL_IDS:
+        train_and_save(data, model_id, models, reports, embedding_cache_dir=cache)
+    return data, models, reports, cache
+
+
+@pytest.mark.parametrize(
+    "field", ["encoder_config", "feature_names", "embedding_cache"]
+)
+def test_numeric_model_rejects_incompatible_metadata(
+    field: str, semantic_artifacts: tuple[TrainingData, Path, Path, Path]
+) -> None:
+    data, models, reports, cache = semantic_artifacts
+    path = models / f"{CATBOOST_EMBEDDINGS}.metadata.json"
+    metadata = json.loads(path.read_text())
+    expected = field
+    if field == "embedding_cache":
+        expected = "embedding_file_sha256"
+        metadata[field]["validation"][expected] = "incorrect"
+    elif field == "feature_names":
+        metadata[field].reverse()
+    else:
+        metadata[field]["overlap"] += 1
+    path.write_text(json.dumps(metadata))
+
+    with pytest.raises(ValueError, match=expected):
+        evaluate_saved_model(
+            CATBOOST_EMBEDDINGS, data, models, reports, embedding_cache_dir=cache
+        )
+
+
+@pytest.mark.parametrize(
+    ("field", "invalid_value"),
+    [
+        ("encoder_config", None),
+        ("embedding_cache", []),
+        ("embedding_cache.validation", None),
+        ("input_shapes", None),
+        ("input_shapes.validation", {"rows": 4}),
+        ("input_shapes.validation", [4.0, 384]),
+    ],
+)
+def test_cli_reports_malformed_semantic_metadata(
+    field: str,
+    invalid_value: object,
+    semantic_artifacts: tuple[TrainingData, Path, Path, Path],
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+    snapshot: Path,
+    tmp_path: Path,
+) -> None:
+    _, models, reports, cache = semantic_artifacts
+    path = models / f"{CATBOOST_EMBEDDINGS}.metadata.json"
+    metadata = json.loads(path.read_text())
+    parent = metadata
+    *parents, key = field.split(".")
+    for component in parents:
+        parent = parent[component]
+    parent[key] = invalid_value
+    path.write_text(json.dumps(metadata))
+
+    monkeypatch.setattr(evaluation, "MODEL_IDS", (CATBOOST_EMBEDDINGS,))
+    assert (
+        main(
+            [
+                "--manifest",
+                str(snapshot),
+                "--model-dir",
+                str(models),
+                "--report-dir",
+                str(reports),
+                "--embedding-cache-dir",
+                str(cache),
+                "--output-dir",
+                str(tmp_path / "comparison"),
+            ]
+        )
+        == 1
     )
-    for model_id in MODEL_IDS:
+    diagnostic = capsys.readouterr().err
+    assert CATBOOST_EMBEDDINGS in diagnostic
+    assert field in diagnostic
+
+
+def test_numeric_model_detects_saved_metric_differences(
+    semantic_artifacts: tuple[TrainingData, Path, Path, Path],
+) -> None:
+    data, models, reports, cache = semantic_artifacts
+    path = reports / f"{CATBOOST_EMBEDDINGS}.json"
+    report = json.loads(path.read_text())
+    report["metrics"]["f1"] = 0.123
+    path.write_text(json.dumps(report))
+    result = evaluate_saved_model(
+        CATBOOST_EMBEDDINGS, data, models, reports, embedding_cache_dir=cache
+    )
+    assert result.differences.keys() == {"f1"}
+
+
+def test_cli_writes_only_aggregate_reports(
+    snapshot: Path,
+    tmp_path: Path,
+    semantic_artifacts: tuple[TrainingData, Path, Path, Path],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    data, models, reports, cache = semantic_artifacts
+    output = tmp_path / "comparison"
+    original_load = embedding_cache.load_partition_embeddings
+    loaded = []
+
+    def track_cache(*args: object) -> tuple:
+        loaded.append(args[1])
+        return original_load(*args)
+
+    monkeypatch.setattr(embedding_cache, "load_partition_embeddings", track_cache)
+    for model_id in TEXT_MODEL_IDS:
         train_and_save(data, model_id, models, reports)
 
     assert (
@@ -199,6 +340,8 @@ def test_cli_writes_only_aggregate_reports(snapshot: Path, tmp_path: Path) -> No
                 str(models),
                 "--report-dir",
                 str(reports),
+                "--embedding-cache-dir",
+                str(cache),
                 "--output-dir",
                 str(output),
             ]
@@ -217,8 +360,17 @@ def test_cli_writes_only_aggregate_reports(snapshot: Path, tmp_path: Path) -> No
 
     with (output / "comparison.csv").open(newline="") as stream:
         rows = list(csv.DictReader(stream))
+    assert loaded == ["validation"]
     assert [row["model_id"] for row in rows] == list(MODEL_IDS)
     assert rows[0]["feature_count"] == "0"
-    assert rows[-1]["feature_count"] == "14"
+    assert [row["feature_count"] for row in rows[-3:]] == ["14", "384", "398"]
+    with (output / "error_overlap.csv").open(newline="") as stream:
+        pairs = list(csv.DictReader(stream))
+    assert len(pairs) == 28
+    for pair in pairs:
+        for field in ("shared", "left_only", "right_only"):
+            assert int(pair[f"{field}_errors" if field == "shared" else field]) == (
+                int(pair[f"{field}_fp"]) + int(pair[f"{field}_fn"])
+            )
     report = json.loads((output / "summary.json").read_text())
     assert report["verification"]["differences"] == {}

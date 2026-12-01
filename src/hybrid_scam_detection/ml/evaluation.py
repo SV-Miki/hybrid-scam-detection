@@ -16,14 +16,25 @@ from numpy.typing import NDArray
 
 from hybrid_scam_detection.common.file_io import format_json, write_csv
 from hybrid_scam_detection.data.constants import CATEGORIES, DATASET_ID
+from hybrid_scam_detection.ml.constants import (
+    CATBOOST_STRUCTURED_EMBEDDINGS,
+    DEFAULT_BATCH_SIZE,
+    DUMMY_PRIOR,
+    EMBEDDING_CACHE_DIR,
+    EMBEDDING_MODEL_IDS,
+    MODEL_IDS,
+)
 from hybrid_scam_detection.ml.dataset import TrainingData
-from hybrid_scam_detection.ml.features import extract_format_features
+from hybrid_scam_detection.ml.features import (
+    build_semantic_features,
+    extract_format_features,
+    semantic_feature_metadata,
+)
 from hybrid_scam_detection.ml.metrics import (
     DECISION_THRESHOLD,
     POSITIVE_LABEL,
     evaluate_binary,
 )
-from hybrid_scam_detection.ml.models import DUMMY_PRIOR, MODEL_IDS
 from hybrid_scam_detection.ml.plots import PLOT_FILES, write_comparison_plots
 
 # Импортируемые модели имеют одинаковый порог, сравниваем только погрешность вычислений.
@@ -123,14 +134,78 @@ def _compare_metrics(actual: dict[str, Any], saved: dict[str, Any]) -> dict[str,
     return differences
 
 
-def evaluate_saved_model(
-    name: str, data: TrainingData, model_dir: Path, report_dir: Path
-) -> ModelEvaluation:
-    """Проверяет артефакт перед загрузкой и оценивает его на Validation."""
-    if name not in MODEL_IDS:
-        raise ValueError("Неизвестный идентификатор модели.")
+def _metadata_object(
+    parent: dict[str, Any], key: str, model_name: str, *, prefix: str = ""
+) -> dict[str, Any]:
+    """Читает вложенный объект с диагностикой по имени модели и поля."""
+    value = parent.get(key)
+    if not isinstance(value, dict):
+        raise ValueError(f"{model_name}: поле {prefix}{key} должно быть объектом.")
 
-    metadata_path = model_dir / f"{name}.metadata.json"
+    return value
+
+
+def _semantic_validation_input(
+    name: str,
+    data: TrainingData,
+    metadata: dict[str, Any],
+    embeddings: tuple[NDArray[np.float32], dict[str, Any]],
+) -> NDArray[np.float32] | NDArray[np.float64]:
+    """Сверяет входы Validation с контрактом числового классификатора."""
+    from hybrid_scam_detection.ml.embedding_cache import (
+        cache_model_identity,
+        encoder_config,
+    )
+
+    vectors, cache_info = embeddings
+    include_structured = name == CATBOOST_STRUCTURED_EMBEDDINGS
+    saved_config = _metadata_object(metadata, "encoder_config", name)
+    expected_config = {
+        key: cache_info[key] for key in encoder_config(DEFAULT_BATCH_SIZE)
+    }
+    if saved_config != expected_config:
+        raise ValueError(f"{name}: не соответствует поле encoder_config.")
+
+    expected = semantic_feature_metadata(include_structured=include_structured)
+    for key, value in expected.items():
+        if metadata.get(key) != value:
+            raise ValueError(f"{name}: не соответствует поле {key}.")
+
+    identity = _metadata_object(metadata, "embedding_cache", name)
+    validation_identity = _metadata_object(
+        identity, "validation", name, prefix="embedding_cache."
+    )
+    for key, value in cache_model_identity(cache_info).items():
+        if validation_identity.get(key) != value:
+            raise ValueError(f"{name}: кеш Validation не соответствует полю {key}.")
+
+    saved_shapes = _metadata_object(metadata, "input_shapes", name)
+    validation_shape = saved_shapes.get("validation")
+    if (
+        not isinstance(validation_shape, list)
+        or len(validation_shape) != 2
+        or any(type(size) is not int for size in validation_shape)
+    ):
+        raise ValueError(
+            f"{name}: input_shapes.validation должен содержать два целых числа."
+        )
+
+    inputs = build_semantic_features(
+        data.validation.texts, vectors, include_structured=include_structured
+    )
+    if validation_shape != list(inputs.shape):
+        raise ValueError(f"{name}: не соответствует поле input_shapes.validation.")
+    if metadata.get("input_dtype") != str(inputs.dtype):
+        raise ValueError(f"{name}: не соответствует поле input_dtype.")
+
+    return inputs
+
+
+def _read_saved_artifacts(
+    name: str, data: TrainingData, model_path: Path, report_dir: Path
+) -> tuple[bytes, dict[str, Any], dict[str, Any]]:
+    """Читает согласованные метаданные, отчёт и проверенные байты модели."""
+    metadata_path = model_path.with_suffix(".metadata.json")
     report_path = report_dir / f"{name}.json"
     metadata, saved = _read_object(metadata_path), _read_object(report_path)
     _check_identity(metadata, name, data, metadata_path)
@@ -138,7 +213,6 @@ def evaluate_saved_model(
     if saved.get("evaluation_split") != "validation":
         raise ValueError(f"{report_path.name}: ожидался исходный отчёт по Validation.")
 
-    model_path = model_dir / f"{name}.joblib"
     if model_path.is_symlink():
         raise ValueError(f"{model_path.name}: ожидался обычный локальный файл.")
 
@@ -147,19 +221,55 @@ def evaluate_saved_model(
     if sha256(model_bytes).hexdigest() != metadata.get("model_sha256"):
         raise ValueError(f"{model_path.name}: SHA-256 модели не совпадает.")
 
+    return model_bytes, metadata, saved
+
+
+def evaluate_saved_model(
+    name: str,
+    data: TrainingData,
+    model_dir: Path,
+    report_dir: Path,
+    *,
+    embedding_cache_dir: Path | None = None,
+    validation_embeddings: tuple[NDArray[np.float32], dict[str, Any]] | None = None,
+) -> ModelEvaluation:
+    """Проверяет артефакт перед загрузкой и оценивает его на Validation."""
+    if name not in MODEL_IDS:
+        raise ValueError("Неизвестный идентификатор модели.")
+
+    model_path = model_dir / f"{name}.joblib"
+    model_bytes, metadata, saved = _read_saved_artifacts(
+        name, data, model_path, report_dir
+    )
+
+    inputs: tuple[str, ...] | NDArray[np.float32] | NDArray[np.float64]
+    is_semantic = name in EMBEDDING_MODEL_IDS
+    if is_semantic:
+        if validation_embeddings is None:
+            from hybrid_scam_detection.ml.embedding_cache import (
+                load_partition_embeddings,
+            )
+
+            validation_embeddings = load_partition_embeddings(
+                data, "validation", embedding_cache_dir or EMBEDDING_CACHE_DIR
+            )
+        inputs = _semantic_validation_input(name, data, metadata, validation_embeddings)
+    else:
+        inputs = data.validation.texts
+
     model = joblib.load(BytesIO(model_bytes))
     if set(model.classes_) != {0, 1}:
         raise ValueError(f"{model_path.name}: ожидались классы 0 и 1.")
 
-    column = list(model.classes_).index(POSITIVE_LABEL)
-    scores = model.predict_proba(data.validation.texts)[:, column]
-    actual = evaluate_binary(data.validation.targets, scores)
-    differences = _compare_metrics(actual, saved)
-
     # Для TF-IDF размерность берём у классификатора, словари остаются в модели.
     feature_count = 0
     if name != DUMMY_PRIOR:
-        classifier = model.named_steps["classifier"]
+        if is_semantic and not isinstance(model, CatBoostClassifier):
+            raise ValueError(
+                f"{model_path.name}: ожидался числовой CatBoostClassifier."
+            )
+
+        classifier = model if is_semantic else model.named_steps["classifier"]
         # После загрузки CatBoost хранит ширину модели в списке имён признаков.
         feature_count = (
             len(classifier.feature_names_)
@@ -176,6 +286,11 @@ def evaluate_saved_model(
                 f"{model_path.name}: число признаков расходится с метаданными."
             )
 
+    column = list(model.classes_).index(POSITIVE_LABEL)
+    scores = model.predict_proba(inputs)[:, column]
+    actual = evaluate_binary(data.validation.targets, scores)
+    differences = _compare_metrics(actual, saved)
+
     comparison = {
         "model_id": name,
         "feature_count": feature_count,
@@ -183,6 +298,11 @@ def evaluate_saved_model(
         **_confusion_counts(actual["confusion_matrix"]),
         "training_seconds": float(saved["training_seconds"]),
         "prediction_seconds": float(saved["prediction_seconds"]),
+        "prediction_input": "numeric_matrix" if is_semantic else "raw_text",
+        "cache_load_seconds": saved["cache_load_seconds"] if is_semantic else None,
+        "feature_matrix_seconds": saved["feature_matrix_seconds"]
+        if is_semantic
+        else None,
     }
     return ModelEvaluation(comparison, scores, differences)
 
@@ -230,12 +350,25 @@ def category_metrics(
 
 def error_overlap(
     errors: dict[str, NDArray[np.bool_]],
+    targets: NDArray[np.int_] | None = None,
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     """Считает попарные и общие пересечения ошибок без построчного вывода."""
     pairs = []
     for (left_name, left), (right_name, right) in combinations(errors.items(), 2):
         common = int(np.count_nonzero(left & right))
         union = int(np.count_nonzero(left | right))
+        by_outcome = {}
+        if targets is not None:
+            for outcome, label in (("fp", 0), ("fn", 1)):
+                stratum = targets == label
+                by_outcome[f"shared_{outcome}"] = int((left & right & stratum).sum())
+                by_outcome[f"left_only_{outcome}"] = int(
+                    (left & ~right & stratum).sum()
+                )
+                by_outcome[f"right_only_{outcome}"] = int(
+                    (~left & right & stratum).sum()
+                )
+
         pairs.append(
             {
                 "left_model": left_name,
@@ -245,6 +378,7 @@ def error_overlap(
                 "right_only": int(right.sum()) - common,
                 "union": union,
                 "jaccard": common / union if union else None,
+                **by_outcome,
             }
         )
 
@@ -295,19 +429,43 @@ def _format_profiles(
 
 
 def write_validation_reports(
-    data: TrainingData, model_dir: Path, report_dir: Path, output: Path
+    data: TrainingData,
+    model_dir: Path,
+    report_dir: Path,
+    output: Path,
+    *,
+    embedding_cache_dir: Path | None = None,
 ) -> bool:
-    """Оценивает шесть моделей и сохраняет только агрегаты; сообщает о расхождениях."""
+    """Оценивает восемь моделей и сохраняет только агрегаты."""
+    from hybrid_scam_detection.ml.embedding_cache import (
+        load_partition_embeddings,
+    )
+
     if set(data.validation.categories) - KNOWN_CATEGORIES:
         raise ValueError("Validation содержит неизвестные значения категории.")
 
     if any((output / name).is_symlink() for name in PUBLIC_FILES):
         raise ValueError("Выходные файлы не должны быть символическими ссылками.")
 
+    embeddings = load_partition_embeddings(
+        data, "validation", embedding_cache_dir or EMBEDDING_CACHE_DIR
+    )
     evaluations = {
-        name: evaluate_saved_model(name, data, model_dir, report_dir)
+        name: evaluate_saved_model(
+            name, data, model_dir, report_dir, validation_embeddings=embeddings
+        )
         for name in MODEL_IDS
     }
+    return _write_comparison(data, evaluations, embeddings[1]["generation"], output)
+
+
+def _write_comparison(
+    data: TrainingData,
+    evaluations: dict[str, ModelEvaluation],
+    embedding_generation: dict[str, Any],
+    output: Path,
+) -> bool:
+    """Агрегирует оценки и сохраняет сравнительные таблицы и графики."""
     targets = np.asarray(data.validation.targets)
     categories = np.asarray(data.validation.categories)
     comparison = [evaluation.comparison for evaluation in evaluations.values()]
@@ -320,7 +478,7 @@ def write_validation_reports(
         name: (evaluation.scores >= DECISION_THRESHOLD) != targets
         for name, evaluation in evaluations.items()
     }
-    pairwise, overlap = error_overlap(errors)
+    pairwise, overlap = error_overlap(errors, targets)
     differences = {
         name: evaluation.differences
         for name, evaluation in evaluations.items()
@@ -336,7 +494,13 @@ def write_validation_reports(
             "absolute_and_relative_tolerance": METRIC_TOLERANCE,
             "differences": differences,
         },
-        "timing": "Замеры из исходных одиночных запусков, без повторного бенчмарка.",
+        "timing": {
+            "source": "Исходные одиночные запуски, без повторного бенчмарка.",
+            "raw_text": "predict_proba включает преобразования текста.",
+            "numeric_matrix": "Замер predict_proba на готовой матрице, без MiniLM.",
+            "cache_and_features": "Замеры для Train и Validation вместе, в секундах.",
+            "validation_embedding_generation_reference": embedding_generation,
+        },
         "limitations": [
             "Validation не является независимой итоговой оценкой.",
             "Переносимость на другие источники сообщений не проверялась.",

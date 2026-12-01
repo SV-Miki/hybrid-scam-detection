@@ -12,8 +12,10 @@ from matplotlib.figure import Figure
 from numpy.typing import NDArray
 from sklearn.metrics import precision_recall_curve, roc_curve
 
-from hybrid_scam_detection.ml.models import (
+from hybrid_scam_detection.ml.constants import (
+    CATBOOST_EMBEDDINGS,
     CATBOOST_STRUCTURED,
+    CATBOOST_STRUCTURED_EMBEDDINGS,
     DUMMY_PRIOR,
     LOGISTIC_CHAR_TFIDF,
     LOGISTIC_FORMAT,
@@ -29,6 +31,8 @@ MODEL_LABELS = {
     LOGISTIC_CHAR_TFIDF: "Char TF-IDF",
     LOGISTIC_WORD_CHAR_TFIDF: "Word + Char TF-IDF",
     CATBOOST_STRUCTURED: "CatBoost Structured",
+    CATBOOST_EMBEDDINGS: "CatBoost Embeddings",
+    CATBOOST_STRUCTURED_EMBEDDINGS: "CatBoost Structured + Embeddings",
 }
 PLOT_FILES = (
     "metrics_comparison.png",
@@ -49,7 +53,7 @@ def _figure(size: tuple[float, float], title: str) -> Figure:
 def _plot_metrics(summary: Sequence[Mapping[str, Any]], split_name: str) -> Figure:
     """Сравнивает F1, Precision, Recall и Brier по моделям."""
     figure = _figure(
-        (12, max(4.2, 1.4 + 0.7 * len(summary))), f"Сравнение моделей · {split_name}"
+        (14, max(4.2, 1.4 + 0.7 * len(summary))), f"Сравнение моделей · {split_name}"
     )
     scores, brier = figure.subplots(ncols=2, gridspec_kw={"width_ratios": [1.4, 1]})
     positions = np.arange(len(summary))
@@ -92,7 +96,7 @@ def _plot_metrics(summary: Sequence[Mapping[str, Any]], split_name: str) -> Figu
 
 def _plot_confusion(summary: Sequence[Mapping[str, Any]], split_name: str) -> Figure:
     """Рисует матрицы ошибок в общей цветовой шкале."""
-    columns = min(3, len(summary))
+    columns = min(4 if len(summary) == 8 else 3, len(summary))
     rows = ceil(len(summary) / columns)
     figure = _figure(
         (3.4 * columns, 3.15 * rows + 0.2), f"Матрицы ошибок · {split_name}"
@@ -113,7 +117,9 @@ def _plot_confusion(summary: Sequence[Mapping[str, Any]], split_name: str) -> Fi
             )
 
         axis.set(
-            title=MODEL_LABELS.get(row["model_id"], row["model_id"]),
+            title=MODEL_LABELS.get(row["model_id"], row["model_id"]).replace(
+                " + Embeddings", " +\nEmbeddings"
+            ),
             xticks=[0, 1],
             yticks=[0, 1],
             xticklabels=["Non-scam", "Scam"],
@@ -140,9 +146,12 @@ def _plot_curve(
     title, metric = (
         ("Precision–Recall", "AP") if precision_recall else ("ROC", "ROC-AUC")
     )
-    figure = _figure((8.4, 6), f"{title} · {split_name}")
+    figure = _figure((10.5, 6), f"{title} · {split_name}")
     axis = figure.subplots()
-    palette = color_sequences["tab10"]
+    # Серый оставляем опорной линии, чтобы она отличалась от моделей в легенде.
+    palette = [
+        color for index, color in enumerate(color_sequences["tab10"]) if index != 7
+    ]
     styles = ("-", "--", "-.", ":")
     for index, (name, predictions) in enumerate(scores.items()):
         value = metric_values[name]
@@ -180,7 +189,7 @@ def _plot_curve(
 
     axis.set(xlim=(-0.01, 1.01), ylim=(-0.01, 1.03))
     axis.grid()
-    axis.legend(loc="lower right", fontsize=9)
+    axis.legend(loc="center left", bbox_to_anchor=(1.01, 0.5), fontsize=9)
     return figure
 
 

@@ -8,7 +8,17 @@
     "absolute_and_relative_tolerance": 1e-09,
     "differences": {}
   },
-  "timing": "Замеры из исходных одиночных запусков, без повторного бенчмарка.",
+  "timing": {
+    "source": "Исходные одиночные запуски, без повторного бенчмарка.",
+    "raw_text": "predict_proba включает преобразования текста.",
+    "numeric_matrix": "Замер predict_proba на готовой матрице, без MiniLM.",
+    "cache_and_features": "Замеры для Train и Validation вместе, в секундах.",
+    "validation_embedding_generation_reference": {
+      "chunk_count": 1141,
+      "tokenization_seconds": 0.09386158373672515,
+      "embedding_seconds": 17.435661460040137
+    }
+  },
   "limitations": [
     "Validation не является независимой итоговой оценкой.",
     "Переносимость на другие источники сообщений не проверялась.",
@@ -17,11 +27,11 @@
   ],
   "error_summary": {
     "all_models_wrong": 2,
-    "any_model_wrong": 324,
+    "any_model_wrong": 327,
     "per_model": {
       "dummy_prior": {
         "errors": 272,
-        "exclusive_errors": 224
+        "exclusive_errors": 220
       },
       "logistic_format": {
         "errors": 79,
@@ -29,7 +39,7 @@
       },
       "logistic_word_tfidf": {
         "errors": 5,
-        "exclusive_errors": 1
+        "exclusive_errors": 0
       },
       "logistic_char_tfidf": {
         "errors": 6,
@@ -41,7 +51,15 @@
       },
       "catboost_structured": {
         "errors": 37,
-        "exclusive_errors": 9
+        "exclusive_errors": 7
+      },
+      "catboost_embeddings": {
+        "errors": 15,
+        "exclusive_errors": 3
+      },
+      "catboost_structured_embeddings": {
+        "errors": 9,
+        "exclusive_errors": 0
       }
     }
   },
@@ -125,6 +143,36 @@
       },
       "correct": {
         "median_chars": 744.0,
+        "median_words": 116.0,
+        "median_lines": 9.0
+      }
+    },
+    "catboost_embeddings": {
+      "fp": {
+        "median_chars": 1057.0,
+        "median_words": 156.0,
+        "median_lines": 31.0
+      },
+      "fn": {
+        "median_chars": 462.0,
+        "median_words": 79.5,
+        "median_lines": 3.0
+      },
+      "correct": {
+        "median_chars": 752.0,
+        "median_words": 116.0,
+        "median_lines": 9.0
+      }
+    },
+    "catboost_structured_embeddings": {
+      "fp": {
+        "median_chars": 788.0,
+        "median_words": 121.5,
+        "median_lines": 17.0
+      },
+      "fn": null,
+      "correct": {
+        "median_chars": 752.0,
         "median_words": 116.0,
         "median_lines": 9.0
       }

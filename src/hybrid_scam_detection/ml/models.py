@@ -7,20 +7,41 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import FeatureUnion, Pipeline
 from sklearn.preprocessing import FunctionTransformer, StandardScaler
 
+from hybrid_scam_detection.ml.constants import (
+    CATBOOST_EMBEDDINGS,
+    CATBOOST_STRUCTURED,
+    CATBOOST_STRUCTURED_EMBEDDINGS,
+    DUMMY_PRIOR,
+    EMBEDDING_MODEL_IDS,
+    LOGISTIC_CHAR_TFIDF,
+    LOGISTIC_FORMAT,
+    LOGISTIC_WORD_CHAR_TFIDF,
+    LOGISTIC_WORD_TFIDF,
+    MODEL_IDS,
+    TEXT_MODEL_IDS,
+    TFIDF_MODEL_IDS,
+)
 from hybrid_scam_detection.ml.features import (
     extract_format_features,
     extract_structured_features,
     log_format_counts,
 )
 
-DUMMY_PRIOR = "dummy_prior"
-LOGISTIC_FORMAT = "logistic_format"
-LOGISTIC_WORD_TFIDF = "logistic_word_tfidf"
-LOGISTIC_CHAR_TFIDF = "logistic_char_tfidf"
-LOGISTIC_WORD_CHAR_TFIDF = "logistic_word_char_tfidf"
-CATBOOST_STRUCTURED = "catboost_structured"
-TFIDF_MODEL_IDS = (LOGISTIC_WORD_TFIDF, LOGISTIC_CHAR_TFIDF, LOGISTIC_WORD_CHAR_TFIDF)
-MODEL_IDS = (DUMMY_PRIOR, LOGISTIC_FORMAT, *TFIDF_MODEL_IDS, CATBOOST_STRUCTURED)
+__all__ = [
+    "CATBOOST_EMBEDDINGS",
+    "CATBOOST_STRUCTURED",
+    "CATBOOST_STRUCTURED_EMBEDDINGS",
+    "DUMMY_PRIOR",
+    "EMBEDDING_MODEL_IDS",
+    "LOGISTIC_CHAR_TFIDF",
+    "LOGISTIC_FORMAT",
+    "LOGISTIC_WORD_CHAR_TFIDF",
+    "LOGISTIC_WORD_TFIDF",
+    "MODEL_IDS",
+    "TEXT_MODEL_IDS",
+    "TFIDF_MODEL_IDS",
+    "create_model",
+]
 
 
 def _logistic_classifier() -> LogisticRegression:
@@ -51,7 +72,24 @@ def _tfidf_vectorizer(analyzer: str) -> TfidfVectorizer:
     )
 
 
-def create_model(model_id: str) -> DummyClassifier | Pipeline:
+def _catboost_classifier() -> CatBoostClassifier:
+    """Создаёт общий классификатор для трёх наборов признаков."""
+    return CatBoostClassifier(
+        iterations=500,
+        depth=5,
+        learning_rate=0.05,
+        l2_leaf_reg=3.0,
+        loss_function="Logloss",
+        random_seed=42,
+        task_type="CPU",
+        thread_count=4,
+        verbose=False,
+        allow_writing_files=False,
+        use_best_model=False,
+    )
+
+
+def create_model(model_id: str) -> DummyClassifier | Pipeline | CatBoostClassifier:
     """Создаёт модель с согласованными параметрами."""
     if model_id == DUMMY_PRIOR:
         return DummyClassifier(strategy="prior")
@@ -88,21 +126,12 @@ def create_model(model_id: str) -> DummyClassifier | Pipeline:
                 ),
                 (
                     "classifier",
-                    CatBoostClassifier(
-                        iterations=500,
-                        depth=5,
-                        learning_rate=0.05,
-                        l2_leaf_reg=3.0,
-                        loss_function="Logloss",
-                        random_seed=42,
-                        task_type="CPU",
-                        thread_count=4,
-                        verbose=False,
-                        allow_writing_files=False,
-                        use_best_model=False,
-                    ),
+                    _catboost_classifier(),
                 ),
             ]
         )
+
+    if model_id in EMBEDDING_MODEL_IDS:
+        return _catboost_classifier()
 
     raise ValueError(f"Неизвестная модель: {model_id}.")
