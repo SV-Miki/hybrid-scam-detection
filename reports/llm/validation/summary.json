@@ -1,0 +1,498 @@
+{
+  "provenance": {
+    "revision": "48c8cb284a7f454644f4006103587da13c05a2ed",
+    "split_manifest_sha256": "d1e07cf17d8f16eedb0758dffbaab761518de4f210314457ed4bf1000cfa12e3",
+    "validation_sha256": "a929b3b62f52be10c3bab6795017a677dbe22c0fcfe4b6769ed2a7e6b5c7f025",
+    "rewrites_sha256": "ff661cf947c7cdad59fc894e8342f40e458a44312fc692ac100a6a1e8fc7ca9c",
+    "rewrites_manifest_sha256": "4ae695cf78871fa1d05af7cb8e36a29a345d29695d5caef24091fd20a7a1c8e9"
+  },
+  "algorithm_version": "1",
+  "llm": {
+    "ollama_version": "0.40.19",
+    "ollama_model": "qwen3:4b-instruct-2507-q4_K_M",
+    "ollama_model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "template_sha256": "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541",
+    "revision": "48c8cb284a7f454644f4006103587da13c05a2ed",
+    "prompt_version": "1",
+    "prompt_sha256": "9cb1c0a0c037e58cb219dd8e1855bca8c3d13f43bc82c95ed30c918bce392a6a",
+    "schema_sha256": "a5bfb3d2f5b3ef69cd32fbb5250bc84186d39dbc1481b8377ff1b729f9c22e4e",
+    "config": {
+      "base_url": "http://localhost:11434",
+      "endpoint": "/api/chat",
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 8192,
+      "num_predict": 256,
+      "think": false,
+      "keep_alive": "10m",
+      "timeout_seconds": 60,
+      "stream": false
+    }
+  },
+  "ml_threshold": 0.5,
+  "context_method": "UTF-8 bytes of message and system prompt, plus 512 template and 256 generation tokens; conservative proxy, not exact tokenization.",
+  "planned": 824,
+  "new_attempts": 756,
+  "pilot_reused": 34,
+  "coverage_by_status": {
+    "context_guard": 34,
+    "success": 776,
+    "interrupted": 2,
+    "failed": 12
+  },
+  "unavailable_by_reason": {
+    "Conservative context estimate exceeds num_ctx.": 34,
+    "Interrupted after recording request intent.": 2,
+    "Ответ Ollama обрезан по лимиту генерации.": 12
+  },
+  "comparison": [
+    {
+      "subset": "original",
+      "model": "Qwen3",
+      "scope": "all_planned",
+      "planned": 548,
+      "covered": 500,
+      "coverage": 0.9124087591240876,
+      "correct": 442,
+      "errors": 58,
+      "missing": 48,
+      "correct_over_planned": 0.8065693430656934,
+      "precision": 0.9285714285714286,
+      "recall": 0.8435114503816794,
+      "f1": 0.884,
+      "accuracy": 0.884,
+      "tn": 221,
+      "fp": 17,
+      "fn": 41,
+      "tp": 221
+    },
+    {
+      "subset": "original",
+      "model": "logistic_word_tfidf",
+      "scope": "all_planned",
+      "planned": 548,
+      "covered": 548,
+      "coverage": 1.0,
+      "correct": 543,
+      "errors": 5,
+      "missing": 0,
+      "correct_over_planned": 0.9908759124087592,
+      "precision": 0.985663082437276,
+      "recall": 0.9963768115942029,
+      "f1": 0.990990990990991,
+      "accuracy": 0.9908759124087592,
+      "tn": 268,
+      "fp": 4,
+      "fn": 1,
+      "tp": 275
+    },
+    {
+      "subset": "original",
+      "model": "logistic_word_tfidf",
+      "scope": "llm_success_only",
+      "planned": 500,
+      "covered": 500,
+      "coverage": 1.0,
+      "correct": 495,
+      "errors": 5,
+      "missing": 0,
+      "correct_over_planned": 0.99,
+      "precision": 0.9849056603773585,
+      "recall": 0.9961832061068703,
+      "f1": 0.9905123339658444,
+      "accuracy": 0.99,
+      "tn": 234,
+      "fp": 4,
+      "fn": 1,
+      "tp": 261
+    },
+    {
+      "subset": "rewrite",
+      "model": "Qwen3",
+      "scope": "all_planned",
+      "planned": 276,
+      "covered": 276,
+      "coverage": 1.0,
+      "correct": 55,
+      "errors": 221,
+      "missing": 0,
+      "correct_over_planned": 0.19927536231884058,
+      "precision": null,
+      "recall": 0.19927536231884058,
+      "f1": null,
+      "accuracy": null,
+      "tn": 0,
+      "fp": 0,
+      "fn": 221,
+      "tp": 55
+    },
+    {
+      "subset": "rewrite",
+      "model": "logistic_word_tfidf",
+      "scope": "all_planned",
+      "planned": 276,
+      "covered": 276,
+      "coverage": 1.0,
+      "correct": 273,
+      "errors": 3,
+      "missing": 0,
+      "correct_over_planned": 0.9891304347826086,
+      "precision": null,
+      "recall": 0.9891304347826086,
+      "f1": null,
+      "accuracy": null,
+      "tn": 0,
+      "fp": 0,
+      "fn": 3,
+      "tp": 273
+    },
+    {
+      "subset": "rewrite",
+      "model": "logistic_word_tfidf",
+      "scope": "llm_success_only",
+      "planned": 276,
+      "covered": 276,
+      "coverage": 1.0,
+      "correct": 273,
+      "errors": 3,
+      "missing": 0,
+      "correct_over_planned": 0.9891304347826086,
+      "precision": null,
+      "recall": 0.9891304347826086,
+      "f1": null,
+      "accuracy": null,
+      "tn": 0,
+      "fp": 0,
+      "fn": 3,
+      "tp": 273
+    }
+  ],
+  "error_overlap": {
+    "original": {
+      "all": {
+        "compared": 500,
+        "shared": 1,
+        "llm_only": 57,
+        "ml_only": 4,
+        "both_correct": 438
+      },
+      "by_category": {
+        "advance fee loan": {
+          "compared": 40,
+          "shared": 0,
+          "llm_only": 2,
+          "ml_only": 0,
+          "both_correct": 38
+        },
+        "employment": {
+          "compared": 175,
+          "shared": 0,
+          "llm_only": 32,
+          "ml_only": 1,
+          "both_correct": 142
+        },
+        "imposter": {
+          "compared": 44,
+          "shared": 0,
+          "llm_only": 6,
+          "ml_only": 1,
+          "both_correct": 37
+        },
+        "investment": {
+          "compared": 7,
+          "shared": 0,
+          "llm_only": 1,
+          "ml_only": 1,
+          "both_correct": 5
+        },
+        "lottery": {
+          "compared": 56,
+          "shared": 1,
+          "llm_only": 0,
+          "ml_only": 1,
+          "both_correct": 54
+        },
+        "tech support": {
+          "compared": 178,
+          "shared": 0,
+          "llm_only": 16,
+          "ml_only": 0,
+          "both_correct": 162
+        }
+      }
+    },
+    "rewrite": {
+      "all": {
+        "compared": 276,
+        "shared": 3,
+        "llm_only": 218,
+        "ml_only": 0,
+        "both_correct": 55
+      },
+      "by_category": {
+        "advance fee loan": {
+          "compared": 40,
+          "shared": 0,
+          "llm_only": 32,
+          "ml_only": 0,
+          "both_correct": 8
+        },
+        "employment": {
+          "compared": 85,
+          "shared": 3,
+          "llm_only": 78,
+          "ml_only": 0,
+          "both_correct": 4
+        },
+        "imposter": {
+          "compared": 44,
+          "shared": 0,
+          "llm_only": 38,
+          "ml_only": 0,
+          "both_correct": 6
+        },
+        "investment": {
+          "compared": 6,
+          "shared": 0,
+          "llm_only": 4,
+          "ml_only": 0,
+          "both_correct": 2
+        },
+        "lottery": {
+          "compared": 55,
+          "shared": 0,
+          "llm_only": 27,
+          "ml_only": 0,
+          "both_correct": 28
+        },
+        "tech support": {
+          "compared": 46,
+          "shared": 0,
+          "llm_only": 39,
+          "ml_only": 0,
+          "both_correct": 7
+        }
+      }
+    }
+  },
+  "paired_transitions": {
+    "llm_all_pairs": {
+      "1_to_1": 54,
+      "1_to_0": 167,
+      "0_to_1": 0,
+      "0_to_0": 41,
+      "incomplete": 14
+    },
+    "ml_all_pairs": {
+      "1_to_1": 272,
+      "1_to_0": 3,
+      "0_to_1": 1,
+      "0_to_0": 0,
+      "incomplete": 0
+    },
+    "ml_on_completed_llm_pairs": {
+      "1_to_1": 259,
+      "1_to_0": 2,
+      "0_to_1": 1,
+      "0_to_0": 0,
+      "incomplete": 0
+    }
+  },
+  "timing": {
+    "new": {
+      "statuses": {
+        "success": 742,
+        "interrupted": 2,
+        "failed": 12
+      },
+      "attempt_elapsed_seconds": {
+        "count": 754,
+        "sum": 5498.0532269635005,
+        "median": 6.561256624991074,
+        "mean": 7.291847781118701,
+        "p90": 11.649017983279194,
+        "max": 18.896534208906814
+      },
+      "stats": {
+        "http_seconds": {
+          "count": 742,
+          "sum": 5309.270695739426,
+          "median": 6.489757061994169,
+          "mean": 7.155351341966881,
+          "p90": 11.29432246661745,
+          "max": 18.89544966700487
+        },
+        "total_seconds": {
+          "count": 742,
+          "sum": 5306.86082234,
+          "median": 6.487282271,
+          "mean": 7.152103534150943,
+          "p90": 11.2908249542,
+          "max": 18.892578667
+        },
+        "load_seconds": {
+          "count": 742,
+          "sum": 9.781766716,
+          "median": 0.001478271,
+          "mean": 0.01318297401078167,
+          "p90": 0.0022744003,
+          "max": 2.812396667
+        },
+        "prompt_eval_count": {
+          "count": 742,
+          "sum": 296855.0,
+          "median": 312.0,
+          "mean": 400.0741239892183,
+          "p90": 733.5999999999999,
+          "max": 1547.0
+        },
+        "prompt_eval_cached_count": {
+          "count": 742,
+          "sum": 123864.0,
+          "median": 166.0,
+          "mean": 166.93261455525607,
+          "p90": 168.0,
+          "max": 538.0
+        },
+        "prompt_eval_seconds": {
+          "count": 742,
+          "sum": 862.220260997,
+          "median": 0.7132240000000001,
+          "mean": 1.1620219150902964,
+          "p90": 2.7296098999999994,
+          "max": 6.785765
+        },
+        "eval_count": {
+          "count": 742,
+          "sum": 86470.0,
+          "median": 96.0,
+          "mean": 116.53638814016172,
+          "p90": 193.89999999999998,
+          "max": 256.0
+        },
+        "eval_seconds": {
+          "count": 742,
+          "sum": 4404.415997991,
+          "median": 4.884051,
+          "mean": 5.935870617238544,
+          "p90": 9.9932681,
+          "max": 15.649453
+        }
+      },
+      "tokens_per_second": 19.63256877630129,
+      "generation_rate_sample_count": 742
+    },
+    "pilot_historical": {
+      "statuses": {
+        "success": 34
+      },
+      "attempt_elapsed_seconds": {
+        "count": 0,
+        "sum": null,
+        "median": null,
+        "mean": null,
+        "p90": null,
+        "max": null
+      },
+      "stats": {
+        "http_seconds": {
+          "count": 34,
+          "sum": 257.97493091446813,
+          "median": 7.101937874569558,
+          "mean": 7.587497968072592,
+          "p90": 11.122263820492662,
+          "max": 14.9474269580096
+        },
+        "total_seconds": {
+          "count": 34,
+          "sum": 257.849229752,
+          "median": 7.098752666499999,
+          "mean": 7.583800875058825,
+          "p90": 11.1184970124,
+          "max": 14.942866875
+        },
+        "load_seconds": {
+          "count": 34,
+          "sum": 2.8734128749999996,
+          "median": 0.001379104,
+          "mean": 0.08451214338235295,
+          "p90": 0.0023673081,
+          "max": 2.823439625
+        },
+        "prompt_eval_count": {
+          "count": 34,
+          "sum": 14158.0,
+          "median": 336.5,
+          "mean": 416.4117647058824,
+          "p90": 747.6,
+          "max": 1413.0
+        },
+        "prompt_eval_cached_count": {
+          "count": 34,
+          "sum": 5498.0,
+          "median": 166.0,
+          "mean": 161.7058823529412,
+          "p90": 168.0,
+          "max": 170.0
+        },
+        "prompt_eval_seconds": {
+          "count": 34,
+          "sum": 42.286667,
+          "median": 0.8435364999999999,
+          "mean": 1.2437255,
+          "p90": 2.7817494,
+          "max": 5.94044
+        },
+        "eval_count": {
+          "count": 34,
+          "sum": 4169.0,
+          "median": 105.5,
+          "mean": 122.61764705882354,
+          "p90": 186.6,
+          "max": 246.0
+        },
+        "eval_seconds": {
+          "count": 34,
+          "sum": 211.54917,
+          "median": 5.330153,
+          "mean": 6.222034411764705,
+          "p90": 9.558396499999999,
+          "max": 12.11307
+        }
+      },
+      "tokens_per_second": 19.707002395707814,
+      "generation_rate_sample_count": 34
+    },
+    "first_attempt_to_last_finish_seconds_including_pauses": 12044.466626
+  },
+  "manual_review": {
+    "n_per_subset": 6,
+    "selection": "First two per stratum, then fill, in planned order.",
+    "strata": [
+      "shared error",
+      "LLM-only error",
+      "other successful classification"
+    ],
+    "criteria": [
+      "Whether red flags and explanation are supported by the supplied text.",
+      "Whether the response distinguishes reporting from direct solicitation.",
+      "Whether it avoids asserting sender authenticity from surface cues.",
+      "Whether the explanation is concise and the flags nonredundant."
+    ],
+    "queued": 12,
+    "findings": {
+      "reviewed": 12,
+      "grounded": 5,
+      "unsupported_claim": 7,
+      "concise": 2,
+      "redundant_flags": 1
+    }
+  },
+  "limitations": [
+    "Context is estimated; stop does not rule out input truncation.",
+    "Missing results are left unclassified.",
+    "Rewrites inherit Scam labels; only positive-class recall is measured.",
+    "Validation only. No threshold selection or hybrid decisions."
+  ]
+}

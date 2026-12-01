@@ -17,7 +17,7 @@ from huggingface_hub.errors import (
 
 from hybrid_scam_detection.data import download
 
-COMMIT = "1" * 40
+COMMIT = "48c8cb284a7f454644f4006103587da13c05a2ed"
 OTHER_COMMIT = "2" * 40
 CSV_FILES = ("Non-scam/example.csv", "Scam/nested/example.csv", "Scam/another.csv")
 
@@ -115,7 +115,7 @@ def test_repeat_run_reuses_completed_revision(
 
     assert first == second == tmp_path / "data" / "raw" / COMMIT / "manifest.json"
     assert info.call_count == 2
-    assert info.call_args.kwargs["revision"] == "main"
+    assert info.call_args.kwargs["revision"] == COMMIT
     snapshot.assert_called_once()
 
 
@@ -130,7 +130,7 @@ def test_revisions_remain_separate(hub: tuple[Mock, Mock], tmp_path: Path) -> No
     output = tmp_path / "raw"
 
     first = download.download_dataset(output)
-    second = download.download_dataset(output)
+    second = download.download_dataset(output, revision=OTHER_COMMIT)
 
     assert (first.parent.name, second.parent.name) == (COMMIT, OTHER_COMMIT)
     assert (first.parent / CSV_FILES[0]).read_text(encoding="utf-8") == "text\nold\n"

@@ -186,7 +186,9 @@ def test_eda_cli_exports_aggregates_only(manifest: Path, tmp_path: Path) -> None
     output = tmp_path / "results"
 
     assert main(["--manifest", str(manifest), "--output-dir", str(output)]) == 0
-    assert len(list(output.glob("*.csv"))) == 8
+    assert {path.name for path in output.iterdir() if path.suffix != ".png"} == {
+        "report.json"
+    }
     assert len(list(output.glob("*.png"))) == 5
 
     for path in output.iterdir():

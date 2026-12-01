@@ -6,10 +6,19 @@ authors = [
     { name = "Vladislav Shilov" }
 ]
 requires-python = ">=3.12,<3.13"
-dependencies = ["huggingface-hub (>=2.5.0,<3.0.0)", "pandas (>=3.1.1,<4.0.0)", "numpy (>=2.5.5,<3.0.0)", "matplotlib (>=3.11.2,<4.0.0)", "scikit-learn (>=1.9.1,<2.0.0)", "joblib (==1.6.0)", "catboost (==1.2.10)", "sentence-transformers (>=6.3.0,<7.0.0)", "torch (==2.15.0)", "transformers (==5.24.1)"]
+dependencies = [
+    "numpy (>=2.5.5,<3.0.0)",
+    "scikit-learn (>=1.9.1,<2.0.0)",
+    "joblib (==1.6.0)",
+    "httpx (>=0.28.1,<0.29.0)",
+    "pydantic (>=2.14.4,<3.0.0)",
+]
 
 [tool.poetry]
 package-mode = true
+
+[tool.poetry.group.research]
+optional = true
 
 [tool.ruff]
 target-version = "py312"
@@ -30,6 +39,15 @@ requires = ["poetry-core>=2.0.0,<3.0.0"]
 build-backend = "poetry.core.masonry.api"
 
 [dependency-groups]
+research = [
+    "huggingface-hub (>=2.5.0,<3.0.0)",
+    "pandas (>=3.1.1,<4.0.0)",
+    "matplotlib (>=3.11.2,<4.0.0)",
+    "catboost (==1.2.10)",
+    "sentence-transformers (>=6.3.0,<7.0.0)",
+    "torch (==2.15.0)",
+    "transformers (==5.24.1)",
+]
 dev = [
     "pytest (>=9.2.0,<10.0.0)",
     "pytest-cov (>=7.1.0,<8.0.0)",

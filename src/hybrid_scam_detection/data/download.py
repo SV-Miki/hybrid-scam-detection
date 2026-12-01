@@ -26,12 +26,13 @@ from hybrid_scam_detection.data.constants import (
     COMMIT_HASH,
     DATASET_FOLDERS,
     DATASET_ID,
+    DATASET_REVISION,
     MANIFEST_NAME,
 )
 
-# Штатный локальный путь и ветка исходного снимка.
+# Штатный локальный путь и закреплённый снимок.
 DEFAULT_OUTPUT_DIR = Path("data/raw")
-DEFAULT_REVISION = "main"
+DEFAULT_REVISION = DATASET_REVISION
 
 
 class DatasetDownloadError(Exception):

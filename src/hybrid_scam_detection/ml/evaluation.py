@@ -1,8 +1,8 @@
 """Повторная оценка сохранённых моделей и агрегированный анализ ошибок."""
 
 import json
+from collections.abc import Sequence
 from dataclasses import dataclass
-from hashlib import sha256
 from io import BytesIO
 from itertools import combinations
 from math import isclose, isfinite
@@ -13,9 +13,12 @@ import joblib
 import numpy as np
 from catboost import CatBoostClassifier
 from numpy.typing import NDArray
+from sklearn.dummy import DummyClassifier
+from sklearn.pipeline import Pipeline
 
 from hybrid_scam_detection.common.file_io import format_json, write_csv
 from hybrid_scam_detection.data.constants import CATEGORIES, DATASET_ID
+from hybrid_scam_detection.ml.artifacts import read_verified_model_bytes
 from hybrid_scam_detection.ml.constants import (
     CATBOOST_STRUCTURED_EMBEDDINGS,
     DEFAULT_BATCH_SIZE,
@@ -85,7 +88,9 @@ def _check_identity(
             raise ValueError(f"{path.name}: не соответствует поле {key}.")
 
 
-def _compare_metrics(actual: dict[str, Any], saved: dict[str, Any]) -> dict[str, Any]:
+def compare_validation_metrics(
+    actual: dict[str, Any], saved: dict[str, Any]
+) -> dict[str, Any]:
     """Определяет расхождения, превышающие погрешность вычислений."""
     saved_metrics = saved.get("metrics")
     if not isinstance(saved_metrics, dict):
@@ -145,7 +150,7 @@ def _metadata_object(
     return value
 
 
-def _semantic_validation_input(
+def semantic_validation_input(
     name: str,
     data: TrainingData,
     metadata: dict[str, Any],
@@ -201,7 +206,7 @@ def _semantic_validation_input(
     return inputs
 
 
-def _read_saved_artifacts(
+def read_saved_artifacts(
     name: str, data: TrainingData, model_path: Path, report_dir: Path
 ) -> tuple[bytes, dict[str, Any], dict[str, Any]]:
     """Читает согласованные метаданные, отчёт и проверенные байты модели."""
@@ -213,50 +218,15 @@ def _read_saved_artifacts(
     if saved.get("evaluation_split") != "validation":
         raise ValueError(f"{report_path.name}: ожидался исходный отчёт по Validation.")
 
-    if model_path.is_symlink():
-        raise ValueError(f"{model_path.name}: ожидался обычный локальный файл.")
-
-    # Хеш проверяется именно для тех байтов, которые десериализует joblib.
-    model_bytes = model_path.read_bytes()
-    if sha256(model_bytes).hexdigest() != metadata.get("model_sha256"):
-        raise ValueError(f"{model_path.name}: SHA-256 модели не совпадает.")
-
+    model_bytes = read_verified_model_bytes(model_path, metadata.get("model_sha256"))
     return model_bytes, metadata, saved
 
 
-def evaluate_saved_model(
-    name: str,
-    data: TrainingData,
-    model_dir: Path,
-    report_dir: Path,
-    *,
-    embedding_cache_dir: Path | None = None,
-    validation_embeddings: tuple[NDArray[np.float32], dict[str, Any]] | None = None,
-) -> ModelEvaluation:
-    """Проверяет артефакт перед загрузкой и оценивает его на Validation."""
-    if name not in MODEL_IDS:
-        raise ValueError("Неизвестный идентификатор модели.")
-
-    model_path = model_dir / f"{name}.joblib"
-    model_bytes, metadata, saved = _read_saved_artifacts(
-        name, data, model_path, report_dir
-    )
-
-    inputs: tuple[str, ...] | NDArray[np.float32] | NDArray[np.float64]
+def load_verified_classifier(
+    name: str, model_path: Path, model_bytes: bytes, metadata: dict[str, Any]
+) -> tuple[DummyClassifier | Pipeline | CatBoostClassifier, int]:
+    """Десериализует проверенные read_saved_artifacts байты и сверяет модель."""
     is_semantic = name in EMBEDDING_MODEL_IDS
-    if is_semantic:
-        if validation_embeddings is None:
-            from hybrid_scam_detection.ml.embedding_cache import (
-                load_partition_embeddings,
-            )
-
-            validation_embeddings = load_partition_embeddings(
-                data, "validation", embedding_cache_dir or EMBEDDING_CACHE_DIR
-            )
-        inputs = _semantic_validation_input(name, data, metadata, validation_embeddings)
-    else:
-        inputs = data.validation.texts
-
     model = joblib.load(BytesIO(model_bytes))
     if set(model.classes_) != {0, 1}:
         raise ValueError(f"{model_path.name}: ожидались классы 0 и 1.")
@@ -286,10 +256,57 @@ def evaluate_saved_model(
                 f"{model_path.name}: число признаков расходится с метаданными."
             )
 
+    return model, feature_count
+
+
+def positive_class_scores(
+    model: DummyClassifier | Pipeline | CatBoostClassifier,
+    inputs: Sequence[str] | NDArray[np.float32] | NDArray[np.float64],
+) -> NDArray[np.float64]:
+    """Возвращает оценки Scam из уже проверенного классификатора."""
     column = list(model.classes_).index(POSITIVE_LABEL)
-    scores = model.predict_proba(inputs)[:, column]
+    return model.predict_proba(inputs)[:, column]
+
+
+def evaluate_saved_model(
+    name: str,
+    data: TrainingData,
+    model_dir: Path,
+    report_dir: Path,
+    *,
+    embedding_cache_dir: Path | None = None,
+    validation_embeddings: tuple[NDArray[np.float32], dict[str, Any]] | None = None,
+) -> ModelEvaluation:
+    """Проверяет артефакт перед загрузкой и оценивает его на Validation."""
+    if name not in MODEL_IDS:
+        raise ValueError("Неизвестный идентификатор модели.")
+
+    model_path = model_dir / f"{name}.joblib"
+    model_bytes, metadata, saved = read_saved_artifacts(
+        name, data, model_path, report_dir
+    )
+
+    inputs: tuple[str, ...] | NDArray[np.float32] | NDArray[np.float64]
+    is_semantic = name in EMBEDDING_MODEL_IDS
+    if is_semantic:
+        if validation_embeddings is None:
+            from hybrid_scam_detection.ml.embedding_cache import (
+                load_partition_embeddings,
+            )
+
+            validation_embeddings = load_partition_embeddings(
+                data, "validation", embedding_cache_dir or EMBEDDING_CACHE_DIR
+            )
+        inputs = semantic_validation_input(name, data, metadata, validation_embeddings)
+    else:
+        inputs = data.validation.texts
+
+    model, feature_count = load_verified_classifier(
+        name, model_path, model_bytes, metadata
+    )
+    scores = positive_class_scores(model, inputs)
     actual = evaluate_binary(data.validation.targets, scores)
-    differences = _compare_metrics(actual, saved)
+    differences = compare_validation_metrics(actual, saved)
 
     comparison = {
         "model_id": name,
