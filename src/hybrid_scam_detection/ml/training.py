@@ -218,6 +218,16 @@ def _describe_classifier(
     return metadata, feature_effects
 
 
+def _check_output_paths(*paths: Path) -> None:
+    """Защищает уже существующие результаты обучения от перезаписи."""
+    for path in paths:
+        if path.exists() or path.is_symlink():
+            raise ValueError(
+                f"Выходной путь уже занят — {path}. "
+                "Укажите свободные каталоги через --model-dir и --report-dir."
+            )
+
+
 def train_and_save(
     data: TrainingData,
     model_id: str,
@@ -227,6 +237,11 @@ def train_and_save(
     embedding_cache_dir: Path = EMBEDDING_CACHE_DIR,
 ) -> dict[str, Any]:
     """Обучает модель, измеряет Validation и сохраняет агрегаты."""
+    model_path = model_dir / f"{model_id}.joblib"
+    metadata_path = model_dir / f"{model_id}.metadata.json"
+    report_path = report_dir / f"{model_id}.json"
+    _check_output_paths(model_path, metadata_path, report_path)
+
     if set(data.train.targets) != set(CLASS_LABELS.values()):
         raise ValueError("Для обучения в Train должны присутствовать оба класса.")
 
@@ -287,13 +302,8 @@ def train_and_save(
         "prediction_seconds": prediction_seconds,
     }
 
-    model_path = model_dir / f"{model_id}.joblib"
-    metadata_path = model_dir / f"{model_id}.metadata.json"
-    report_path = report_dir / f"{model_id}.json"
+    _check_output_paths(model_path, metadata_path, report_path)
     for path in (model_path, metadata_path, report_path):
-        if path.is_symlink():
-            raise ValueError("Выходные файлы не должны быть символическими ссылками.")
-
         path.parent.mkdir(parents=True, exist_ok=True)
 
     joblib.dump(model, model_path)

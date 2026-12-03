@@ -8,6 +8,7 @@ from fnmatch import fnmatchcase
 from pathlib import Path, PurePosixPath
 from shutil import copyfile
 from tempfile import TemporaryDirectory
+from warnings import warn
 
 from huggingface_hub import HfApi, snapshot_download
 from huggingface_hub.errors import (
@@ -22,12 +23,18 @@ from huggingface_hub.errors import (
     XetDownloadError,
 )
 
+from hybrid_scam_detection.common.file_io import sha256_file
 from hybrid_scam_detection.data.constants import (
     COMMIT_HASH,
     DATASET_FOLDERS,
     DATASET_ID,
     DATASET_REVISION,
     MANIFEST_NAME,
+)
+from hybrid_scam_detection.data.reader import (
+    RAW_MANIFEST_VERSION,
+    DatasetReadError,
+    read_raw_manifest,
 )
 
 # Штатный локальный путь и закреплённый снимок.
@@ -92,31 +99,46 @@ def _expected_csv_files(filenames: list[str]) -> list[PurePosixPath]:
 
 
 def _published_manifest(
-    revision_dir: Path, manifest: str, csv_files: list[PurePosixPath]
+    revision_dir: Path, revision: str, csv_files: list[PurePosixPath]
 ) -> Path | None:
     """Проверяет ранее опубликованную копию датасета."""
     if not revision_dir.exists() and not revision_dir.is_symlink():
         return None
 
     manifest_path = revision_dir / MANIFEST_NAME
-    if (
-        not revision_dir.is_symlink()
-        and manifest_path.is_file()
-        and manifest_path.read_text(encoding="utf-8", errors="replace") == manifest
-        and all((revision_dir / path).is_file() for path in csv_files)
-    ):
-        return manifest_path
-
-    raise DatasetDownloadError(
-        "Локальный каталог ревизии неполон или содержит другой manifest. "
-        "Укажите другой --output-dir или переместите существующий каталог."
-    )
+    try:
+        if revision_dir.is_symlink() or manifest_path.is_symlink():
+            raise DatasetReadError(
+                "Снимок или manifest является символической ссылкой."
+            )
+        manifest = read_raw_manifest(manifest_path)
+        if manifest.revision != revision or manifest.paths != csv_files:
+            raise DatasetReadError(
+                "Ревизия или список файлов отличается от данных Hub."
+            )
+        checksums = manifest.csv_sha256
+        for relative_path in csv_files:
+            path = (revision_dir / relative_path).resolve()
+            if not path.is_relative_to(revision_dir) or not path.is_file():
+                raise DatasetReadError(f"Отсутствует CSV снимка {relative_path}.")
+            if (
+                checksums is not None
+                and sha256_file(path) != checksums[relative_path.as_posix()]
+            ):
+                raise DatasetReadError(
+                    f"SHA-256 CSV {relative_path} не совпадает с manifest."
+                )
+    except DatasetReadError as error:
+        raise DatasetDownloadError(f"Локальный каталог ревизии — {error}") from None
+    if checksums is None:
+        warn("Исторический manifest не содержит ожидаемых SHA-256 CSV.", stacklevel=2)
+    return manifest_path
 
 
 def _publish_snapshot(
     snapshot_dir: Path,
     revision_dir: Path,
-    manifest: str,
+    revision: str,
     csv_files: list[PurePosixPath],
 ) -> Path:
     """Публикует полностью собранную ревизию одним переименованием."""
@@ -132,7 +154,18 @@ def _publish_snapshot(
             destination.parent.mkdir(parents=True, exist_ok=True)
             copyfile(snapshot_dir / path, destination)
 
-        (staging_dir / MANIFEST_NAME).write_text(manifest, encoding="utf-8")
+        manifest = {
+            "dataset_id": DATASET_ID,
+            "revision": revision,
+            "files": [path.as_posix() for path in csv_files],
+            "format_version": RAW_MANIFEST_VERSION,
+            "csv_sha256": {
+                path.as_posix(): sha256_file(staging_dir / path) for path in csv_files
+            },
+        }
+        (staging_dir / MANIFEST_NAME).write_text(
+            json.dumps(manifest, indent=2) + "\n", encoding="utf-8"
+        )
 
         try:
             staging_dir.rename(revision_dir)
@@ -140,7 +173,7 @@ def _publish_snapshot(
             if error.errno not in (errno.EEXIST, errno.ENOTEMPTY):
                 raise
             # Другой процесс мог опубликовать тот же commit во время копирования.
-            published = _published_manifest(revision_dir, manifest, csv_files)
+            published = _published_manifest(revision_dir, revision, csv_files)
             if published is None:
                 raise
             return published
@@ -172,18 +205,7 @@ def download_dataset(
             [sibling.rfilename for sibling in dataset.siblings or []]
         )
         revision_dir = output_dir.expanduser().resolve() / commit_hash
-        manifest = (
-            json.dumps(
-                {
-                    "dataset_id": DATASET_ID,
-                    "revision": commit_hash,
-                    "files": [path.as_posix() for path in csv_files],
-                },
-                indent=2,
-            )
-            + "\n"
-        )
-        published = _published_manifest(revision_dir, manifest, csv_files)
+        published = _published_manifest(revision_dir, commit_hash, csv_files)
         if published is not None:
             return published
 
@@ -197,7 +219,7 @@ def download_dataset(
             )
         )
 
-        return _publish_snapshot(snapshot_dir, revision_dir, manifest, csv_files)
+        return _publish_snapshot(snapshot_dir, revision_dir, commit_hash, csv_files)
     except (
         HTTPError,
         LocalEntryNotFoundError,

@@ -30,7 +30,16 @@ def read_verified_model_bytes(path: Path, expected_sha256: object) -> bytes:
 
 def load_word_tfidf(path: Path) -> Pipeline:
     """Загружает доверенный локальный joblib по соседним метаданным."""
-    metadata_path = path.with_suffix(".metadata.json")
+    model, _ = load_verified_word_tfidf(path)
+    return model
+
+
+def load_verified_word_tfidf(
+    path: Path, metadata_path: Path | None = None
+) -> tuple[Pipeline, str]:
+    """Загружает рабочую модель и возвращает проверенный SHA-256 её байтов."""
+    if metadata_path is None:
+        metadata_path = path.with_suffix(".metadata.json")
     metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
     if (
         not isinstance(metadata, dict)
@@ -44,7 +53,10 @@ def load_word_tfidf(path: Path) -> Pipeline:
     if type(width) is not int or width <= 0:
         raise ValueError(f"{metadata_path.name}: неверное число признаков.")
 
-    contents = read_verified_model_bytes(path, metadata.get("model_sha256"))
+    digest = metadata.get("model_sha256")
+    if not isinstance(digest, str):
+        raise ValueError(f"{metadata_path.name}: отсутствует SHA-256 модели.")
+    contents = read_verified_model_bytes(path, digest)
     model = joblib.load(BytesIO(contents))
     if not isinstance(model, Pipeline):
         raise ValueError(f"{path.name}: ожидался Pipeline.")
@@ -63,4 +75,4 @@ def load_word_tfidf(path: Path) -> Pipeline:
         raise ValueError(f"{path.name}: ожидались классы 0 и 1.")
     if classifier.n_features_in_ != width or len(vectorizer.vocabulary_) != width:
         raise ValueError(f"{path.name}: число признаков расходится с метаданными.")
-    return model
+    return model, digest

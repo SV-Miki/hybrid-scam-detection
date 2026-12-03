@@ -15,7 +15,9 @@ from huggingface_hub.errors import (
     RevisionNotFoundError,
 )
 
+from hybrid_scam_detection.common.file_io import sha256_file
 from hybrid_scam_detection.data import download
+from hybrid_scam_detection.data.reader import DatasetReadError, read_dataset
 
 COMMIT = "48c8cb284a7f454644f4006103587da13c05a2ed"
 OTHER_COMMIT = "2" * 40
@@ -91,6 +93,8 @@ def test_download_pins_revision_and_preserves_csv_paths(
         "dataset_id": "Shouninger/ScamBench",
         "revision": COMMIT,
         "files": sorted(CSV_FILES),
+        "format_version": 2,
+        "csv_sha256": {name: sha256_file(cached / name) for name in CSV_FILES},
     }
     assert sorted(
         path.relative_to(manifest.parent).as_posix()
@@ -117,6 +121,74 @@ def test_repeat_run_reuses_completed_revision(
     assert info.call_count == 2
     assert info.call_args.kwargs["revision"] == COMMIT
     snapshot.assert_called_once()
+
+
+@pytest.mark.parametrize(
+    "checksums", [None, {}, {name: "z" * 64 for name in CSV_FILES}]
+)
+def test_versioned_manifest_requires_valid_checksums(
+    checksums: dict[str, str] | None, tmp_path: Path
+) -> None:
+    manifest = tmp_path / "manifest.json"
+    payload = {
+        "dataset_id": "Shouninger/ScamBench",
+        "revision": COMMIT,
+        "files": sorted(CSV_FILES),
+        "format_version": 2,
+    }
+    if checksums is not None:
+        payload["csv_sha256"] = checksums
+    manifest.write_text(json.dumps(payload), encoding="utf-8")
+    with pytest.raises(DatasetReadError, match="корректные SHA-256"):
+        read_dataset(manifest)
+
+
+def test_raw_reader_and_reuse_reject_tampering(
+    hub: tuple[Mock, Mock], tmp_path: Path
+) -> None:
+    _, snapshot = hub
+    snapshot.side_effect = None
+    snapshot.return_value = str(
+        create_snapshot(tmp_path / "cache", contents="description\nSynthetic message\n")
+    )
+    output = tmp_path / "raw"
+    manifest = download.download_dataset(output)
+    assert read_dataset(manifest).integrity_verified
+    (manifest.parent / CSV_FILES[0]).write_text(
+        "description\nChanged message\n", encoding="utf-8"
+    )
+    with pytest.raises(DatasetReadError, match="SHA-256 CSV"):
+        read_dataset(manifest)
+    with pytest.raises(download.DatasetDownloadError, match="SHA-256 CSV"):
+        download.download_dataset(output)
+    snapshot.assert_called_once()
+
+
+def test_legacy_manifest_keeps_original_identity(
+    hub: tuple[Mock, Mock], tmp_path: Path
+) -> None:
+    _, snapshot = hub
+    output = tmp_path / "raw"
+    root = create_snapshot(output / COMMIT, contents="description\nSynthetic message\n")
+    manifest = root / "manifest.json"
+    manifest.write_text(
+        json.dumps(
+            {
+                "dataset_id": "Shouninger/ScamBench",
+                "revision": COMMIT,
+                "files": sorted(CSV_FILES),
+            }
+        ),
+        encoding="utf-8",
+    )
+    original_hash = sha256_file(manifest)
+    with pytest.warns(UserWarning, match="Исторический manifest"):
+        assert download.download_dataset(output) == manifest
+    dataset = read_dataset(manifest)
+    assert not dataset.integrity_verified
+    assert dataset.manifest_sha256 == sha256_file(manifest) == original_hash
+    assert dataset.revision == COMMIT
+    snapshot.assert_not_called()
 
 
 def test_revisions_remain_separate(hub: tuple[Mock, Mock], tmp_path: Path) -> None:

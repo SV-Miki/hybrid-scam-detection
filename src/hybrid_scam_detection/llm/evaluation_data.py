@@ -9,11 +9,16 @@ from pathlib import Path
 from typing import Any
 
 from hybrid_scam_detection.common.file_io import format_json
-from hybrid_scam_detection.data.constants import DATASET_REVISION
+from hybrid_scam_detection.data.constants import DATASET_REVISION, SHA256
 from hybrid_scam_detection.data.schemas import TEST_REWRITE_COLUMNS
 from hybrid_scam_detection.llm.config import SYSTEM_PROMPT, LLMConfig
 from hybrid_scam_detection.llm.context import estimate_context_size
-from hybrid_scam_detection.ml.dataset import TrainingData, read_training_data
+from hybrid_scam_detection.ml.dataset import (
+    Partition,
+    TrainingData,
+    read_test_partition,
+    read_training_data,
+)
 from hybrid_scam_detection.ml.validation_rewrites import prepare_validation_rewrites
 
 SPLIT_MANIFEST = Path("data/splits") / DATASET_REVISION / "manifest.json"
@@ -64,6 +69,20 @@ class EvaluationItem:
         }
 
 
+def _original_items(partition: Partition) -> list[EvaluationItem]:
+    """Преобразует оригиналы в том же порядке, что и входная таблица."""
+    return [
+        EvaluationItem(mid, mid, "original", target, category, text)
+        for mid, target, category, text in zip(
+            partition.message_ids,
+            partition.targets,
+            partition.categories,
+            partition.texts,
+            strict=True,
+        )
+    ]
+
+
 def load_evaluation_data() -> tuple[TrainingData, list[EvaluationItem], dict[str, Any]]:
     """Сверяет утверждённые Validation и прямые переформулировки."""
     data = read_training_data(SPLIT_MANIFEST)
@@ -81,16 +100,7 @@ def load_evaluation_data() -> tuple[TrainingData, list[EvaluationItem], dict[str
         raise ValueError("Контрольная сумма Validation Rewrites не совпадает.")
 
     validation = data.validation
-    items = [
-        EvaluationItem(mid, mid, "original", target, category, text)
-        for mid, target, category, text in zip(
-            validation.message_ids,
-            validation.targets,
-            validation.categories,
-            validation.texts,
-            strict=True,
-        )
-    ]
+    items = _original_items(validation)
     with StringIO(contents.decode("utf-8"), newline="") as stream:
         reader = csv.DictReader(stream, strict=True)
         if tuple(reader.fieldnames or ()) != TEST_REWRITE_COLUMNS:
@@ -130,6 +140,70 @@ def load_evaluation_data() -> tuple[TrainingData, list[EvaluationItem], dict[str
             "validation_sha256": validation.table_sha256,
             "rewrites_sha256": rewrite_hash,
             "rewrites_manifest_sha256": sha256(manifest_bytes).hexdigest(),
+        },
+    )
+
+
+def load_test_evaluation_data(
+    manifest: Path = SPLIT_MANIFEST,
+) -> tuple[TrainingData, list[EvaluationItem], dict[str, Any]]:
+    """Проверяет финальные таблицы и связи, не читая назначения выборок."""
+    data = read_training_data(manifest)
+    test, rewrite_hash = read_test_partition(manifest, data)
+    path = manifest.with_name("test_rewrites.csv")
+    if path.is_symlink():
+        raise ValueError("Ожидался обычный файл test_rewrites.csv.")
+    contents = path.read_bytes()
+    if sha256(contents).hexdigest() != rewrite_hash:
+        raise ValueError("Контрольная сумма Test Rewrites не совпадает.")
+
+    items = _original_items(test)
+    originals = {
+        item.item_id: (item, group_id)
+        for item, group_id in zip(items, test.group_ids, strict=True)
+    }
+    seen = set(originals).union(data.train.message_ids, data.validation.message_ids)
+    paired = set()
+    try:
+        with StringIO(contents.decode("utf-8"), newline="") as stream:
+            reader = csv.reader(stream, strict=True)
+            if tuple(next(reader, ())) != TEST_REWRITE_COLUMNS:
+                raise ValueError("Неожиданная схема Test Rewrites.")
+            for row in reader:
+                if len(row) != len(TEST_REWRITE_COLUMNS):
+                    raise ValueError("Неверная ширина строки Test Rewrites.")
+                mid, rid, text, target, category, group = row
+                original = originals.get(mid)
+                if (
+                    original is None
+                    or mid in paired
+                    or not SHA256.fullmatch(rid)
+                    or rid in seen
+                    or not text.strip()
+                    or original[0].target != 1
+                    or target != "1"
+                    or category != original[0].category
+                    or group != original[1]
+                ):
+                    raise ValueError(
+                        "Неверная связь или повторный идентификатор Test Rewrites."
+                    )
+                seen.add(rid)
+                paired.add(mid)
+                items.append(EvaluationItem(rid, mid, "rewrite", 1, category, text))
+    except (UnicodeError, csv.Error):
+        raise ValueError("Не удалось прочитать Test Rewrites.") from None
+
+    if paired != {mid for mid, (item, _) in originals.items() if item.target == 1}:
+        raise ValueError("Test Rewrites не покрывает все положительные оригиналы.")
+    return (
+        data,
+        items,
+        {
+            "revision": data.revision,
+            "split_manifest_sha256": data.manifest_sha256,
+            "test_sha256": test.table_sha256,
+            "rewrites_sha256": rewrite_hash,
         },
     )
 

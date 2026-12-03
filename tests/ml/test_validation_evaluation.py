@@ -1,14 +1,18 @@
 import csv
 import json
+from io import BytesIO
 from pathlib import Path
 
+import joblib
 import numpy as np
 import pytest
+from sklearn.linear_model import LogisticRegression
+from sklearn.pipeline import Pipeline
 
 from hybrid_scam_detection.common.file_io import sha256_file, write_csv
 from hybrid_scam_detection.data.constants import DATASET_ID
 from hybrid_scam_detection.data.schemas import PARTITION_COLUMNS
-from hybrid_scam_detection.ml import embedding_cache, evaluation
+from hybrid_scam_detection.ml import embedding_cache, evaluation, training
 from hybrid_scam_detection.ml.dataset import TrainingData, read_training_data
 from hybrid_scam_detection.ml.embeddings import EMBEDDING_DIMENSION, EmbeddingResult
 from hybrid_scam_detection.ml.evaluate import main
@@ -16,17 +20,60 @@ from hybrid_scam_detection.ml.evaluation import (
     category_metrics,
     error_overlap,
     evaluate_saved_model,
+    load_verified_classifier,
 )
 from hybrid_scam_detection.ml.models import (
     CATBOOST_EMBEDDINGS,
     DUMMY_PRIOR,
     EMBEDDING_MODEL_IDS,
+    LOGISTIC_WORD_TFIDF,
     MODEL_IDS,
     TEXT_MODEL_IDS,
 )
 from hybrid_scam_detection.ml.training import train_and_save
 
 SECRET = "synthetic secret alpha alpha"
+
+
+@pytest.mark.parametrize("extension", [".joblib", ".metadata.json", ".json"])
+def test_training_rejects_existing_output_before_creating_model(
+    extension: str, tmp_path: Path, snapshot: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    models, reports = tmp_path / "models", tmp_path / "reports"
+    occupied = (reports if extension == ".json" else models) / (DUMMY_PRIOR + extension)
+    occupied.parent.mkdir()
+    occupied.write_bytes(b"existing artifact")
+
+    def unexpected_model(model_id: str) -> None:
+        pytest.fail(f"Начато обучение {model_id} при занятом выходном пути.")
+
+    monkeypatch.setattr(training, "create_model", unexpected_model)
+    with pytest.raises(ValueError, match="Выходной путь уже занят") as error:
+        train_and_save(read_training_data(snapshot), DUMMY_PRIOR, models, reports)
+    assert str(occupied) in str(error.value)
+    assert occupied.read_bytes() == b"existing artifact"
+    assert [p for root in (models, reports) for p in root.glob("*")] == [occupied]
+
+
+@pytest.mark.parametrize("model_id", MODEL_IDS)
+def test_classifier_rejects_incompatible_loaded_type(
+    model_id: str, tmp_path: Path
+) -> None:
+    stream = BytesIO()
+    joblib.dump({"classes_": [0, 1]}, stream)
+    with pytest.raises(ValueError, match="ожидался тип"):
+        load_verified_classifier(
+            model_id, tmp_path / "wrong.joblib", stream.getvalue(), {}
+        )
+
+
+def test_classifier_rejects_pipeline_without_vectorizer(tmp_path: Path) -> None:
+    stream = BytesIO()
+    joblib.dump(Pipeline([("classifier", LogisticRegression())]), stream)
+    with pytest.raises(ValueError, match="несовместимые шаги Pipeline"):
+        load_verified_classifier(
+            LOGISTIC_WORD_TFIDF, tmp_path / "wrong.joblib", stream.getvalue(), {}
+        )
 
 
 @pytest.fixture

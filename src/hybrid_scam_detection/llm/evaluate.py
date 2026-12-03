@@ -1,4 +1,4 @@
-"""Запускает и возобновляет полную оценку LLM на Validation."""
+"""Запуск, возобновление и отчётность оценки LLM на Validation и Test."""
 
 import argparse
 import json
@@ -26,6 +26,7 @@ from hybrid_scam_detection.llm.config import (
 )
 from hybrid_scam_detection.llm.evaluation_cache import (
     EvaluationCache,
+    connect_read_only,
     exclusive_run,
     import_pilot,
     json_bytes,
@@ -37,44 +38,33 @@ from hybrid_scam_detection.llm.evaluation_data import (
     EvaluationItem,
     freeze_plan,
     load_evaluation_data,
+    load_test_evaluation_data,
 )
+from hybrid_scam_detection.llm.identity import MODEL_DIGEST, probe_ollama
 from hybrid_scam_detection.llm.schemas import LLMClassification, LLMResult
 
 ALGORITHM_VERSION = "1"
-MODEL_DIGEST = "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0"
 ARTIFACT_DIR = Path("artifacts/llm_validation/5.5.3")
 REPORT_DIR = Path("reports/llm/validation")
 PILOT_DIR = Path("artifacts/llm_pilot/5.5.2a")
+TEST_ARTIFACT_DIR = Path("artifacts/llm_test")
+TEST_REPORT = Path("reports/test/summary.json")
 
 
 def _server_identity(client: httpx.Client, config: LLMConfig) -> dict[str, str]:
     """Проверяет имя, digest и версию на фактически запущенном сервере."""
-    base = config.base_url.rstrip("/")
-
-    def read(path: str) -> dict[str, Any]:
-        response = client.get(base + path, timeout=10)
-        response.raise_for_status()
-        return response.json()
-
-    version = read("/api/version").get("version")
-    installed = read("/api/tags")["models"]
-    if not isinstance(version, str) or not version:
+    identity = probe_ollama(client, config, timeout=10)
+    if identity.version is None:
         raise ValueError("Не удалось подтвердить версию Ollama.")
-    if not any(
-        row.get("name") == config.model and row.get("digest") == MODEL_DIGEST
-        for row in installed
-    ):
+    if identity.digest != MODEL_DIGEST:
         raise ValueError("Запущенная Ollama не подтверждает закреплённый digest Qwen.")
-    response = client.post(base + "/api/show", json={"model": config.model}, timeout=10)
-    response.raise_for_status()
-    template = response.json().get("template")
-    if not isinstance(template, str) or not template.strip():
+    if identity.template_sha256 is None:
         raise ValueError("Шаблон чата Ollama недоступен.")
     return {
-        "ollama_version": version,
+        "ollama_version": identity.version,
         "ollama_model": config.model,
-        "ollama_model_digest": MODEL_DIGEST,
-        "template_sha256": sha256(template.encode()).hexdigest(),
+        "ollama_model_digest": identity.digest,
+        "template_sha256": identity.template_sha256,
     }
 
 
@@ -144,15 +134,30 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--limit", type=int, help="Максимальное число новых попыток за запуск."
     )
+    parser.add_argument("--split", choices=("validation", "test"), default="validation")
+    parser.add_argument(
+        "--prepare-only", action="store_true", help="План и ML-оценка Test без Ollama."
+    )
     args = parser.parse_args(argv)
     if args.limit is not None and args.limit <= 0:
         parser.error("--limit должен быть положительным целым числом.")
+    if args.prepare_only and (
+        args.split != "test" or args.report_only or args.limit is not None
+    ):
+        parser.error("--prepare-only требует --split test без --report-only и --limit.")
 
     config = LLMConfig()
+    artifact_dir = TEST_ARTIFACT_DIR if args.split == "test" else ARTIFACT_DIR
     try:
-        ARTIFACT_DIR.mkdir(parents=True, exist_ok=True)
-        with exclusive_run(ARTIFACT_DIR / "run.lock"):
-            _run(config, report_only=args.report_only, limit=args.limit)
+        artifact_dir.mkdir(parents=True, exist_ok=True)
+        with exclusive_run(artifact_dir / "run.lock"):
+            _run(
+                config,
+                report_only=args.report_only,
+                limit=args.limit,
+                test=args.split == "test",
+                prepare_only=args.prepare_only,
+            )
     except (
         httpx.HTTPError,
         LLMError,
@@ -221,20 +226,15 @@ def read_completed_validation(
 
     db_path = ARTIFACT_DIR / "results.sqlite3"
     db_hash = sha256_file(db_path)
-    with closing(
-        sqlite3.connect(db_path.resolve().as_uri() + "?mode=ro", uri=True)
-    ) as db:
-        records = EvaluationCache(
-            db, plan_hash, plan["entries"], read_only=True
-        ).records
+    with closing(connect_read_only(db_path)) as db:
+        cache = EvaluationCache(db, plan_hash, plan["entries"], read_only=True)
+        cache.validate_context_guards()
+        records = cache.records
 
-    entries = plan["entries"]
-    if len(records) != len(entries) or any(
-        (record := records[entry["item_id"]])["status"] == "pending"
-        or (record["status"] == "context_guard") != entry["blocked"]
-        for entry in entries
+    if len(records) != len(plan["entries"]) or any(
+        record["status"] == "pending" for record in records.values()
     ):
-        raise ValueError("Журнал LLM неполон или не согласуется с предохранителем.")
+        raise ValueError("Журнал LLM неполон.")
     if (
         Counter(row["status"] for row in records.values())
         != previous["coverage_by_status"]
@@ -244,31 +244,77 @@ def read_completed_validation(
     return plan, records, plan_hash, db_hash
 
 
-def _run(config: LLMConfig, *, report_only: bool, limit: int | None = None) -> None:
+def _run(
+    config: LLMConfig,
+    *,
+    report_only: bool,
+    limit: int | None = None,
+    test: bool = False,
+    prepare_only: bool = False,
+) -> None:
     """Выполняет план через один HTTP-клиент и формирует агрегаты."""
-    data, items, snapshot = load_evaluation_data()
-    plan_path = ARTIFACT_DIR / "plan.json"
-    db_path = ARTIFACT_DIR / "results.sqlite3"
+    artifact_dir = TEST_ARTIFACT_DIR if test else ARTIFACT_DIR
+    plan_path = artifact_dir / "plan.json"
+    db_path = artifact_dir / "results.sqlite3"
     if report_only and (not plan_path.is_file() or not db_path.is_file()):
         raise ValueError("Для отчёта нужен зафиксированный план и журнал.")
+    if test:
+        from hybrid_scam_detection.llm.final_evaluation import (
+            load_test_scores,
+            write_test_report,
+        )
+
+        if not prepare_only and not plan_path.is_file():
+            raise ValueError(
+                "Сначала зафиксируйте план через --split test --prepare-only."
+            )
+        data, items, snapshot = load_test_evaluation_data()
+        score_path = artifact_dir / "ml_scores.json"
+        if plan_path.is_file() and not score_path.is_file():
+            raise ValueError("Утерян кеш ML-оценок зафиксированного плана Test.")
+        scores, protocol, timing = load_test_scores(score_path, data, items, snapshot)
+    else:
+        data, items, snapshot = load_evaluation_data()
 
     with httpx.Client(trust_env=False, follow_redirects=False) as client:
-        server = (
-            json.loads(plan_path.read_bytes())["server"]
-            if report_only
-            else _server_identity(client, config)
-        )
+        if report_only:
+            server = json.loads(plan_path.read_bytes())["server"]
+        elif prepare_only:
+            server = json.loads((ARTIFACT_DIR / "plan.json").read_bytes())["server"]
+        else:
+            server = _server_identity(client, config)
         plan = build_plan(items, snapshot, config, server, revision=data.revision)
+        if test:
+            reference = json.loads((REPORT_DIR / "summary.json").read_bytes())["llm"]
+            if (
+                server["ollama_model_digest"] != MODEL_DIGEST
+                or plan["config_identity"] != reference
+            ):
+                raise ValueError(
+                    "Конфигурация Test отличается от зафиксированной Qwen V1."
+                )
+            plan["order"] = "Test CSV order, then Test Rewrites CSV order."
+            plan["test_protocol"] = protocol
+            del plan["manual_review"]
         entries = plan["entries"]
         freeze_plan(plan_path, plan)
+        if prepare_only:
+            write_test_report(TEST_REPORT, items, scores, plan, timing)
+            print(f"План Test: {plan_path}. Агрегаты ML: {TEST_REPORT}.")
+            return
 
-        with closing(sqlite3.connect(db_path)) as connection:
-            cache = EvaluationCache(connection, sha256_file(plan_path), entries)
+        connection = (
+            connect_read_only(db_path) if report_only else sqlite3.connect(db_path)
+        )
+        with closing(connection):
+            cache = EvaluationCache(
+                connection, sha256_file(plan_path), entries, read_only=report_only
+            )
             if not report_only:
                 pilot_plan = PILOT_DIR / "plan.json"
                 pilot = {}
                 rejected = 0
-                if pilot_plan.is_file():
+                if not test and pilot_plan.is_file():
                     previous = json.loads(pilot_plan.read_bytes())
                     hashes = (
                         "split_manifest_sha256",
@@ -303,9 +349,17 @@ def _run(config: LLMConfig, *, report_only: bool, limit: int | None = None) -> N
                     return
                 raise ValueError("Для итогового отчёта завершите обработку плана.")
 
-            from hybrid_scam_detection.llm.evaluation_reports import write_reports
+            if test:
+                cache.validate_context_guards()
+                write_test_report(
+                    TEST_REPORT, items, scores, plan, timing, cache.records
+                )
+            else:
+                from hybrid_scam_detection.llm.evaluation_reports import write_reports
 
-            write_reports(data, items, cache.records, plan, ARTIFACT_DIR, REPORT_DIR)
+                write_reports(
+                    data, items, cache.records, plan, ARTIFACT_DIR, REPORT_DIR
+                )
 
 
 if __name__ == "__main__":

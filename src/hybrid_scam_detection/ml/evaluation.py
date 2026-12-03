@@ -14,17 +14,23 @@ import numpy as np
 from catboost import CatBoostClassifier
 from numpy.typing import NDArray
 from sklearn.dummy import DummyClassifier
-from sklearn.pipeline import Pipeline
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.linear_model import LogisticRegression
+from sklearn.pipeline import FeatureUnion, Pipeline
+from sklearn.preprocessing import FunctionTransformer, StandardScaler
 
 from hybrid_scam_detection.common.file_io import format_json, write_csv
 from hybrid_scam_detection.data.constants import CATEGORIES, DATASET_ID
 from hybrid_scam_detection.ml.artifacts import read_verified_model_bytes
 from hybrid_scam_detection.ml.constants import (
+    CATBOOST_STRUCTURED,
     CATBOOST_STRUCTURED_EMBEDDINGS,
     DEFAULT_BATCH_SIZE,
     DUMMY_PRIOR,
     EMBEDDING_CACHE_DIR,
     EMBEDDING_MODEL_IDS,
+    LOGISTIC_FORMAT,
+    LOGISTIC_WORD_CHAR_TFIDF,
     MODEL_IDS,
 )
 from hybrid_scam_detection.ml.dataset import TrainingData
@@ -226,37 +232,67 @@ def load_verified_classifier(
     name: str, model_path: Path, model_bytes: bytes, metadata: dict[str, Any]
 ) -> tuple[DummyClassifier | Pipeline | CatBoostClassifier, int]:
     """Десериализует проверенные read_saved_artifacts байты и сверяет модель."""
-    is_semantic = name in EMBEDDING_MODEL_IDS
+    if name not in MODEL_IDS:
+        raise ValueError(f"Неизвестная модель: {name}.")
+    expected_type = (
+        DummyClassifier
+        if name == DUMMY_PRIOR
+        else CatBoostClassifier
+        if name in EMBEDDING_MODEL_IDS
+        else Pipeline
+    )
     model = joblib.load(BytesIO(model_bytes))
-    if set(model.classes_) != {0, 1}:
+    if not isinstance(model, expected_type):
+        raise ValueError(f"{model_path.name}: ожидался тип {expected_type.__name__}.")
+    classifier = model
+    if isinstance(model, Pipeline):
+        if name == LOGISTIC_FORMAT:
+            steps = {
+                "format_features": FunctionTransformer,
+                "log_counts": FunctionTransformer,
+                "scaler": StandardScaler,
+                "classifier": LogisticRegression,
+            }
+        elif name == CATBOOST_STRUCTURED:
+            steps = {
+                "structured_features": FunctionTransformer,
+                "classifier": CatBoostClassifier,
+            }
+        else:
+            vectorizer_type = (
+                FeatureUnion if name == LOGISTIC_WORD_CHAR_TFIDF else TfidfVectorizer
+            )
+            steps = {"tfidf": vectorizer_type, "classifier": LogisticRegression}
+        if any(
+            not isinstance(model.named_steps.get(step), step_type)
+            for step, step_type in steps.items()
+        ):
+            raise ValueError(f"{model_path.name}: несовместимые шаги Pipeline.")
+        classifier = model.named_steps["classifier"]
+    classes = getattr(classifier, "classes_", None)
+    if classes is None or set(classes) != {0, 1}:
         raise ValueError(f"{model_path.name}: ожидались классы 0 и 1.")
 
     # Для TF-IDF размерность берём у классификатора, словари остаются в модели.
     feature_count = 0
     if name != DUMMY_PRIOR:
-        if is_semantic and not isinstance(model, CatBoostClassifier):
-            raise ValueError(
-                f"{model_path.name}: ожидался числовой CatBoostClassifier."
-            )
-
-        classifier = model if is_semantic else model.named_steps["classifier"]
         # После загрузки CatBoost хранит ширину модели в списке имён признаков.
         feature_count = (
-            len(classifier.feature_names_)
+            len(classifier.feature_names_ or [])
             if isinstance(classifier, CatBoostClassifier)
-            else int(classifier.n_features_in_)
+            else getattr(classifier, "n_features_in_", 0)
         )
         expected_count = (
             metadata["vectorization"]["total_features"]
             if "vectorization" in metadata
             else len(metadata["feature_names"])
         )
-        if feature_count != expected_count:
+        if feature_count <= 0 or feature_count != expected_count:
             raise ValueError(
                 f"{model_path.name}: число признаков расходится с метаданными."
             )
 
-    return model, feature_count
+    return model, int(feature_count)
 
 
 def positive_class_scores(

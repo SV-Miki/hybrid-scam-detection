@@ -42,7 +42,7 @@ def success_payload(record: dict[str, Any]) -> dict[str, Any]:
     """Повторно проверяет модель ответа, концевой статус и статистику."""
     if record.get("done_reason") != "stop":
         raise ValueError("Нет подтверждения штатного завершения ответа.")
-    classification = LLMClassification.model_validate(record["classification"])
+    classification = LLMClassification.model_validate(record.get("classification"))
     stats = {}
     for key in STATS:
         value = record.get(key)
@@ -59,6 +59,28 @@ def success_payload(record: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def _validate_record(value: object) -> dict[str, Any]:
+    """Проверяет структуру записи и обязательные поля её статуса."""
+    if not isinstance(value, dict):
+        raise ValueError("Запись кеша должна быть JSON-объектом.")
+    status = value.get("status")
+    if not isinstance(status, str) or status not in ACTIVE_STATUS:
+        raise ValueError("Неизвестный статус кеша.")
+    if status == "success":
+        success_payload(value)
+        if value.get("source") not in ("new", "pilot"):
+            raise ValueError("Неизвестный источник успешного ответа.")
+    if status in {"failed", "interrupted", "context_guard"} and not isinstance(
+        value.get("reason"), str
+    ):
+        raise ValueError("В записи кеша отсутствует строковое поле reason.")
+    if status in {"pending", "interrupted"} and not isinstance(
+        value.get("started_at"), str
+    ):
+        raise ValueError("В записи кеша отсутствует строковое поле started_at.")
+    return value
+
+
 @contextmanager
 def exclusive_run(path: Path) -> Iterator[None]:
     """Удерживает блокировку запуска только на время жизни процесса."""
@@ -68,6 +90,11 @@ def exclusive_run(path: Path) -> Iterator[None]:
         except BlockingIOError:
             raise ValueError("Оценка уже выполняется в этой директории.") from None
         yield
+
+
+def connect_read_only(path: Path) -> sqlite3.Connection:
+    """Открывает существующий журнал SQLite в режиме чтения."""
+    return sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True)
 
 
 class EvaluationCache:
@@ -108,6 +135,14 @@ class EvaluationCache:
                 raise ValueError("Кеш относится к другому плану оценки.")
         self.records = self._read()
 
+    def validate_context_guards(self) -> None:
+        """Сверяет контекстный статус каждой сохранённой записи с планом."""
+        for key, record in self.records.items():
+            if (record["status"] == "context_guard") != self.inputs[key]["blocked"]:
+                raise ValueError(
+                    "Статус записи не согласуется с предохранителем плана."
+                )
+
     def _read(self) -> dict[str, dict[str, Any]]:
         """Читает только записи с совпадающим входом и контрольной суммой."""
         records = {}
@@ -119,25 +154,17 @@ class EvaluationCache:
                 or sha256(raw).hexdigest() != checksum
             ):
                 raise ValueError("Нарушена целостность записи кеша.")
-            value = json.loads(raw)
-            if value.get("status") not in ACTIVE_STATUS:
-                raise ValueError("Неизвестный статус кеша.")
-            if value["status"] == "success":
-                success_payload(value)
-                if value.get("source") not in {"new", "pilot"}:
-                    raise ValueError("Неизвестный источник успешного ответа.")
-            records[key] = value
+            records[key] = _validate_record(json.loads(raw))
         return records
 
     def save(self, key: str, value: dict[str, Any]) -> None:
         """Фиксирует строку транзакционно, позволяя завершить начатый вызов."""
+        _validate_record(value)
         existing = self.records.get(key)
         if existing is not None and (
             existing["status"] != "pending" or value["status"] == "pending"
         ):
             raise ValueError("Попытка перезаписать сохранённый результат.")
-        if value["status"] == "success":
-            success_payload(value)
         raw = json_bytes(value)
         with self.db:
             self.db.execute(

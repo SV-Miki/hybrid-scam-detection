@@ -1,4 +1,4 @@
-"""Чтение утверждённых выборок для обучения и валидации."""
+"""Чтение утверждённых Train, Validation и Test для обучения и оценки."""
 
 import csv
 import json
@@ -140,3 +140,28 @@ def read_training_data(manifest_path: Path) -> TrainingData:
         raise DatasetReadError("Train и Validation пересекаются по group_id.")
 
     return TrainingData(revision, sha256(contents).hexdigest(), train, validation)
+
+
+def read_test_partition(
+    manifest_path: Path, data: TrainingData
+) -> tuple[Partition, str]:
+    """Читает Test и возвращает закреплённую контрольную сумму его переформулировок."""
+    contents = manifest_path.read_bytes()
+    if sha256(contents).hexdigest() != data.manifest_sha256:
+        raise DatasetReadError("Manifest разбиения изменился после проверки.")
+    hashes = json.loads(contents)["table_sha256"]
+    if any(
+        not isinstance(hashes.get(name), str) or SHA256.fullmatch(hashes[name]) is None
+        for name in ("test.csv", "test_rewrites.csv")
+    ):
+        raise DatasetReadError(
+            "Manifest должен содержать SHA-256 Test и Test Rewrites."
+        )
+
+    test = _read_partition(manifest_path.parent / "test.csv", hashes["test.csv"])
+    for earlier in (data.train, data.validation):
+        if not set(test.message_ids).isdisjoint(earlier.message_ids) or not set(
+            test.group_ids
+        ).isdisjoint(earlier.group_ids):
+            raise DatasetReadError("Test пересекается с Train или Validation.")
+    return test, hashes["test_rewrites.csv"]

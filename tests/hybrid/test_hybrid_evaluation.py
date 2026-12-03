@@ -122,12 +122,13 @@ def test_read_only_cache_checks_identity_and_leaves_database_unchanged(
     entries = [{"item_id": "sample", "text_sha256": "sample-sha"}]
     with closing(sqlite3.connect(path)) as connection:
         cache = EvaluationCache(connection, "plan", entries)
-        cache.save("sample", {"status": "context_guard"})
+        record = {"status": "context_guard", "reason": "synthetic"}
+        cache.save("sample", record)
 
     before = path.read_bytes()
     with closing(sqlite3.connect(path.as_uri() + "?mode=ro", uri=True)) as connection:
         cache = EvaluationCache(connection, "plan", entries, read_only=True)
-        assert cache.records == {"sample": {"status": "context_guard"}}
+        assert cache.records == {"sample": record}
         with pytest.raises(ValueError, match="другому плану"):
             EvaluationCache(connection, "wrong-plan", entries, read_only=True)
     assert path.read_bytes() == before

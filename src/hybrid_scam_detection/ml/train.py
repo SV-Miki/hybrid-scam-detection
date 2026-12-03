@@ -27,13 +27,13 @@ def main(argv: list[str] | None = None) -> int:
         "--model-dir",
         type=Path,
         default=MODEL_DIR,
-        help="Каталог модели (%(default)s).",
+        help="Каталог для новой модели и метаданных (%(default)s).",
     )
     parser.add_argument(
         "--report-dir",
         type=Path,
         default=ML_REPORT_DIR,
-        help="Каталог отчёта (%(default)s).",
+        help="Каталог для нового отчёта (%(default)s).",
     )
     parser.add_argument(
         "--embedding-cache-dir",

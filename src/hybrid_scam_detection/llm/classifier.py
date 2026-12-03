@@ -1,5 +1,6 @@
 """Синхронная классификация сообщений через локальный API Ollama."""
 
+from threading import Lock
 from time import perf_counter
 from types import TracebackType
 from typing import Literal, Self
@@ -15,7 +16,9 @@ from hybrid_scam_detection.llm.schemas import (
     OllamaResponse,
 )
 
-type LLMFailure = Literal["context_limit", "unavailable", "timeout", "invalid_response"]
+type LLMFailure = Literal[
+    "context_limit", "unavailable", "timeout", "invalid_response", "busy"
+]
 
 
 class LLMError(RuntimeError):
@@ -45,12 +48,14 @@ class LLMClassifier:
         *,
         client: httpx.Client | None = None,
         system_prompt: str = SYSTEM_PROMPT,
+        single_flight: bool = False,
     ) -> None:
         self.config = config if config is not None else LLMConfig()
         self._system_prompt = system_prompt
         self._owns_client = client is None
         self._client = client if client is not None else httpx.Client(trust_env=False)
         self._schema = LLMClassification.model_json_schema()
+        self._generation_slot = Lock() if single_flight else None
 
     def close(self) -> None:
         """Закрывает только собственный HTTP-клиент."""
@@ -102,6 +107,9 @@ class LLMClassifier:
             },
         }
 
+        slot = self._generation_slot
+        if slot is not None and not slot.acquire(blocking=False):
+            raise LLMError("Ollama уже обрабатывает запрос.", reason="busy")
         started = perf_counter()
         try:
             response = self._client.post(
@@ -122,6 +130,9 @@ class LLMClassifier:
             ) from None
         except httpx.RequestError:
             raise LLMError("Сетевая ошибка при обращении к Ollama.") from None
+        finally:
+            if slot is not None:
+                slot.release()
 
         try:
             envelope = OllamaResponse.model_validate(response.json())
