@@ -1,0 +1,103 @@
+name: CI
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+    branches: [main, dev]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: test_scam_history
+          POSTGRES_PASSWORD: ci-admin-demo
+        ports:
+          - "5432/tcp"
+        options: >-
+          --health-cmd "pg_isready -h 127.0.0.1 -U postgres -d test_scam_history"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12.3"
+
+      - name: Install Poetry
+        run: python -m pip install poetry==2.2.1
+
+      - name: Check lock file
+        run: poetry check --lock
+
+      - name: Install dependencies
+        run: poetry install --with research,dev --no-interaction
+
+      - name: Check installed dependencies
+        run: poetry run python -m pip check
+
+      - name: Lint
+        run: poetry run ruff check .
+
+      - name: Check formatting
+        run: poetry run ruff format --check .
+
+      - name: Run offline tests with coverage
+        env:
+          HF_HUB_OFFLINE: "1"
+          TRANSFORMERS_OFFLINE: "1"
+        run: env -u SCAM_TEST_DB_NAME poetry run pytest --cov=hybrid_scam_detection -q
+
+      - name: Run PostgreSQL integration tests
+        env:
+          POSTGRES_CONTAINER_ID: ${{ job.services.postgres.id }}
+          SCAM_TEST_DB_NAME: test_scam_history
+          SCAM_TEST_DB_HOST: "127.0.0.1"
+          SCAM_TEST_DB_PORT: ${{ job.services.postgres.ports[5432] }}
+          SCAM_TEST_DB_USER: scam_app
+          SCAM_TEST_DB_PASSWORD: ci-app-demo
+        run: |
+          docker exec -i \
+            -e SCAM_DB_USER="$SCAM_TEST_DB_USER" \
+            -e SCAM_DB_PASSWORD="$SCAM_TEST_DB_PASSWORD" \
+            "$POSTGRES_CONTAINER_ID" sh -ec '
+              PGPASSWORD="$POSTGRES_PASSWORD" exec psql -X --set=ON_ERROR_STOP=1 \
+                --host=127.0.0.1 --username=postgres --dbname="$POSTGRES_DB"
+            ' < docker/postgres/init-app.sql
+          poetry run pytest -q -m integration tests/integration
+
+  docker-build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Check Docker Compose configuration
+        run: docker compose config --quiet
+
+      - name: Build and inspect API image
+        run: |
+          image=hybrid-scam-detection:ci
+          docker build --platform linux/amd64 --tag "$image" .
+          test "$(docker image inspect --format '{{.Os}}/{{.Architecture}}' "$image")" = linux/amd64
+          docker image inspect --format 'Platform={{.Os}}/{{.Architecture}} Size={{.Size}} bytes' "$image"
