@@ -12,6 +12,12 @@ dependencies = [
     "joblib (==1.6.0)",
     "httpx (>=0.28.1,<0.29.0)",
     "pydantic (>=2.14.4,<3.0.0)",
+    "fastapi (>=0.165.0,<0.166.0)",
+    "uvicorn (>=0.55.0,<0.56.0)",
+    "pydantic-settings (>=2.16.3,<3.0.0)",
+    "sqlalchemy (>=2,<3)",
+    "psycopg[binary] (>=3,<4)",
+    "alembic (>=1.20.1,<2.0.0)",
 ]
 
 [tool.poetry]

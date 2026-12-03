@@ -1,0 +1,11 @@
+# Контекст содержит только файлы, которые нужны для сборки пакета и миграций.
+*
+!pyproject.toml
+!poetry.lock
+!src/
+!src/**/*.py
+!alembic.ini
+!alembic/
+!alembic/**/*.py
+!alembic/script.py.mako
+**/__pycache__

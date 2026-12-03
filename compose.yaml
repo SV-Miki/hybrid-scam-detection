@@ -1,0 +1,77 @@
+name: hybrid-scam-detection
+
+x-app-database: &app-database
+  SCAM_DB_HOST: postgres
+  SCAM_DB_PORT: "5432"
+  SCAM_DB_NAME: ${SCAM_DB_NAME:-scam_detection}
+  SCAM_DB_USER: ${SCAM_DB_USER:-scam_app}
+  SCAM_DB_PASSWORD: ${SCAM_DB_PASSWORD:-scam-local-demo}
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${SCAM_DB_NAME:-scam_detection}
+      POSTGRES_PASSWORD: ${SCAM_POSTGRES_ADMIN_PASSWORD:-scam-admin-local-demo}
+      SCAM_DB_USER: ${SCAM_DB_USER:-scam_app}
+      SCAM_DB_PASSWORD: ${SCAM_DB_PASSWORD:-scam-local-demo}
+    ports:
+      - "127.0.0.1:${SCAM_DB_PORT:-55432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./docker/postgres/init-app.sql:/docker-entrypoint-initdb.d/10-init-app.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$$SCAM_DB_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+
+  migrate:
+    image: hybrid-scam-detection:local
+    pull_policy: never
+    environment: *app-database
+    command: ["alembic", "upgrade", "head"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  api:
+    image: hybrid-scam-detection:local
+    build: .
+    pull_policy: never
+    environment:
+      <<: *app-database
+      SCAM_OLLAMA_BASE_URL: ${SCAM_DOCKER_OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+      SCAM_MAX_TEXT_CHARS: ${SCAM_MAX_TEXT_CHARS:-20000}
+      SCAM_ML_MODEL_PATH: /app/models/model.joblib
+      SCAM_ML_METADATA_PATH: /app/models/model.metadata.json
+    volumes:
+      - type: bind
+        source: ${SCAM_ML_MODEL_PATH:-./artifacts/models/logistic_word_tfidf.joblib}
+        target: /app/models/model.joblib
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${SCAM_ML_METADATA_PATH:-./artifacts/models/logistic_word_tfidf.metadata.json}
+        target: /app/models/model.metadata.json
+        read_only: true
+        bind:
+          create_host_path: false
+    ports:
+      - "127.0.0.1:${SCAM_API_PORT:-8000}:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health', timeout=5).close()"]
+      interval: 5s
+      timeout: 6s
+      start_period: 15s
+      retries: 5
+    stop_grace_period: 70s
+
+volumes:
+  postgres_data:
