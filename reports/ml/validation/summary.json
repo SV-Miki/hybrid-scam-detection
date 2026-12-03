@@ -1,0 +1,181 @@
+{
+  "dataset_revision": "48c8cb284a7f454644f4006103587da13c05a2ed",
+  "split_manifest_sha256": "d1e07cf17d8f16eedb0758dffbaab761518de4f210314457ed4bf1000cfa12e3",
+  "split": "validation",
+  "count": 548,
+  "classification_threshold": 0.5,
+  "verification": {
+    "absolute_and_relative_tolerance": 1e-09,
+    "differences": {}
+  },
+  "timing": {
+    "source": "Исходные одиночные запуски, без повторного бенчмарка.",
+    "raw_text": "predict_proba включает преобразования текста.",
+    "numeric_matrix": "Замер predict_proba на готовой матрице, без MiniLM.",
+    "cache_and_features": "Замеры для Train и Validation вместе, в секундах.",
+    "validation_embedding_generation_reference": {
+      "chunk_count": 1141,
+      "tokenization_seconds": 0.09386158373672515,
+      "embedding_seconds": 17.435661460040137
+    }
+  },
+  "limitations": [
+    "Validation не является независимой итоговой оценкой.",
+    "Переносимость на другие источники сообщений не проверялась.",
+    "Малочисленные и одноклассовые категории ограничивают интерпретацию.",
+    "Неопределённые метрики обозначены null в JSON и пустым полем в CSV."
+  ],
+  "error_summary": {
+    "all_models_wrong": 2,
+    "any_model_wrong": 327,
+    "per_model": {
+      "dummy_prior": {
+        "errors": 272,
+        "exclusive_errors": 220
+      },
+      "logistic_format": {
+        "errors": 79,
+        "exclusive_errors": 25
+      },
+      "logistic_word_tfidf": {
+        "errors": 5,
+        "exclusive_errors": 0
+      },
+      "logistic_char_tfidf": {
+        "errors": 6,
+        "exclusive_errors": 1
+      },
+      "logistic_word_char_tfidf": {
+        "errors": 5,
+        "exclusive_errors": 0
+      },
+      "catboost_structured": {
+        "errors": 37,
+        "exclusive_errors": 7
+      },
+      "catboost_embeddings": {
+        "errors": 15,
+        "exclusive_errors": 3
+      },
+      "catboost_structured_embeddings": {
+        "errors": 9,
+        "exclusive_errors": 0
+      }
+    }
+  },
+  "profile_minimum_count": 5,
+  "error_format_profiles": {
+    "dummy_prior": {
+      "fp": {
+        "median_chars": 1274.5,
+        "median_words": 156.5,
+        "median_lines": 25.5
+      },
+      "fn": null,
+      "correct": {
+        "median_chars": 630.5,
+        "median_words": 102.0,
+        "median_lines": 6.0
+      }
+    },
+    "logistic_format": {
+      "fp": {
+        "median_chars": 464.0,
+        "median_words": 71.5,
+        "median_lines": 4.0
+      },
+      "fn": {
+        "median_chars": 1097.0,
+        "median_words": 151.0,
+        "median_lines": 22.0
+      },
+      "correct": {
+        "median_chars": 785.0,
+        "median_words": 117.0,
+        "median_lines": 9.0
+      }
+    },
+    "logistic_word_tfidf": {
+      "fp": null,
+      "fn": null,
+      "correct": {
+        "median_chars": 752.0,
+        "median_words": 116.0,
+        "median_lines": 9.0
+      }
+    },
+    "logistic_char_tfidf": {
+      "fp": {
+        "median_chars": 1022.0,
+        "median_words": 182.0,
+        "median_lines": 29.0
+      },
+      "fn": null,
+      "correct": {
+        "median_chars": 747.0,
+        "median_words": 116.0,
+        "median_lines": 9.0
+      }
+    },
+    "logistic_word_char_tfidf": {
+      "fp": {
+        "median_chars": 1022.0,
+        "median_words": 182.0,
+        "median_lines": 29.0
+      },
+      "fn": null,
+      "correct": {
+        "median_chars": 748.0,
+        "median_words": 116.0,
+        "median_lines": 9.0
+      }
+    },
+    "catboost_structured": {
+      "fp": {
+        "median_chars": 788.0,
+        "median_words": 120.5,
+        "median_lines": 15.0
+      },
+      "fn": {
+        "median_chars": 1097.0,
+        "median_words": 163.0,
+        "median_lines": 17.0
+      },
+      "correct": {
+        "median_chars": 744.0,
+        "median_words": 116.0,
+        "median_lines": 9.0
+      }
+    },
+    "catboost_embeddings": {
+      "fp": {
+        "median_chars": 1057.0,
+        "median_words": 156.0,
+        "median_lines": 31.0
+      },
+      "fn": {
+        "median_chars": 462.0,
+        "median_words": 79.5,
+        "median_lines": 3.0
+      },
+      "correct": {
+        "median_chars": 752.0,
+        "median_words": 116.0,
+        "median_lines": 9.0
+      }
+    },
+    "catboost_structured_embeddings": {
+      "fp": {
+        "median_chars": 788.0,
+        "median_words": 121.5,
+        "median_lines": 17.0
+      },
+      "fn": null,
+      "correct": {
+        "median_chars": 752.0,
+        "median_words": 116.0,
+        "median_lines": 9.0
+      }
+    }
+  }
+}

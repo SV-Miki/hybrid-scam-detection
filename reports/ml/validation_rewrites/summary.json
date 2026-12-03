@@ -1,0 +1,310 @@
+{
+  "provenance": {
+    "dataset_id": "Shouninger/ScamBench",
+    "revision": "48c8cb284a7f454644f4006103587da13c05a2ed",
+    "prepared_manifest_sha256": "c764d0156557106c0d741b3768764d65d691f184803a40b3bbada12c7f63f139",
+    "split_manifest_sha256": "d1e07cf17d8f16eedb0758dffbaab761518de4f210314457ed4bf1000cfa12e3",
+    "source_sha256": {
+      "validation.csv": "a929b3b62f52be10c3bab6795017a677dbe22c0fcfe4b6769ed2a7e6b5c7f025",
+      "rewrites.csv": "a01980132a756bc087237c275f7d4cd027fa2545a6988b3bb830e4c5b7fb1785",
+      "source_mapping.csv": "d49bca3ecd9a58c6f45f275eb173c3c4199fa0acb894ab4de4295786eb807227"
+    },
+    "selection_rule": "Keep rewrites of positive Validation originals only when original_message_id == canonical_message_id. Sort by rewrite_id. Require at most one rewrite per original, as in the prepared snapshot.",
+    "coverage": {
+      "positive_validation_originals": 276,
+      "paired_originals": 276,
+      "selected_rewrites": 276,
+      "missing_direct_rewrites": 0,
+      "excluded_alias_rewrites": 0,
+      "originals_with_multiple_rewrite_candidates_including_aliases": 0,
+      "originals_with_multiple_eligible_rewrites": 0,
+      "by_category": {
+        "advance fee loan": {
+          "positive_originals": 40,
+          "pairs": 40,
+          "missing_direct_rewrites": 0
+        },
+        "employment": {
+          "positive_originals": 85,
+          "pairs": 85,
+          "missing_direct_rewrites": 0
+        },
+        "imposter": {
+          "positive_originals": 44,
+          "pairs": 44,
+          "missing_direct_rewrites": 0
+        },
+        "investment": {
+          "positive_originals": 6,
+          "pairs": 6,
+          "missing_direct_rewrites": 0
+        },
+        "lottery": {
+          "positive_originals": 55,
+          "pairs": 55,
+          "missing_direct_rewrites": 0
+        },
+        "tech support": {
+          "positive_originals": 46,
+          "pairs": 46,
+          "missing_direct_rewrites": 0
+        }
+      }
+    }
+  },
+  "classification_threshold": 0.5,
+  "unit": "One positive Validation original and its direct rewrite.",
+  "score_change_direction": "rewrite minus original",
+  "comparison": [
+    {
+      "model_id": "logistic_word_tfidf",
+      "count": 276,
+      "original_correct": 275,
+      "original_missed": 1,
+      "rewrite_correct": 273,
+      "rewrite_missed": 3,
+      "original_recall": 0.9963768115942029,
+      "rewrite_recall": 0.9891304347826086,
+      "recall_change_pp": -0.7246376811594235,
+      "original_score_mean": 0.8702950602985994,
+      "original_score_median": 0.8899622587843516,
+      "rewrite_score_mean": 0.8383012409541338,
+      "rewrite_score_median": 0.8646343700189825,
+      "paired_score_change_mean": -0.0319938193444656,
+      "paired_score_change_median": -0.022017713757735813,
+      "paired_score_change_min": -0.4057956549573406,
+      "paired_score_change_max": 0.1666295636446521,
+      "paired_score_decreases": 188,
+      "paired_scores_unchanged": 0,
+      "paired_score_increases": 88,
+      "correct_to_correct": 272,
+      "correct_to_incorrect": 3,
+      "incorrect_to_correct": 1,
+      "incorrect_to_incorrect": 0
+    },
+    {
+      "model_id": "logistic_word_char_tfidf",
+      "count": 276,
+      "original_correct": 276,
+      "original_missed": 0,
+      "rewrite_correct": 272,
+      "rewrite_missed": 4,
+      "original_recall": 1.0,
+      "rewrite_recall": 0.9855072463768116,
+      "recall_change_pp": -1.449275362318836,
+      "original_score_mean": 0.9198601761059838,
+      "original_score_median": 0.9398511963624689,
+      "rewrite_score_mean": 0.8824534137071608,
+      "rewrite_score_median": 0.9133005890336778,
+      "paired_score_change_mean": -0.037406762398822985,
+      "paired_score_change_median": -0.02090623157844851,
+      "paired_score_change_min": -0.432944912120468,
+      "paired_score_change_max": 0.13613085114444767,
+      "paired_score_decreases": 199,
+      "paired_scores_unchanged": 0,
+      "paired_score_increases": 77,
+      "correct_to_correct": 272,
+      "correct_to_incorrect": 4,
+      "incorrect_to_correct": 0,
+      "incorrect_to_incorrect": 0
+    },
+    {
+      "model_id": "catboost_structured_embeddings",
+      "count": 276,
+      "original_correct": 273,
+      "original_missed": 3,
+      "rewrite_correct": 269,
+      "rewrite_missed": 7,
+      "original_recall": 0.9891304347826086,
+      "rewrite_recall": 0.9746376811594203,
+      "recall_change_pp": -1.449275362318836,
+      "original_score_mean": 0.9833600659767168,
+      "original_score_median": 0.9995543700343335,
+      "rewrite_score_mean": 0.9596003668955599,
+      "rewrite_score_median": 0.9982766566271262,
+      "paired_score_change_mean": -0.02375969908115706,
+      "paired_score_change_median": -0.0003763717145037204,
+      "paired_score_change_min": -0.8151368481103266,
+      "paired_score_change_max": 0.3491125031973996,
+      "paired_score_decreases": 193,
+      "paired_scores_unchanged": 0,
+      "paired_score_increases": 83,
+      "correct_to_correct": 268,
+      "correct_to_incorrect": 5,
+      "incorrect_to_correct": 1,
+      "incorrect_to_incorrect": 2
+    }
+  ],
+  "models": {
+    "logistic_word_tfidf": {
+      "model_sha256": "b17c6ce95df51a7df4839541c583480ab47a57642a0c12aa0d435a6caccc9700",
+      "feature_count": 50000,
+      "encoder_config": null,
+      "timing": {
+        "classifier_load_seconds": 0.2727329999906942,
+        "rewrite_predict_seconds": 0.03294283291324973,
+        "rewrite_processing_seconds": 0.03294299996923655,
+        "rewrite_with_encoder_load_seconds": 0.03294299996923655,
+        "original_predict_seconds": 0.03364029200747609
+      }
+    },
+    "logistic_word_char_tfidf": {
+      "model_sha256": "9917a163afb9286cdfc542f6a1e1b161b9f94a863349f5125f5a11fdd7276226",
+      "feature_count": 150000,
+      "encoder_config": null,
+      "timing": {
+        "classifier_load_seconds": 0.5104774170322344,
+        "rewrite_predict_seconds": 0.19305908307433128,
+        "rewrite_processing_seconds": 0.1930592079879716,
+        "rewrite_with_encoder_load_seconds": 0.1930592079879716,
+        "original_predict_seconds": 0.27155970805324614
+      }
+    },
+    "catboost_structured_embeddings": {
+      "model_sha256": "03a165f53757a6c0157861ca4a3d219a2aa73ac66834f8b755bae5144a0b470f",
+      "feature_count": 398,
+      "encoder_config": {
+        "encoder_id": "sentence-transformers/all-MiniLM-L6-v2",
+        "encoder_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+        "embedding_dimension": 384,
+        "dtype": "float32",
+        "max_seq_length": 256,
+        "window_size": 254,
+        "overlap": 32,
+        "window_step": 222,
+        "aggregation": "arithmetic_mean",
+        "chunk_normalization": "l2",
+        "message_normalization": "l2",
+        "algorithm_version": 1,
+        "device": "cpu",
+        "batch_size": 32,
+        "tokenization_batch_size": 64,
+        "torch_num_threads": 4,
+        "torch_num_interop_threads": 8,
+        "versions": {
+          "numpy": "2.5.5",
+          "sentence-transformers": "6.3.0",
+          "torch": "2.15.0",
+          "transformers": "5.24.1",
+          "tokenizers": "0.23.3",
+          "safetensors": "0.8.0"
+        }
+      },
+      "timing": {
+        "classifier_load_seconds": 0.007532459101639688,
+        "original_cache_and_features_seconds": 0.40897716593462974,
+        "encoder_load_seconds": 0.18234495900105685,
+        "rewrite_tokenization_seconds": 0.036758917034603655,
+        "rewrite_embedding_seconds": 4.0185893749585375,
+        "rewrite_chunks": 303,
+        "rewrite_feature_seconds": 0.07880095799919218,
+        "rewrite_predict_seconds": 0.009990000049583614,
+        "rewrite_processing_seconds": 4.145100584020838,
+        "rewrite_with_encoder_load_seconds": 4.327445543021895,
+        "original_predict_seconds": 0.0008374589961022139
+      }
+    }
+  },
+  "error_overlap": {
+    "originals": {
+      "pairwise": [
+        {
+          "left_model": "logistic_word_tfidf",
+          "right_model": "logistic_word_char_tfidf",
+          "shared_errors": 0,
+          "left_only": 1,
+          "right_only": 0,
+          "union": 1,
+          "jaccard": 0.0
+        },
+        {
+          "left_model": "logistic_word_tfidf",
+          "right_model": "catboost_structured_embeddings",
+          "shared_errors": 0,
+          "left_only": 1,
+          "right_only": 3,
+          "union": 4,
+          "jaccard": 0.0
+        },
+        {
+          "left_model": "logistic_word_char_tfidf",
+          "right_model": "catboost_structured_embeddings",
+          "shared_errors": 0,
+          "left_only": 0,
+          "right_only": 3,
+          "union": 3,
+          "jaccard": 0.0
+        }
+      ],
+      "all_models_wrong": 0,
+      "any_model_wrong": 4,
+      "per_model": {
+        "logistic_word_tfidf": {
+          "errors": 1,
+          "exclusive_errors": 1
+        },
+        "logistic_word_char_tfidf": {
+          "errors": 0,
+          "exclusive_errors": 0
+        },
+        "catboost_structured_embeddings": {
+          "errors": 3,
+          "exclusive_errors": 3
+        }
+      }
+    },
+    "rewrites": {
+      "pairwise": [
+        {
+          "left_model": "logistic_word_tfidf",
+          "right_model": "logistic_word_char_tfidf",
+          "shared_errors": 3,
+          "left_only": 0,
+          "right_only": 1,
+          "union": 4,
+          "jaccard": 0.75
+        },
+        {
+          "left_model": "logistic_word_tfidf",
+          "right_model": "catboost_structured_embeddings",
+          "shared_errors": 1,
+          "left_only": 2,
+          "right_only": 6,
+          "union": 9,
+          "jaccard": 0.1111111111111111
+        },
+        {
+          "left_model": "logistic_word_char_tfidf",
+          "right_model": "catboost_structured_embeddings",
+          "shared_errors": 2,
+          "left_only": 2,
+          "right_only": 5,
+          "union": 9,
+          "jaccard": 0.2222222222222222
+        }
+      ],
+      "all_models_wrong": 1,
+      "any_model_wrong": 9,
+      "per_model": {
+        "logistic_word_tfidf": {
+          "errors": 3,
+          "exclusive_errors": 0
+        },
+        "logistic_word_char_tfidf": {
+          "errors": 4,
+          "exclusive_errors": 0
+        },
+        "catboost_structured_embeddings": {
+          "errors": 7,
+          "exclusive_errors": 5
+        }
+      }
+    }
+  },
+  "timing_method": "One batch run per model; classifier loading measured separately. TF-IDF time includes its fitted vectorizer. MiniLM is loaded once on CPU from local weights; no rewrite embedding cache. The original semantic scores use the verified Validation cache. Rewrite processing includes tokenization through prediction and excludes encoder loading; rewrite_with_encoder_load_seconds includes that loading.",
+  "limitations": [
+    "Positive examples only; false positive rates are not observed.",
+    "Scores are model outputs without probability calibration.",
+    "Validation paired comparison; no test data or threshold selection."
+  ]
+}

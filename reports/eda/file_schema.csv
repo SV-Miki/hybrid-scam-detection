@@ -1,0 +1,59 @@
+file,class,rows,column_count,fully_empty_rows,name,dtype,observed_type,missing,whitespace_only,nonempty,category_column_present,category_filename_category,category_missing_or_blank,category_unrecognized,category_mismatched,annotation_expected_structure,annotation_other_valid_json,annotation_invalid_json
+Non-scam/Employment.csv,Non-scam,899,2,0,description,string,text,0,0,899,True,employment,0,0,0,,,
+Non-scam/Employment.csv,Non-scam,899,2,0,category,string,categorical,0,0,899,True,employment,0,0,0,,,
+Non-scam/Imposter.csv,Non-scam,9,2,0,description,string,text,0,0,9,True,imposter,0,0,0,,,
+Non-scam/Imposter.csv,Non-scam,9,2,0,category,string,categorical,0,0,9,True,imposter,0,0,0,,,
+Non-scam/Investment.csv,Non-scam,6,2,0,description,string,text,0,0,6,True,investment,0,0,0,,,
+Non-scam/Investment.csv,Non-scam,6,2,0,category,string,categorical,0,0,6,True,investment,0,0,0,,,
+Non-scam/Lottery.csv,Non-scam,12,2,0,description,string,text,0,0,12,True,lottery,0,0,0,,,
+Non-scam/Lottery.csv,Non-scam,12,2,0,category,string,categorical,0,0,12,True,lottery,0,0,0,,,
+Non-scam/Tech_support.csv,Non-scam,908,2,0,description,string,text,0,0,908,True,tech support,0,0,0,,,
+Non-scam/Tech_support.csv,Non-scam,908,2,0,category,string,categorical,0,0,908,True,tech support,0,0,0,,,
+Scam/Advance_loan_fee.csv,Scam,269,8,0,description,string,text,0,0,269,True,advance fee loan,0,0,0,269.000000,0.000000,0.000000
+Scam/Advance_loan_fee.csv,Scam,269,8,0,rewrite_description,string,text,0,0,269,True,advance fee loan,0,0,0,269.000000,0.000000,0.000000
+Scam/Advance_loan_fee.csv,Scam,269,8,0,dollars_lost,string,numeric,0,0,269,True,advance fee loan,0,0,0,269.000000,0.000000,0.000000
+Scam/Advance_loan_fee.csv,Scam,269,8,0,location,string,text,0,0,269,True,advance fee loan,0,0,0,269.000000,0.000000,0.000000
+Scam/Advance_loan_fee.csv,Scam,269,8,0,date_reported,string,datetime,0,0,269,True,advance fee loan,0,0,0,269.000000,0.000000,0.000000
+Scam/Advance_loan_fee.csv,Scam,269,8,0,business_name_used,string,text,44,0,225,True,advance fee loan,0,0,0,269.000000,0.000000,0.000000
+Scam/Advance_loan_fee.csv,Scam,269,8,0,annotation,string,serialized_annotation,0,0,269,True,advance fee loan,0,0,0,269.000000,0.000000,0.000000
+Scam/Advance_loan_fee.csv,Scam,269,8,0,category,string,categorical,0,0,269,True,advance fee loan,0,0,0,269.000000,0.000000,0.000000
+Scam/Employment.csv,Scam,566,8,0,description,string,text,0,0,566,True,employment,0,0,0,565.000000,0.000000,1.000000
+Scam/Employment.csv,Scam,566,8,0,rewrite_description,string,text,0,0,566,True,employment,0,0,0,565.000000,0.000000,1.000000
+Scam/Employment.csv,Scam,566,8,0,dollars_lost,string,numeric,0,0,566,True,employment,0,0,0,565.000000,0.000000,1.000000
+Scam/Employment.csv,Scam,566,8,0,location,string,text,0,0,566,True,employment,0,0,0,565.000000,0.000000,1.000000
+Scam/Employment.csv,Scam,566,8,0,date_reported,string,datetime,0,0,566,True,employment,0,0,0,565.000000,0.000000,1.000000
+Scam/Employment.csv,Scam,566,8,0,business_name_used,string,text,60,0,506,True,employment,0,0,0,565.000000,0.000000,1.000000
+Scam/Employment.csv,Scam,566,8,0,annotation,string,serialized_annotation,0,0,566,True,employment,0,0,0,565.000000,0.000000,1.000000
+Scam/Employment.csv,Scam,566,8,0,category,string,categorical,0,0,566,True,employment,0,0,0,565.000000,0.000000,1.000000
+Scam/Imposter.csv,Scam,293,8,0,description,string,text,0,0,293,True,imposter,0,0,0,293.000000,0.000000,0.000000
+Scam/Imposter.csv,Scam,293,8,0,rewrite_description,string,text,0,0,293,True,imposter,0,0,0,293.000000,0.000000,0.000000
+Scam/Imposter.csv,Scam,293,8,0,dollars_lost,string,numeric,0,0,293,True,imposter,0,0,0,293.000000,0.000000,0.000000
+Scam/Imposter.csv,Scam,293,8,0,location,string,text,0,0,293,True,imposter,0,0,0,293.000000,0.000000,0.000000
+Scam/Imposter.csv,Scam,293,8,0,date_reported,string,datetime,0,0,293,True,imposter,0,0,0,293.000000,0.000000,0.000000
+Scam/Imposter.csv,Scam,293,8,0,business_name_used,string,text,58,0,235,True,imposter,0,0,0,293.000000,0.000000,0.000000
+Scam/Imposter.csv,Scam,293,8,0,annotation,string,serialized_annotation,0,0,293,True,imposter,0,0,0,293.000000,0.000000,0.000000
+Scam/Imposter.csv,Scam,293,8,0,category,string,categorical,0,0,293,True,imposter,0,0,0,293.000000,0.000000,0.000000
+Scam/Investment.csv,Scam,39,8,0,description,string,text,0,0,39,True,investment,0,0,0,39.000000,0.000000,0.000000
+Scam/Investment.csv,Scam,39,8,0,rewrite_description,string,text,0,0,39,True,investment,0,0,0,39.000000,0.000000,0.000000
+Scam/Investment.csv,Scam,39,8,0,dollars_lost,string,numeric,0,0,39,True,investment,0,0,0,39.000000,0.000000,0.000000
+Scam/Investment.csv,Scam,39,8,0,location,string,text,0,0,39,True,investment,0,0,0,39.000000,0.000000,0.000000
+Scam/Investment.csv,Scam,39,8,0,date_reported,string,datetime,0,0,39,True,investment,0,0,0,39.000000,0.000000,0.000000
+Scam/Investment.csv,Scam,39,8,0,business_name_used,string,text,3,0,36,True,investment,0,0,0,39.000000,0.000000,0.000000
+Scam/Investment.csv,Scam,39,8,0,annotation,string,serialized_annotation,0,0,39,True,investment,0,0,0,39.000000,0.000000,0.000000
+Scam/Investment.csv,Scam,39,8,0,category,string,categorical,0,0,39,True,investment,0,0,0,39.000000,0.000000,0.000000
+Scam/Lottery.csv,Scam,364,8,0,description,string,text,0,0,364,True,lottery,0,0,0,354.000000,0.000000,10.000000
+Scam/Lottery.csv,Scam,364,8,0,rewrite_description,string,text,0,0,364,True,lottery,0,0,0,354.000000,0.000000,10.000000
+Scam/Lottery.csv,Scam,364,8,0,dollars_lost,string,numeric,0,0,364,True,lottery,0,0,0,354.000000,0.000000,10.000000
+Scam/Lottery.csv,Scam,364,8,0,location,string,text,0,0,364,True,lottery,0,0,0,354.000000,0.000000,10.000000
+Scam/Lottery.csv,Scam,364,8,0,date_reported,string,datetime,0,0,364,True,lottery,0,0,0,354.000000,0.000000,10.000000
+Scam/Lottery.csv,Scam,364,8,0,business_name_used,string,text,89,0,275,True,lottery,0,0,0,354.000000,0.000000,10.000000
+Scam/Lottery.csv,Scam,364,8,0,annotation,string,serialized_annotation,0,0,364,True,lottery,0,0,0,354.000000,0.000000,10.000000
+Scam/Lottery.csv,Scam,364,8,0,category,string,categorical,0,0,364,True,lottery,0,0,0,354.000000,0.000000,10.000000
+Scam/Tech_support.csv,Scam,305,8,0,description,string,text,0,0,305,True,tech support,0,0,0,302.000000,0.000000,3.000000
+Scam/Tech_support.csv,Scam,305,8,0,rewrite_description,string,text,0,0,305,True,tech support,0,0,0,302.000000,0.000000,3.000000
+Scam/Tech_support.csv,Scam,305,8,0,dollars_lost,string,numeric,0,0,305,True,tech support,0,0,0,302.000000,0.000000,3.000000
+Scam/Tech_support.csv,Scam,305,8,0,location,string,text,0,0,305,True,tech support,0,0,0,302.000000,0.000000,3.000000
+Scam/Tech_support.csv,Scam,305,8,0,date_reported,string,datetime,0,0,305,True,tech support,0,0,0,302.000000,0.000000,3.000000
+Scam/Tech_support.csv,Scam,305,8,0,business_name_used,string,text,36,0,269,True,tech support,0,0,0,302.000000,0.000000,3.000000
+Scam/Tech_support.csv,Scam,305,8,0,annotation,string,serialized_annotation,0,0,305,True,tech support,0,0,0,302.000000,0.000000,3.000000
+Scam/Tech_support.csv,Scam,305,8,0,category,string,categorical,0,0,305,True,tech support,0,0,0,302.000000,0.000000,3.000000

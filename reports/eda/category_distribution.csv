@@ -1,0 +1,13 @@
+category,class,rows,originals
+advance fee loan,Non-scam,0,0
+advance fee loan,Scam,269,269
+employment,Non-scam,899,899
+employment,Scam,566,566
+imposter,Non-scam,9,9
+imposter,Scam,293,293
+investment,Non-scam,6,6
+investment,Scam,39,39
+lottery,Non-scam,12,12
+lottery,Scam,364,364
+tech support,Non-scam,908,908
+tech support,Scam,305,305

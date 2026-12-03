@@ -1,0 +1,553 @@
+{
+  "dataset_id": "Shouninger/ScamBench",
+  "revision": "48c8cb284a7f454644f4006103587da13c05a2ed",
+  "prepared_manifest_sha256": "c764d0156557106c0d741b3768764d65d691f184803a40b3bbada12c7f63f139",
+  "canonical_originals": 3650,
+  "compared_documents": {
+    "canonical_originals": 3650,
+    "removed_originals": 20,
+    "rewrites": 1836
+  },
+  "without_canonical": {
+    "originals": 0,
+    "rewrites": 0
+  },
+  "documents_without_5grams": 0,
+  "known_original_rewrite": {
+    "total": 1836,
+    "min": 0.003745318352059925,
+    "mean": 0.16155673931974623,
+    "median": 0.14643604303646146,
+    "max": 0.6315323294951284
+  },
+  "method": {
+    "metric": "exact Jaccard, binary character 5-grams",
+    "normalization": "diagnostic_key",
+    "pair_scope": "unique document pairs across different canonical owners",
+    "projection": "originals, aliases and rewrites share a canonical owner",
+    "component_rule": "connected components over all canonical originals",
+    "review_floor": 0.65
+  },
+  "thresholds": [
+    {
+      "threshold": 0.7,
+      "pairs": 603,
+      "pairs_by_type": {
+        "original_original": 603,
+        "original_rewrite": 0,
+        "rewrite_rewrite": 0
+      },
+      "pairs_involving_removed_original": 7,
+      "canonical_edges": 596,
+      "edges_added_by_rewrites": 0,
+      "groups": 3397,
+      "singleton_groups": 3238,
+      "multi_groups": 159,
+      "members_in_multi_groups": 412,
+      "largest_group": 21,
+      "largest_group_by_target": {
+        "0": 21
+      },
+      "largest_group_by_category": {
+        "employment": 21
+      },
+      "size_distribution": {
+        "1": 3238,
+        "2": 122,
+        "3": 22,
+        "4": 6,
+        "5": 3,
+        "6": 1,
+        "7": 1,
+        "8": 1,
+        "9": 1,
+        "12": 1,
+        "21": 1
+      },
+      "mixed_target_groups": 0,
+      "mixed_category_groups": 7,
+      "originals_only": {
+        "groups": 3397,
+        "singleton_groups": 3238,
+        "multi_groups": 159,
+        "members_in_multi_groups": 412,
+        "largest_group": 21,
+        "largest_group_by_target": {
+          "0": 21
+        },
+        "largest_group_by_category": {
+          "employment": 21
+        },
+        "size_distribution": {
+          "1": 3238,
+          "2": 122,
+          "3": 22,
+          "4": 6,
+          "5": 3,
+          "6": 1,
+          "7": 1,
+          "8": 1,
+          "9": 1,
+          "12": 1,
+          "21": 1
+        },
+        "mixed_target_groups": 0,
+        "mixed_category_groups": 7
+      },
+      "mixed_target_edges": 0,
+      "known_original_rewrite_at_threshold": 0,
+      "chaining": {
+        "groups_with_transitive_only_pairs": 9,
+        "pairs_without_direct_edge": 34,
+        "minimum_jaccard_without_direct_edge": 0.48139983466519704,
+        "groups_with_canonical_pair_below_threshold": 9,
+        "canonical_pairs_below_threshold": 34,
+        "largest_component": {
+          "size": 21,
+          "pairs_without_direct_edge": 0,
+          "canonical_pairs_below_threshold": 0,
+          "minimum_canonical_jaccard": 0.7625205737126735,
+          "minimum_jaccard_without_direct_edge": null
+        }
+      }
+    },
+    {
+      "threshold": 0.8,
+      "pairs": 424,
+      "pairs_by_type": {
+        "original_original": 424,
+        "original_rewrite": 0,
+        "rewrite_rewrite": 0
+      },
+      "pairs_involving_removed_original": 6,
+      "canonical_edges": 418,
+      "edges_added_by_rewrites": 0,
+      "groups": 3481,
+      "singleton_groups": 3380,
+      "multi_groups": 101,
+      "members_in_multi_groups": 270,
+      "largest_group": 21,
+      "largest_group_by_target": {
+        "0": 21
+      },
+      "largest_group_by_category": {
+        "employment": 21
+      },
+      "size_distribution": {
+        "1": 3380,
+        "2": 80,
+        "3": 11,
+        "4": 4,
+        "5": 1,
+        "6": 1,
+        "8": 1,
+        "9": 1,
+        "12": 1,
+        "21": 1
+      },
+      "mixed_target_groups": 0,
+      "mixed_category_groups": 5,
+      "originals_only": {
+        "groups": 3481,
+        "singleton_groups": 3380,
+        "multi_groups": 101,
+        "members_in_multi_groups": 270,
+        "largest_group": 21,
+        "largest_group_by_target": {
+          "0": 21
+        },
+        "largest_group_by_category": {
+          "employment": 21
+        },
+        "size_distribution": {
+          "1": 3380,
+          "2": 80,
+          "3": 11,
+          "4": 4,
+          "5": 1,
+          "6": 1,
+          "8": 1,
+          "9": 1,
+          "12": 1,
+          "21": 1
+        },
+        "mixed_target_groups": 0,
+        "mixed_category_groups": 5
+      },
+      "mixed_target_edges": 0,
+      "known_original_rewrite_at_threshold": 0,
+      "chaining": {
+        "groups_with_transitive_only_pairs": 8,
+        "pairs_without_direct_edge": 84,
+        "minimum_jaccard_without_direct_edge": 0.6351875808538163,
+        "groups_with_canonical_pair_below_threshold": 8,
+        "canonical_pairs_below_threshold": 84,
+        "largest_component": {
+          "size": 21,
+          "pairs_without_direct_edge": 18,
+          "canonical_pairs_below_threshold": 18,
+          "minimum_canonical_jaccard": 0.7625205737126735,
+          "minimum_jaccard_without_direct_edge": 0.7625205737126735
+        }
+      }
+    },
+    {
+      "threshold": 0.85,
+      "pairs": 334,
+      "pairs_by_type": {
+        "original_original": 334,
+        "original_rewrite": 0,
+        "rewrite_rewrite": 0
+      },
+      "pairs_involving_removed_original": 6,
+      "canonical_edges": 328,
+      "edges_added_by_rewrites": 0,
+      "groups": 3513,
+      "singleton_groups": 3431,
+      "multi_groups": 82,
+      "members_in_multi_groups": 219,
+      "largest_group": 19,
+      "largest_group_by_target": {
+        "0": 19
+      },
+      "largest_group_by_category": {
+        "employment": 19
+      },
+      "size_distribution": {
+        "1": 3431,
+        "2": 62,
+        "3": 10,
+        "4": 5,
+        "5": 1,
+        "6": 1,
+        "7": 1,
+        "8": 1,
+        "19": 1
+      },
+      "mixed_target_groups": 0,
+      "mixed_category_groups": 4,
+      "originals_only": {
+        "groups": 3513,
+        "singleton_groups": 3431,
+        "multi_groups": 82,
+        "members_in_multi_groups": 219,
+        "largest_group": 19,
+        "largest_group_by_target": {
+          "0": 19
+        },
+        "largest_group_by_category": {
+          "employment": 19
+        },
+        "size_distribution": {
+          "1": 3431,
+          "2": 62,
+          "3": 10,
+          "4": 5,
+          "5": 1,
+          "6": 1,
+          "7": 1,
+          "8": 1,
+          "19": 1
+        },
+        "mixed_target_groups": 0,
+        "mixed_category_groups": 4
+      },
+      "mixed_target_edges": 0,
+      "known_original_rewrite_at_threshold": 0,
+      "chaining": {
+        "groups_with_transitive_only_pairs": 8,
+        "pairs_without_direct_edge": 39,
+        "minimum_jaccard_without_direct_edge": 0.7487603305785124,
+        "groups_with_canonical_pair_below_threshold": 8,
+        "canonical_pairs_below_threshold": 39,
+        "largest_component": {
+          "size": 19,
+          "pairs_without_direct_edge": 12,
+          "canonical_pairs_below_threshold": 12,
+          "minimum_canonical_jaccard": 0.8291583166332666,
+          "minimum_jaccard_without_direct_edge": 0.8291583166332666
+        }
+      }
+    },
+    {
+      "threshold": 0.9,
+      "pairs": 210,
+      "pairs_by_type": {
+        "original_original": 210,
+        "original_rewrite": 0,
+        "rewrite_rewrite": 0
+      },
+      "pairs_involving_removed_original": 5,
+      "canonical_edges": 205,
+      "edges_added_by_rewrites": 0,
+      "groups": 3553,
+      "singleton_groups": 3492,
+      "multi_groups": 61,
+      "members_in_multi_groups": 158,
+      "largest_group": 19,
+      "largest_group_by_target": {
+        "0": 19
+      },
+      "largest_group_by_category": {
+        "employment": 19
+      },
+      "size_distribution": {
+        "1": 3492,
+        "2": 50,
+        "3": 6,
+        "4": 2,
+        "6": 1,
+        "7": 1,
+        "19": 1
+      },
+      "mixed_target_groups": 0,
+      "mixed_category_groups": 1,
+      "originals_only": {
+        "groups": 3553,
+        "singleton_groups": 3492,
+        "multi_groups": 61,
+        "members_in_multi_groups": 158,
+        "largest_group": 19,
+        "largest_group_by_target": {
+          "0": 19
+        },
+        "largest_group_by_category": {
+          "employment": 19
+        },
+        "size_distribution": {
+          "1": 3492,
+          "2": 50,
+          "3": 6,
+          "4": 2,
+          "6": 1,
+          "7": 1,
+          "19": 1
+        },
+        "mixed_target_groups": 0,
+        "mixed_category_groups": 1
+      },
+      "mixed_target_edges": 0,
+      "known_original_rewrite_at_threshold": 0,
+      "chaining": {
+        "groups_with_transitive_only_pairs": 3,
+        "pairs_without_direct_edge": 82,
+        "minimum_jaccard_without_direct_edge": 0.8291583166332666,
+        "groups_with_canonical_pair_below_threshold": 3,
+        "canonical_pairs_below_threshold": 82,
+        "largest_component": {
+          "size": 19,
+          "pairs_without_direct_edge": 71,
+          "canonical_pairs_below_threshold": 71,
+          "minimum_canonical_jaccard": 0.8291583166332666,
+          "minimum_jaccard_without_direct_edge": 0.8291583166332666
+        }
+      }
+    },
+    {
+      "threshold": 0.95,
+      "pairs": 111,
+      "pairs_by_type": {
+        "original_original": 111,
+        "original_rewrite": 0,
+        "rewrite_rewrite": 0
+      },
+      "pairs_involving_removed_original": 5,
+      "canonical_edges": 106,
+      "edges_added_by_rewrites": 0,
+      "groups": 3590,
+      "singleton_groups": 3552,
+      "multi_groups": 38,
+      "members_in_multi_groups": 98,
+      "largest_group": 9,
+      "largest_group_by_target": {
+        "0": 9
+      },
+      "largest_group_by_category": {
+        "employment": 9
+      },
+      "size_distribution": {
+        "1": 3552,
+        "2": 29,
+        "3": 4,
+        "4": 2,
+        "5": 1,
+        "6": 1,
+        "9": 1
+      },
+      "mixed_target_groups": 0,
+      "mixed_category_groups": 1,
+      "originals_only": {
+        "groups": 3590,
+        "singleton_groups": 3552,
+        "multi_groups": 38,
+        "members_in_multi_groups": 98,
+        "largest_group": 9,
+        "largest_group_by_target": {
+          "0": 9
+        },
+        "largest_group_by_category": {
+          "employment": 9
+        },
+        "size_distribution": {
+          "1": 3552,
+          "2": 29,
+          "3": 4,
+          "4": 2,
+          "5": 1,
+          "6": 1,
+          "9": 1
+        },
+        "mixed_target_groups": 0,
+        "mixed_category_groups": 1
+      },
+      "mixed_target_edges": 0,
+      "known_original_rewrite_at_threshold": 0,
+      "chaining": {
+        "groups_with_transitive_only_pairs": 3,
+        "pairs_without_direct_edge": 8,
+        "minimum_jaccard_without_direct_edge": 0.9299293862031505,
+        "groups_with_canonical_pair_below_threshold": 3,
+        "canonical_pairs_below_threshold": 8,
+        "largest_component": {
+          "size": 9,
+          "pairs_without_direct_edge": 6,
+          "canonical_pairs_below_threshold": 6,
+          "minimum_canonical_jaccard": 0.9299293862031505,
+          "minimum_jaccard_without_direct_edge": 0.9299293862031505
+        }
+      }
+    }
+  ],
+  "audit": {
+    "method": "seeded sample by score band; upper bound exclusive except 1.00",
+    "seed": 42,
+    "limit_per_band": 15,
+    "scope": "lexical evidence only; changes in meaning require contextual review",
+    "bands": {
+      "0.65-0.70": {
+        "available": 71,
+        "checked": 15,
+        "pair_types": {
+          "original_original": 15
+        },
+        "signals": {
+          "at_least_20_unmatched_words_on_each_side": 7,
+          "digits_changed": 13,
+          "email_changed": 1,
+          "money_changed": 4,
+          "phone_changed": 2,
+          "shared_prefix_at_least_half": 1,
+          "shared_word_block_at_least_half": 3,
+          "url_changed": 5
+        },
+        "median_masked_word_overlap": 0.7592592592592593
+      },
+      "0.70-0.80": {
+        "available": 179,
+        "checked": 15,
+        "pair_types": {
+          "original_original": 15
+        },
+        "signals": {
+          "at_least_20_unmatched_words_on_each_side": 5,
+          "digits_changed": 12,
+          "money_changed": 5,
+          "phone_changed": 2,
+          "shared_prefix_at_least_half": 3,
+          "shared_word_block_at_least_half": 7,
+          "url_changed": 4
+        },
+        "median_masked_word_overlap": 0.8315412186379928
+      },
+      "0.80-0.85": {
+        "available": 90,
+        "checked": 15,
+        "pair_types": {
+          "original_original": 15
+        },
+        "signals": {
+          "at_least_20_unmatched_words_on_each_side": 7,
+          "digits_changed": 13,
+          "money_changed": 6,
+          "phone_changed": 1,
+          "shared_prefix_at_least_half": 3,
+          "shared_word_block_at_least_half": 7,
+          "url_changed": 3
+        },
+        "median_masked_word_overlap": 0.8823529411764706
+      },
+      "0.85-0.90": {
+        "available": 124,
+        "checked": 15,
+        "pair_types": {
+          "original_original": 15
+        },
+        "signals": {
+          "at_least_20_unmatched_words_on_each_side": 6,
+          "digits_changed": 12,
+          "money_changed": 6,
+          "phone_changed": 1,
+          "shared_prefix_at_least_half": 2,
+          "shared_word_block_at_least_half": 6,
+          "url_changed": 1
+        },
+        "median_masked_word_overlap": 0.9244114002478315
+      },
+      "0.90-0.95": {
+        "available": 99,
+        "checked": 15,
+        "pair_types": {
+          "original_original": 15
+        },
+        "signals": {
+          "at_least_20_unmatched_words_on_each_side": 4,
+          "digits_changed": 11,
+          "money_changed": 5,
+          "phone_changed": 1,
+          "shared_prefix_at_least_half": 2,
+          "shared_word_block_at_least_half": 10
+        },
+        "median_masked_word_overlap": 0.9583081570996979
+      },
+      "0.95-1.00": {
+        "available": 111,
+        "checked": 15,
+        "pair_types": {
+          "original_original": 15
+        },
+        "signals": {
+          "at_least_20_unmatched_words_on_each_side": 4,
+          "digits_changed": 10,
+          "equal_after_masking": 2,
+          "money_changed": 3,
+          "shared_prefix_at_least_half": 8,
+          "shared_word_block_at_least_half": 10,
+          "url_changed": 4
+        },
+        "median_masked_word_overlap": 0.9909365558912386
+      },
+      "known_below_0.70": {
+        "available": 1836,
+        "checked": 15,
+        "pair_types": {
+          "original_rewrite": 15
+        },
+        "signals": {
+          "at_least_20_unmatched_words_on_each_side": 15,
+          "digits_changed": 13,
+          "money_changed": 6,
+          "phone_changed": 3,
+          "url_changed": 1
+        },
+        "median_masked_word_overlap": 0.21428571428571427
+      },
+      "known_at_least_0.70": {
+        "available": 0,
+        "checked": 0,
+        "pair_types": {},
+        "signals": {},
+        "median_masked_word_overlap": null
+      }
+    }
+  }
+}

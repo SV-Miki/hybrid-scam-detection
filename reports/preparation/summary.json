@@ -1,0 +1,166 @@
+{
+  "dataset_id": "Shouninger/ScamBench",
+  "revision": "48c8cb284a7f454644f4006103587da13c05a2ed",
+  "rules_version": "1",
+  "rules": {
+    "target": {
+      "Non-scam": 0,
+      "Scam": 1
+    },
+    "category": "known aliases; missing or unknown otherwise; raw value kept locally",
+    "source_record": "one-based CSV record after header, including empty records",
+    "message_id": "SHA-256 of JSON [dataset_id, revision, source_file, source_record]",
+    "rewrite_id": "SHA-256 of rewrite: followed by the original message_id",
+    "text": "drop missing and whitespace-only originals; preserve all other characters",
+    "duplicate_key": "diagnostic_key: Unicode casefold and collapse whitespace",
+    "canonical": "first by relative POSIX source path, then numerical source record",
+    "conflicts": "exclude the entire normalized group if multiple targets occur",
+    "rewrites": "nonblank rewrites stored separately; canonical ID empty if excluded"
+  },
+  "source_rows": 3670,
+  "nonempty_originals_before": 3670,
+  "messages_after": 3650,
+  "excluded": {
+    "empty_rows": 0,
+    "duplicate_rows": 20,
+    "conflict_groups": 0,
+    "conflict_rows": 0
+  },
+  "duplicates": {
+    "exact": {
+      "all": {
+        "groups": 13,
+        "rows": 29,
+        "extra_rows": 16
+      },
+      "within_class": {
+        "Non-scam": {
+          "groups": 13,
+          "rows": 29,
+          "extra_rows": 16
+        },
+        "Scam": {
+          "groups": 0,
+          "rows": 0,
+          "extra_rows": 0
+        }
+      },
+      "cross_class": {
+        "groups": 0,
+        "rows": 0,
+        "extra_rows": 0
+      },
+      "cross_category": {
+        "groups": 0,
+        "rows": 0,
+        "extra_rows": 0
+      }
+    },
+    "normalized": {
+      "all": {
+        "groups": 17,
+        "rows": 37,
+        "extra_rows": 20
+      },
+      "within_class": {
+        "Non-scam": {
+          "groups": 16,
+          "rows": 35,
+          "extra_rows": 19
+        },
+        "Scam": {
+          "groups": 1,
+          "rows": 2,
+          "extra_rows": 1
+        }
+      },
+      "cross_class": {
+        "groups": 0,
+        "rows": 0,
+        "extra_rows": 0
+      },
+      "cross_category": {
+        "groups": 1,
+        "rows": 2,
+        "extra_rows": 1
+      }
+    }
+  },
+  "distribution": {
+    "before": {
+      "by_class": {
+        "Non-scam": 1834,
+        "Scam": 1836
+      },
+      "by_category": {
+        "advance fee loan": {
+          "Non-scam": 0,
+          "Scam": 269
+        },
+        "employment": {
+          "Non-scam": 899,
+          "Scam": 566
+        },
+        "imposter": {
+          "Non-scam": 9,
+          "Scam": 293
+        },
+        "investment": {
+          "Non-scam": 6,
+          "Scam": 39
+        },
+        "lottery": {
+          "Non-scam": 12,
+          "Scam": 364
+        },
+        "tech support": {
+          "Non-scam": 908,
+          "Scam": 305
+        }
+      }
+    },
+    "after": {
+      "by_class": {
+        "Non-scam": 1815,
+        "Scam": 1835
+      },
+      "by_category": {
+        "advance fee loan": {
+          "Non-scam": 0,
+          "Scam": 269
+        },
+        "employment": {
+          "Non-scam": 886,
+          "Scam": 566
+        },
+        "imposter": {
+          "Non-scam": 9,
+          "Scam": 293
+        },
+        "investment": {
+          "Non-scam": 6,
+          "Scam": 38
+        },
+        "lottery": {
+          "Non-scam": 12,
+          "Scam": 364
+        },
+        "tech support": {
+          "Non-scam": 902,
+          "Scam": 305
+        }
+      }
+    }
+  },
+  "rewrites": {
+    "total": 1836,
+    "linked_to_source": 1836,
+    "linked_to_canonical": 1836,
+    "by_original_status": {
+      "kept": 1835,
+      "duplicate": 1,
+      "conflict": 0,
+      "empty": 0
+    }
+  }
+}

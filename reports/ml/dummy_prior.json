@@ -1,0 +1,60 @@
+{
+  "model_id": "dummy_prior",
+  "classifier_parameters": {
+    "constant": null,
+    "random_state": null,
+    "strategy": "prior"
+  },
+  "dataset_id": "Shouninger/ScamBench",
+  "dataset_revision": "48c8cb284a7f454644f4006103587da13c05a2ed",
+  "split_manifest_sha256": "d1e07cf17d8f16eedb0758dffbaab761518de4f210314457ed4bf1000cfa12e3",
+  "classification_threshold": 0.5,
+  "library_versions": {
+    "scikit-learn": "1.9.1",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "joblib": "1.6.0"
+  },
+  "training_split": "train",
+  "evaluation_split": "validation",
+  "train": {
+    "count": 2555,
+    "class_counts": {
+      "Non-scam": 1271,
+      "Scam": 1284
+    }
+  },
+  "validation": {
+    "count": 548,
+    "class_counts": {
+      "Non-scam": 272,
+      "Scam": 276
+    }
+  },
+  "primary_metric": "f1",
+  "metrics": {
+    "f1": 0.6699029126213593,
+    "precision": 0.5036496350364964,
+    "recall": 1.0,
+    "accuracy": 0.5036496350364964,
+    "roc_auc": 0.5,
+    "average_precision": 0.5036496350364964,
+    "brier_score": 0.24998790252369785
+  },
+  "confusion_matrix": [
+    [
+      0,
+      272
+    ],
+    [
+      0,
+      276
+    ]
+  ],
+  "positive_score_range": {
+    "min": 0.5025440313111545,
+    "max": 0.5025440313111545
+  },
+  "training_seconds": 0.0025392090901732445,
+  "prediction_seconds": 5.245895590633154e-05
+}

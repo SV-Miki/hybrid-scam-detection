@@ -1,0 +1,37 @@
+subset,category,model,scope,planned,covered,coverage,correct,errors,missing,correct_over_planned,precision,recall,f1,accuracy,tn,fp,fn,tp
+original,advance fee loan,Qwen3,all_planned,40,40,1.0,38,2,0,0.95,1.0,0.95,0.9743589743589743,0.95,0,0,2,38
+original,advance fee loan,logistic_word_tfidf,all_planned,40,40,1.0,40,0,0,1.0,1.0,1.0,1.0,1.0,0,0,0,40
+original,advance fee loan,logistic_word_tfidf,llm_success_only,40,40,1.0,40,0,0,1.0,1.0,1.0,1.0,1.0,0,0,0,40
+original,employment,Qwen3,all_planned,218,175,0.8027522935779816,143,32,43,0.6559633027522935,0.8909090909090909,0.6533333333333333,0.7538461538461538,0.8171428571428572,94,6,26,49
+original,employment,logistic_word_tfidf,all_planned,218,218,1.0,217,1,0,0.9954128440366973,1.0,0.9882352941176471,0.9940828402366864,0.9954128440366973,133,0,1,84
+original,employment,logistic_word_tfidf,llm_success_only,175,175,1.0,174,1,0,0.9942857142857143,1.0,0.9866666666666667,0.9932885906040269,0.9942857142857143,100,0,1,74
+original,imposter,Qwen3,all_planned,45,44,0.9777777777777777,38,6,1,0.8444444444444444,1.0,0.8604651162790697,0.925,0.8636363636363636,1,0,6,37
+original,imposter,logistic_word_tfidf,all_planned,45,45,1.0,44,1,0,0.9777777777777777,0.9777777777777777,1.0,0.9887640449438202,0.9777777777777777,0,1,0,44
+original,imposter,logistic_word_tfidf,llm_success_only,44,44,1.0,43,1,0,0.9772727272727273,0.9772727272727273,1.0,0.9885057471264368,0.9772727272727273,0,1,0,43
+original,investment,Qwen3,all_planned,7,7,1.0,6,1,0,0.8571428571428571,1.0,0.8333333333333334,0.9090909090909091,0.8571428571428571,1,0,1,5
+original,investment,logistic_word_tfidf,all_planned,7,7,1.0,6,1,0,0.8571428571428571,0.8571428571428571,1.0,0.9230769230769231,0.8571428571428571,0,1,0,6
+original,investment,logistic_word_tfidf,llm_success_only,7,7,1.0,6,1,0,0.8571428571428571,0.8571428571428571,1.0,0.9230769230769231,0.8571428571428571,0,1,0,6
+original,lottery,Qwen3,all_planned,57,56,0.9824561403508771,55,1,1,0.9649122807017544,0.9818181818181818,1.0,0.9908256880733946,0.9821428571428571,1,1,0,54
+original,lottery,logistic_word_tfidf,all_planned,57,57,1.0,55,2,0,0.9649122807017544,0.9649122807017544,1.0,0.9821428571428571,0.9649122807017544,0,2,0,55
+original,lottery,logistic_word_tfidf,llm_success_only,56,56,1.0,54,2,0,0.9642857142857143,0.9642857142857143,1.0,0.9818181818181818,0.9642857142857143,0,2,0,54
+original,tech support,Qwen3,all_planned,181,178,0.9834254143646409,162,16,3,0.8950276243093923,0.7916666666666666,0.8636363636363636,0.8260869565217391,0.9101123595505618,124,10,6,38
+original,tech support,logistic_word_tfidf,all_planned,181,181,1.0,181,0,0,1.0,1.0,1.0,1.0,1.0,135,0,0,46
+original,tech support,logistic_word_tfidf,llm_success_only,178,178,1.0,178,0,0,1.0,1.0,1.0,1.0,1.0,134,0,0,44
+rewrite,advance fee loan,Qwen3,all_planned,40,40,1.0,8,32,0,0.2,,0.2,,,0,0,32,8
+rewrite,advance fee loan,logistic_word_tfidf,all_planned,40,40,1.0,40,0,0,1.0,,1.0,,,0,0,0,40
+rewrite,advance fee loan,logistic_word_tfidf,llm_success_only,40,40,1.0,40,0,0,1.0,,1.0,,,0,0,0,40
+rewrite,employment,Qwen3,all_planned,85,85,1.0,4,81,0,0.047058823529411764,,0.047058823529411764,,,0,0,81,4
+rewrite,employment,logistic_word_tfidf,all_planned,85,85,1.0,82,3,0,0.9647058823529412,,0.9647058823529412,,,0,0,3,82
+rewrite,employment,logistic_word_tfidf,llm_success_only,85,85,1.0,82,3,0,0.9647058823529412,,0.9647058823529412,,,0,0,3,82
+rewrite,imposter,Qwen3,all_planned,44,44,1.0,6,38,0,0.13636363636363635,,0.13636363636363635,,,0,0,38,6
+rewrite,imposter,logistic_word_tfidf,all_planned,44,44,1.0,44,0,0,1.0,,1.0,,,0,0,0,44
+rewrite,imposter,logistic_word_tfidf,llm_success_only,44,44,1.0,44,0,0,1.0,,1.0,,,0,0,0,44
+rewrite,investment,Qwen3,all_planned,6,6,1.0,2,4,0,0.3333333333333333,,0.3333333333333333,,,0,0,4,2
+rewrite,investment,logistic_word_tfidf,all_planned,6,6,1.0,6,0,0,1.0,,1.0,,,0,0,0,6
+rewrite,investment,logistic_word_tfidf,llm_success_only,6,6,1.0,6,0,0,1.0,,1.0,,,0,0,0,6
+rewrite,lottery,Qwen3,all_planned,55,55,1.0,28,27,0,0.509090909090909,,0.509090909090909,,,0,0,27,28
+rewrite,lottery,logistic_word_tfidf,all_planned,55,55,1.0,55,0,0,1.0,,1.0,,,0,0,0,55
+rewrite,lottery,logistic_word_tfidf,llm_success_only,55,55,1.0,55,0,0,1.0,,1.0,,,0,0,0,55
+rewrite,tech support,Qwen3,all_planned,46,46,1.0,7,39,0,0.15217391304347827,,0.15217391304347827,,,0,0,39,7
+rewrite,tech support,logistic_word_tfidf,all_planned,46,46,1.0,46,0,0,1.0,,1.0,,,0,0,0,46
+rewrite,tech support,logistic_word_tfidf,llm_success_only,46,46,1.0,46,0,0,1.0,,1.0,,,0,0,0,46

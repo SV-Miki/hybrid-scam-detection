@@ -6,11 +6,56 @@ authors = [
     { name = "Vladislav Shilov" }
 ]
 requires-python = ">=3.12,<3.13"
-dependencies = []
+dependencies = [
+    "numpy (>=2.5.5,<3.0.0)",
+    "scikit-learn (>=1.9.1,<2.0.0)",
+    "joblib (==1.6.0)",
+    "httpx (>=0.28.1,<0.29.0)",
+    "pydantic (>=2.14.4,<3.0.0)",
+    "fastapi (>=0.165.0,<0.166.0)",
+    "uvicorn (>=0.55.0,<0.56.0)",
+    "pydantic-settings (>=2.16.3,<3.0.0)",
+    "sqlalchemy (>=2,<3)",
+    "psycopg[binary] (>=3,<4)",
+    "alembic (>=1.20.1,<2.0.0)",
+]
 
 [tool.poetry]
 package-mode = true
 
+[tool.poetry.group.research]
+optional = true
+
+[tool.ruff]
+target-version = "py312"
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E4", "E501", "E7", "E9", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["--import-mode=importlib", "--strict-markers"]
+markers = [
+    "integration: тесты взаимодействия компонентов или внешних сервисов",
+]
+
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]
 build-backend = "poetry.core.masonry.api"
+
+[dependency-groups]
+research = [
+    "huggingface-hub (>=2.5.0,<3.0.0)",
+    "pandas (>=3.1.1,<4.0.0)",
+    "matplotlib (>=3.11.2,<4.0.0)",
+    "catboost (==1.2.10)",
+    "sentence-transformers (>=6.3.0,<7.0.0)",
+    "torch (==2.15.0)",
+    "transformers (==5.24.1)",
+]
+dev = [
+    "pytest (>=9.2.0,<10.0.0)",
+    "pytest-cov (>=7.1.0,<8.0.0)",
+    "ruff (>=0.17.6,<0.18.0)"
+]

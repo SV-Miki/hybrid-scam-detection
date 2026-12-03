@@ -1,0 +1,37 @@
+split,class,category,messages,groups,stratum_total_messages,stratum_independent_groups
+train,Non-scam,advance fee loan,0,0,0,0
+validation,Non-scam,advance fee loan,0,0,0,0
+test,Non-scam,advance fee loan,0,0,0,0
+train,Non-scam,employment,621,535,886,779
+validation,Non-scam,employment,133,125,886,779
+test,Non-scam,employment,132,119,886,779
+train,Non-scam,imposter,6,6,9,9
+validation,Non-scam,imposter,1,1,9,9
+test,Non-scam,imposter,2,2,9,9
+train,Non-scam,investment,4,4,6,6
+validation,Non-scam,investment,1,1,6,6
+test,Non-scam,investment,1,1,6,6
+train,Non-scam,lottery,8,8,12,12
+validation,Non-scam,lottery,2,2,12,12
+test,Non-scam,lottery,2,2,12,12
+train,Non-scam,tech support,632,578,902,826
+validation,Non-scam,tech support,135,123,902,826
+test,Non-scam,tech support,135,125,902,826
+train,Scam,advance fee loan,189,180,269,258
+validation,Scam,advance fee loan,40,39,269,258
+test,Scam,advance fee loan,40,39,269,258
+train,Scam,employment,396,369,566,522
+validation,Scam,employment,85,74,566,522
+test,Scam,employment,85,79,566,522
+train,Scam,imposter,205,202,293,289
+validation,Scam,imposter,44,44,293,289
+test,Scam,imposter,44,43,293,289
+train,Scam,investment,26,26,38,38
+validation,Scam,investment,6,6,38,38
+test,Scam,investment,6,6,38,38
+train,Scam,lottery,255,253,364,362
+validation,Scam,lottery,55,55,364,362
+test,Scam,lottery,54,54,364,362
+train,Scam,tech support,213,212,305,303
+validation,Scam,tech support,46,46,305,303
+test,Scam,tech support,46,45,305,303

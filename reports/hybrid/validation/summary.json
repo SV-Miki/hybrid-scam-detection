@@ -1,0 +1,2245 @@
+{
+  "provenance": {
+    "revision": "48c8cb284a7f454644f4006103587da13c05a2ed",
+    "split_manifest_sha256": "d1e07cf17d8f16eedb0758dffbaab761518de4f210314457ed4bf1000cfa12e3",
+    "validation_sha256": "a929b3b62f52be10c3bab6795017a677dbe22c0fcfe4b6769ed2a7e6b5c7f025",
+    "rewrites_sha256": "ff661cf947c7cdad59fc894e8342f40e458a44312fc692ac100a6a1e8fc7ca9c",
+    "rewrites_manifest_sha256": "4ae695cf78871fa1d05af7cb8e36a29a345d29695d5caef24091fd20a7a1c8e9",
+    "word_tfidf_sha256": "b17c6ce95df51a7df4839541c583480ab47a57642a0c12aa0d435a6caccc9700",
+    "llm_plan_sha256": "51e9a5da468d5a568f043a5988c74f08d56cd06b10de4cc65067db95ffd290a9",
+    "llm_sqlite_sha256": "18834fafc8ec98c839e20a85a8e5ecbe05904a876622438080dce64660287eb2",
+    "preliminary_summary_sha256": "4ac61dfc0ed20f4fa1f5cad5f42d53cf00d6a1046eac540201eb54455a964893",
+    "llm_configuration": {
+      "ollama_version": "0.40.19",
+      "ollama_model": "qwen3:4b-instruct-2507-q4_K_M",
+      "ollama_model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+      "template_sha256": "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541",
+      "revision": "48c8cb284a7f454644f4006103587da13c05a2ed",
+      "prompt_version": "1",
+      "prompt_sha256": "9cb1c0a0c037e58cb219dd8e1855bca8c3d13f43bc82c95ed30c918bce392a6a",
+      "schema_sha256": "a5bfb3d2f5b3ef69cd32fbb5250bc84186d39dbc1481b8377ff1b729f9c22e4e",
+      "config": {
+        "base_url": "http://localhost:11434",
+        "endpoint": "/api/chat",
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 256,
+        "think": false,
+        "keep_alive": "10m",
+        "timeout_seconds": 60,
+        "stream": false
+      }
+    }
+  },
+  "standard_threshold": 0.5,
+  "tuned_threshold": 0.45,
+  "routing_boundary_rule": "ceil(N_validation * budget); rank by |score-0.5| on eligible side; include the entire boundary tie; no label-based exclusions",
+  "strategies": {
+    "ml_0.50": {
+      "original": {
+        "planned": 548,
+        "covered": 548,
+        "coverage": 1.0,
+        "correct": 543,
+        "errors": 5,
+        "missing": 0,
+        "correct_over_planned": 0.9908759124087592,
+        "precision": 0.985663082437276,
+        "recall": 0.9963768115942029,
+        "f1": 0.990990990990991,
+        "accuracy": 0.9908759124087592,
+        "tn": 268,
+        "fp": 4,
+        "fn": 1,
+        "tp": 275,
+        "confusion_matrix": [
+          [
+            268,
+            4
+          ],
+          [
+            1,
+            275
+          ]
+        ],
+        "fixed": 0,
+        "fixed_fp": 0,
+        "fixed_fn": 0,
+        "new": 0,
+        "new_fp": 0,
+        "new_fn": 0,
+        "error_change": 0
+      },
+      "rewrite": {
+        "planned": 276,
+        "covered": 276,
+        "coverage": 1.0,
+        "correct": 273,
+        "errors": 3,
+        "missing": 0,
+        "correct_over_planned": 0.9891304347826086,
+        "precision": null,
+        "recall": 0.9891304347826086,
+        "f1": null,
+        "accuracy": null,
+        "tn": 0,
+        "fp": 0,
+        "fn": 3,
+        "tp": 273,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            3,
+            273
+          ]
+        ],
+        "fixed": 0,
+        "fixed_fp": 0,
+        "fixed_fn": 0,
+        "new": 0,
+        "new_fp": 0,
+        "new_fn": 0,
+        "error_change": 0
+      }
+    },
+    "ml_tuned": {
+      "original": {
+        "planned": 548,
+        "covered": 548,
+        "coverage": 1.0,
+        "correct": 543,
+        "errors": 5,
+        "missing": 0,
+        "correct_over_planned": 0.9908759124087592,
+        "precision": 0.9822064056939501,
+        "recall": 1.0,
+        "f1": 0.9910233393177738,
+        "accuracy": 0.9908759124087592,
+        "tn": 267,
+        "fp": 5,
+        "fn": 0,
+        "tp": 276,
+        "confusion_matrix": [
+          [
+            267,
+            5
+          ],
+          [
+            0,
+            276
+          ]
+        ],
+        "fixed": 1,
+        "fixed_fp": 0,
+        "fixed_fn": 1,
+        "new": 1,
+        "new_fp": 1,
+        "new_fn": 0,
+        "error_change": 0
+      },
+      "rewrite": {
+        "planned": 276,
+        "covered": 276,
+        "coverage": 1.0,
+        "correct": 273,
+        "errors": 3,
+        "missing": 0,
+        "correct_over_planned": 0.9891304347826086,
+        "precision": null,
+        "recall": 0.9891304347826086,
+        "f1": null,
+        "accuracy": null,
+        "tn": 0,
+        "fp": 0,
+        "fn": 3,
+        "tp": 273,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            3,
+            273
+          ]
+        ],
+        "fixed": 0,
+        "fixed_fp": 0,
+        "fixed_fn": 0,
+        "new": 0,
+        "new_fp": 0,
+        "new_fn": 0,
+        "error_change": 0
+      }
+    },
+    "llm_only": {
+      "original": {
+        "planned": 548,
+        "covered": 500,
+        "coverage": 0.9124087591240876,
+        "correct": 442,
+        "errors": 58,
+        "missing": 48,
+        "correct_over_planned": 0.8065693430656934,
+        "precision": 0.9285714285714286,
+        "recall": 0.8435114503816794,
+        "f1": 0.884,
+        "accuracy": 0.884,
+        "tn": 221,
+        "fp": 17,
+        "fn": 41,
+        "tp": 221,
+        "confusion_matrix": [
+          [
+            221,
+            17
+          ],
+          [
+            41,
+            221
+          ]
+        ]
+      },
+      "rewrite": {
+        "planned": 276,
+        "covered": 276,
+        "coverage": 1.0,
+        "correct": 55,
+        "errors": 221,
+        "missing": 0,
+        "correct_over_planned": 0.19927536231884058,
+        "precision": null,
+        "recall": 0.19927536231884058,
+        "f1": null,
+        "accuracy": null,
+        "tn": 0,
+        "fp": 0,
+        "fn": 221,
+        "tp": 55,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            221,
+            55
+          ]
+        ]
+      }
+    },
+    "oracle": {
+      "original": {
+        "planned": 548,
+        "covered": 548,
+        "coverage": 1.0,
+        "correct": 547,
+        "errors": 1,
+        "missing": 0,
+        "correct_over_planned": 0.9981751824817519,
+        "precision": 0.9963898916967509,
+        "recall": 1.0,
+        "f1": 0.9981916817359855,
+        "accuracy": 0.9981751824817519,
+        "tn": 271,
+        "fp": 1,
+        "fn": 0,
+        "tp": 276,
+        "confusion_matrix": [
+          [
+            271,
+            1
+          ],
+          [
+            0,
+            276
+          ]
+        ],
+        "fixed": 4,
+        "fixed_fp": 3,
+        "fixed_fn": 1,
+        "new": 0,
+        "new_fp": 0,
+        "new_fn": 0,
+        "error_change": -4
+      },
+      "rewrite": {
+        "planned": 276,
+        "covered": 276,
+        "coverage": 1.0,
+        "correct": 273,
+        "errors": 3,
+        "missing": 0,
+        "correct_over_planned": 0.9891304347826086,
+        "precision": null,
+        "recall": 0.9891304347826086,
+        "f1": null,
+        "accuracy": null,
+        "tn": 0,
+        "fp": 0,
+        "fn": 3,
+        "tp": 273,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            3,
+            273
+          ]
+        ],
+        "fixed": 0,
+        "fixed_fp": 0,
+        "fixed_fn": 0,
+        "new": 0,
+        "new_fp": 0,
+        "new_fn": 0,
+        "error_change": 0
+      }
+    },
+    "symmetric_5pct": {
+      "original": {
+        "planned": 548,
+        "covered": 548,
+        "coverage": 1.0,
+        "correct": 540,
+        "errors": 8,
+        "missing": 0,
+        "correct_over_planned": 0.9854014598540146,
+        "precision": 0.9855072463768116,
+        "recall": 0.9855072463768116,
+        "f1": 0.9855072463768116,
+        "accuracy": 0.9854014598540146,
+        "tn": 268,
+        "fp": 4,
+        "fn": 4,
+        "tp": 272,
+        "confusion_matrix": [
+          [
+            268,
+            4
+          ],
+          [
+            4,
+            272
+          ]
+        ],
+        "fixed": 3,
+        "fixed_fp": 2,
+        "fixed_fn": 1,
+        "new": 6,
+        "new_fp": 2,
+        "new_fn": 4,
+        "error_change": 3,
+        "routed": 28,
+        "routed_fraction": 0.051094890510948905,
+        "context_skips": 1,
+        "potential_calls": 27,
+        "potential_call_fraction": 0.04927007299270073,
+        "available_successes": 25,
+        "success_over_potential_calls": 0.9259259259259259,
+        "fallback": 3,
+        "fallback_after_guard": 2,
+        "changed_labels": 9,
+        "family": "symmetric",
+        "budget": 0.05,
+        "lower": 0.2902698220407939,
+        "upper": 0.7097301779592061,
+        "distance_boundary": 0.20973017795920612,
+        "routed_ml_fp": 3,
+        "routed_ml_fn": 1,
+        "oracle_available_fixes": 3,
+        "fixed_per_potential_call": 0.1111111111111111,
+        "versus_standard": {
+          "f1_delta": -0.005483744614179331,
+          "recall_delta": -0.010869565217391242,
+          "precision_delta": -0.00015583606046432052,
+          "accuracy_delta": -0.005474452554744547
+        },
+        "versus_tuned": {
+          "fixed": 2,
+          "fixed_fp": 2,
+          "fixed_fn": 0,
+          "new": 5,
+          "new_fp": 1,
+          "new_fn": 4,
+          "error_change": 3,
+          "f1_delta": -0.005516092940962114,
+          "recall_delta": -0.01449275362318836,
+          "precision_delta": 0.0033008406828615167,
+          "accuracy_delta": -0.005474452554744547
+        },
+        "timing": {
+          "historical_statuses": {
+            "success": 25,
+            "failed": 2
+          },
+          "new_attempts_with_elapsed_seconds": 23,
+          "new_attempts_elapsed_seconds": 205.48468796070665,
+          "pilot_attempts_with_http_seconds": 4,
+          "pilot_attempts_http_seconds": 31.502418417017907,
+          "missing_attempt_times": 0,
+          "successful_warm_http_samples": 25,
+          "successful_warm_http_mean_seconds": 8.215767850009724,
+          "successful_warm_http_p50_seconds": 7.4098363750381395,
+          "successful_warm_http_p90_seconds": 12.974756125360727,
+          "observed_load_events": 0,
+          "observed_load_p50_seconds": null,
+          "estimated_warm_serial_seconds": 214.77560784393168
+        }
+      },
+      "rewrite": {
+        "planned": 276,
+        "covered": 276,
+        "coverage": 1.0,
+        "correct": 257,
+        "errors": 19,
+        "missing": 0,
+        "correct_over_planned": 0.9311594202898551,
+        "precision": null,
+        "recall": 0.9311594202898551,
+        "f1": null,
+        "accuracy": null,
+        "tn": 0,
+        "fp": 0,
+        "fn": 19,
+        "tp": 257,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            19,
+            257
+          ]
+        ],
+        "fixed": 0,
+        "fixed_fp": 0,
+        "fixed_fn": 0,
+        "new": 16,
+        "new_fp": 0,
+        "new_fn": 16,
+        "error_change": 16,
+        "routed": 23,
+        "routed_fraction": 0.08333333333333333,
+        "context_skips": 0,
+        "potential_calls": 23,
+        "potential_call_fraction": 0.08333333333333333,
+        "available_successes": 23,
+        "success_over_potential_calls": 1.0,
+        "fallback": 0,
+        "fallback_after_guard": 0,
+        "changed_labels": 16,
+        "family": "symmetric",
+        "budget": 0.05,
+        "lower": 0.2902698220407939,
+        "upper": 0.7097301779592061,
+        "distance_boundary": 0.20973017795920612,
+        "routed_ml_fp": 0,
+        "routed_ml_fn": 3,
+        "oracle_available_fixes": 0,
+        "fixed_per_potential_call": 0.0,
+        "versus_standard": {
+          "f1_delta": null,
+          "recall_delta": -0.05797101449275355,
+          "precision_delta": null,
+          "accuracy_delta": null
+        },
+        "versus_tuned": {
+          "fixed": 0,
+          "fixed_fp": 0,
+          "fixed_fn": 0,
+          "new": 16,
+          "new_fp": 0,
+          "new_fn": 16,
+          "error_change": 16,
+          "f1_delta": null,
+          "recall_delta": -0.05797101449275355,
+          "precision_delta": null,
+          "accuracy_delta": null
+        },
+        "timing": {
+          "historical_statuses": {
+            "success": 23
+          },
+          "new_attempts_with_elapsed_seconds": 22,
+          "new_attempts_elapsed_seconds": 138.8095834160922,
+          "pilot_attempts_with_http_seconds": 1,
+          "pilot_attempts_http_seconds": 4.412598374998197,
+          "missing_attempt_times": 0,
+          "successful_warm_http_samples": 23,
+          "successful_warm_http_mean_seconds": 6.226743532648391,
+          "successful_warm_http_p50_seconds": 5.0504146659513935,
+          "successful_warm_http_p90_seconds": 10.511803008569405,
+          "observed_load_events": 0,
+          "observed_load_p50_seconds": null,
+          "estimated_warm_serial_seconds": 131.06927702921428
+        }
+      }
+    },
+    "symmetric_10pct": {
+      "original": {
+        "planned": 548,
+        "covered": 548,
+        "coverage": 1.0,
+        "correct": 540,
+        "errors": 8,
+        "missing": 0,
+        "correct_over_planned": 0.9854014598540146,
+        "precision": 0.9855072463768116,
+        "recall": 0.9855072463768116,
+        "f1": 0.9855072463768116,
+        "accuracy": 0.9854014598540146,
+        "tn": 268,
+        "fp": 4,
+        "fn": 4,
+        "tp": 272,
+        "confusion_matrix": [
+          [
+            268,
+            4
+          ],
+          [
+            4,
+            272
+          ]
+        ],
+        "fixed": 3,
+        "fixed_fp": 2,
+        "fixed_fn": 1,
+        "new": 6,
+        "new_fp": 2,
+        "new_fn": 4,
+        "error_change": 3,
+        "routed": 55,
+        "routed_fraction": 0.10036496350364964,
+        "context_skips": 1,
+        "potential_calls": 54,
+        "potential_call_fraction": 0.09854014598540146,
+        "available_successes": 52,
+        "success_over_potential_calls": 0.9629629629629629,
+        "fallback": 3,
+        "fallback_after_guard": 2,
+        "changed_labels": 9,
+        "family": "symmetric",
+        "budget": 0.1,
+        "lower": 0.2283909852909653,
+        "upper": 0.7716090147090346,
+        "distance_boundary": 0.2716090147090347,
+        "routed_ml_fp": 3,
+        "routed_ml_fn": 1,
+        "oracle_available_fixes": 3,
+        "fixed_per_potential_call": 0.05555555555555555,
+        "versus_standard": {
+          "f1_delta": -0.005483744614179331,
+          "recall_delta": -0.010869565217391242,
+          "precision_delta": -0.00015583606046432052,
+          "accuracy_delta": -0.005474452554744547
+        },
+        "versus_tuned": {
+          "fixed": 2,
+          "fixed_fp": 2,
+          "fixed_fn": 0,
+          "new": 5,
+          "new_fp": 1,
+          "new_fn": 4,
+          "error_change": 3,
+          "f1_delta": -0.005516092940962114,
+          "recall_delta": -0.01449275362318836,
+          "precision_delta": 0.0033008406828615167,
+          "accuracy_delta": -0.005474452554744547
+        },
+        "timing": {
+          "historical_statuses": {
+            "success": 52,
+            "failed": 2
+          },
+          "new_attempts_with_elapsed_seconds": 50,
+          "new_attempts_elapsed_seconds": 401.71040604496375,
+          "pilot_attempts_with_http_seconds": 4,
+          "pilot_attempts_http_seconds": 31.502418417017907,
+          "missing_attempt_times": 0,
+          "successful_warm_http_samples": 51,
+          "successful_warm_http_mean_seconds": 7.764146756574822,
+          "successful_warm_http_p50_seconds": 6.951342375017703,
+          "successful_warm_http_p90_seconds": 12.964967374922708,
+          "observed_load_events": 1,
+          "observed_load_p50_seconds": 1.056617792,
+          "estimated_warm_serial_seconds": 429.55121568786336
+        }
+      },
+      "rewrite": {
+        "planned": 276,
+        "covered": 276,
+        "coverage": 1.0,
+        "correct": 238,
+        "errors": 38,
+        "missing": 0,
+        "correct_over_planned": 0.8623188405797102,
+        "precision": null,
+        "recall": 0.8623188405797102,
+        "f1": null,
+        "accuracy": null,
+        "tn": 0,
+        "fp": 0,
+        "fn": 38,
+        "tp": 238,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            38,
+            238
+          ]
+        ],
+        "fixed": 0,
+        "fixed_fp": 0,
+        "fixed_fn": 0,
+        "new": 35,
+        "new_fp": 0,
+        "new_fn": 35,
+        "error_change": 35,
+        "routed": 48,
+        "routed_fraction": 0.17391304347826086,
+        "context_skips": 0,
+        "potential_calls": 48,
+        "potential_call_fraction": 0.17391304347826086,
+        "available_successes": 48,
+        "success_over_potential_calls": 1.0,
+        "fallback": 0,
+        "fallback_after_guard": 0,
+        "changed_labels": 35,
+        "family": "symmetric",
+        "budget": 0.1,
+        "lower": 0.2283909852909653,
+        "upper": 0.7716090147090346,
+        "distance_boundary": 0.2716090147090347,
+        "routed_ml_fp": 0,
+        "routed_ml_fn": 3,
+        "oracle_available_fixes": 0,
+        "fixed_per_potential_call": 0.0,
+        "versus_standard": {
+          "f1_delta": null,
+          "recall_delta": -0.12681159420289845,
+          "precision_delta": null,
+          "accuracy_delta": null
+        },
+        "versus_tuned": {
+          "fixed": 0,
+          "fixed_fp": 0,
+          "fixed_fn": 0,
+          "new": 35,
+          "new_fp": 0,
+          "new_fn": 35,
+          "error_change": 35,
+          "f1_delta": null,
+          "recall_delta": -0.12681159420289845,
+          "precision_delta": null,
+          "accuracy_delta": null
+        },
+        "timing": {
+          "historical_statuses": {
+            "success": 48
+          },
+          "new_attempts_with_elapsed_seconds": 46,
+          "new_attempts_elapsed_seconds": 280.8485569988843,
+          "pilot_attempts_with_http_seconds": 2,
+          "pilot_attempts_http_seconds": 15.360429457970895,
+          "missing_attempt_times": 0,
+          "successful_warm_http_samples": 48,
+          "successful_warm_http_mean_seconds": 6.170707148393073,
+          "successful_warm_http_p50_seconds": 5.114913499448448,
+          "successful_warm_http_p90_seconds": 10.000596050126482,
+          "observed_load_events": 0,
+          "observed_load_p50_seconds": null,
+          "estimated_warm_serial_seconds": 273.53588249575154
+        }
+      }
+    },
+    "symmetric_20pct": {
+      "original": {
+        "planned": 548,
+        "covered": 548,
+        "coverage": 1.0,
+        "correct": 530,
+        "errors": 18,
+        "missing": 0,
+        "correct_over_planned": 0.9671532846715328,
+        "precision": 0.9742647058823529,
+        "recall": 0.9601449275362319,
+        "f1": 0.9671532846715328,
+        "accuracy": 0.9671532846715328,
+        "tn": 265,
+        "fp": 7,
+        "fn": 11,
+        "tp": 265,
+        "confusion_matrix": [
+          [
+            265,
+            7
+          ],
+          [
+            11,
+            265
+          ]
+        ],
+        "fixed": 4,
+        "fixed_fp": 3,
+        "fixed_fn": 1,
+        "new": 17,
+        "new_fp": 6,
+        "new_fn": 11,
+        "error_change": 13,
+        "routed": 110,
+        "routed_fraction": 0.20072992700729927,
+        "context_skips": 2,
+        "potential_calls": 108,
+        "potential_call_fraction": 0.19708029197080293,
+        "available_successes": 104,
+        "success_over_potential_calls": 0.9629629629629629,
+        "fallback": 6,
+        "fallback_after_guard": 4,
+        "changed_labels": 21,
+        "family": "symmetric",
+        "budget": 0.2,
+        "lower": 0.19012915221309096,
+        "upper": 0.809870847786909,
+        "distance_boundary": 0.30987084778690904,
+        "routed_ml_fp": 4,
+        "routed_ml_fn": 1,
+        "oracle_available_fixes": 4,
+        "fixed_per_potential_call": 0.037037037037037035,
+        "versus_standard": {
+          "f1_delta": -0.02383770631945814,
+          "recall_delta": -0.03623188405797095,
+          "precision_delta": -0.01139837655492304,
+          "accuracy_delta": -0.02372262773722633
+        },
+        "versus_tuned": {
+          "fixed": 3,
+          "fixed_fp": 3,
+          "fixed_fn": 0,
+          "new": 16,
+          "new_fp": 5,
+          "new_fn": 11,
+          "error_change": 13,
+          "f1_delta": -0.023870054646240924,
+          "recall_delta": -0.03985507246376807,
+          "precision_delta": -0.007941699811597203,
+          "accuracy_delta": -0.02372262773722633
+        },
+        "timing": {
+          "historical_statuses": {
+            "success": 104,
+            "failed": 4
+          },
+          "new_attempts_with_elapsed_seconds": 102,
+          "new_attempts_elapsed_seconds": 768.2518811253831,
+          "pilot_attempts_with_http_seconds": 6,
+          "pilot_attempts_http_seconds": 49.364854458021,
+          "missing_attempt_times": 0,
+          "successful_warm_http_samples": 102,
+          "successful_warm_http_mean_seconds": 7.245386554306035,
+          "successful_warm_http_p50_seconds": 6.789132103964221,
+          "successful_warm_http_p90_seconds": 11.829071620851755,
+          "observed_load_events": 2,
+          "observed_load_p50_seconds": 1.8080353125,
+          "estimated_warm_serial_seconds": 859.1024313757267
+        }
+      },
+      "rewrite": {
+        "planned": 276,
+        "covered": 276,
+        "coverage": 1.0,
+        "correct": 210,
+        "errors": 66,
+        "missing": 0,
+        "correct_over_planned": 0.7608695652173914,
+        "precision": null,
+        "recall": 0.7608695652173914,
+        "f1": null,
+        "accuracy": null,
+        "tn": 0,
+        "fp": 0,
+        "fn": 66,
+        "tp": 210,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            66,
+            210
+          ]
+        ],
+        "fixed": 0,
+        "fixed_fp": 0,
+        "fixed_fn": 0,
+        "new": 63,
+        "new_fp": 0,
+        "new_fn": 63,
+        "error_change": 63,
+        "routed": 83,
+        "routed_fraction": 0.3007246376811594,
+        "context_skips": 0,
+        "potential_calls": 83,
+        "potential_call_fraction": 0.3007246376811594,
+        "available_successes": 83,
+        "success_over_potential_calls": 1.0,
+        "fallback": 0,
+        "fallback_after_guard": 0,
+        "changed_labels": 63,
+        "family": "symmetric",
+        "budget": 0.2,
+        "lower": 0.19012915221309096,
+        "upper": 0.809870847786909,
+        "distance_boundary": 0.30987084778690904,
+        "routed_ml_fp": 0,
+        "routed_ml_fn": 3,
+        "oracle_available_fixes": 0,
+        "fixed_per_potential_call": 0.0,
+        "versus_standard": {
+          "f1_delta": null,
+          "recall_delta": -0.2282608695652173,
+          "precision_delta": null,
+          "accuracy_delta": null
+        },
+        "versus_tuned": {
+          "fixed": 0,
+          "fixed_fp": 0,
+          "fixed_fn": 0,
+          "new": 63,
+          "new_fp": 0,
+          "new_fn": 63,
+          "error_change": 63,
+          "f1_delta": null,
+          "recall_delta": -0.2282608695652173,
+          "precision_delta": null,
+          "accuracy_delta": null
+        },
+        "timing": {
+          "historical_statuses": {
+            "success": 83
+          },
+          "new_attempts_with_elapsed_seconds": 80,
+          "new_attempts_elapsed_seconds": 460.5422672496643,
+          "pilot_attempts_with_http_seconds": 3,
+          "pilot_attempts_http_seconds": 19.23235070798546,
+          "missing_attempt_times": 0,
+          "successful_warm_http_samples": 83,
+          "successful_warm_http_mean_seconds": 5.78008981721184,
+          "successful_warm_http_p50_seconds": 4.751349541940726,
+          "successful_warm_http_p90_seconds": 9.434076541056855,
+          "observed_load_events": 0,
+          "observed_load_p50_seconds": null,
+          "estimated_warm_serial_seconds": 472.9891301489037
+        }
+      }
+    },
+    "non_scam_only_5pct": {
+      "original": {
+        "planned": 548,
+        "covered": 548,
+        "coverage": 1.0,
+        "correct": 542,
+        "errors": 6,
+        "missing": 0,
+        "correct_over_planned": 0.9890510948905109,
+        "precision": 0.9787234042553191,
+        "recall": 1.0,
+        "f1": 0.989247311827957,
+        "accuracy": 0.9890510948905109,
+        "tn": 266,
+        "fp": 6,
+        "fn": 0,
+        "tp": 276,
+        "confusion_matrix": [
+          [
+            266,
+            6
+          ],
+          [
+            0,
+            276
+          ]
+        ],
+        "fixed": 1,
+        "fixed_fp": 0,
+        "fixed_fn": 1,
+        "new": 2,
+        "new_fp": 2,
+        "new_fn": 0,
+        "error_change": 1,
+        "routed": 28,
+        "routed_fraction": 0.051094890510948905,
+        "context_skips": 0,
+        "potential_calls": 28,
+        "potential_call_fraction": 0.051094890510948905,
+        "available_successes": 26,
+        "success_over_potential_calls": 0.9285714285714286,
+        "fallback": 2,
+        "fallback_after_guard": 2,
+        "changed_labels": 3,
+        "family": "non_scam_only",
+        "budget": 0.05,
+        "lower": 0.2472270816685495,
+        "upper": 0.5,
+        "distance_boundary": 0.2527729183314505,
+        "routed_ml_fp": 0,
+        "routed_ml_fn": 1,
+        "oracle_available_fixes": 1,
+        "fixed_per_potential_call": 0.03571428571428571,
+        "versus_standard": {
+          "f1_delta": -0.0017436791630339732,
+          "recall_delta": 0.0036231884057971175,
+          "precision_delta": -0.006939678181956843,
+          "accuracy_delta": -0.0018248175182482562
+        },
+        "versus_tuned": {
+          "fixed": 0,
+          "fixed_fp": 0,
+          "fixed_fn": 0,
+          "new": 1,
+          "new_fp": 1,
+          "new_fn": 0,
+          "error_change": 1,
+          "f1_delta": -0.001776027489816756,
+          "recall_delta": 0.0,
+          "precision_delta": -0.003483001438631006,
+          "accuracy_delta": -0.0018248175182482562
+        },
+        "timing": {
+          "historical_statuses": {
+            "success": 26,
+            "failed": 2
+          },
+          "new_attempts_with_elapsed_seconds": 27,
+          "new_attempts_elapsed_seconds": 199.7811340840999,
+          "pilot_attempts_with_http_seconds": 1,
+          "pilot_attempts_http_seconds": 4.622752833063714,
+          "missing_attempt_times": 0,
+          "successful_warm_http_samples": 25,
+          "successful_warm_http_mean_seconds": 6.687522281715647,
+          "successful_warm_http_p50_seconds": 5.6608262080699205,
+          "successful_warm_http_p90_seconds": 10.558589016809131,
+          "observed_load_events": 1,
+          "observed_load_p50_seconds": 1.056617792,
+          "estimated_warm_serial_seconds": 222.73025998629953
+        }
+      },
+      "rewrite": {
+        "planned": 276,
+        "covered": 276,
+        "coverage": 1.0,
+        "correct": 273,
+        "errors": 3,
+        "missing": 0,
+        "correct_over_planned": 0.9891304347826086,
+        "precision": null,
+        "recall": 0.9891304347826086,
+        "f1": null,
+        "accuracy": null,
+        "tn": 0,
+        "fp": 0,
+        "fn": 3,
+        "tp": 273,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            3,
+            273
+          ]
+        ],
+        "fixed": 0,
+        "fixed_fp": 0,
+        "fixed_fn": 0,
+        "new": 0,
+        "new_fp": 0,
+        "new_fn": 0,
+        "error_change": 0,
+        "routed": 3,
+        "routed_fraction": 0.010869565217391304,
+        "context_skips": 0,
+        "potential_calls": 3,
+        "potential_call_fraction": 0.010869565217391304,
+        "available_successes": 3,
+        "success_over_potential_calls": 1.0,
+        "fallback": 0,
+        "fallback_after_guard": 0,
+        "changed_labels": 0,
+        "family": "non_scam_only",
+        "budget": 0.05,
+        "lower": 0.2472270816685495,
+        "upper": 0.5,
+        "distance_boundary": 0.2527729183314505,
+        "routed_ml_fp": 0,
+        "routed_ml_fn": 3,
+        "oracle_available_fixes": 0,
+        "fixed_per_potential_call": 0.0,
+        "versus_standard": {
+          "f1_delta": null,
+          "recall_delta": 0.0,
+          "precision_delta": null,
+          "accuracy_delta": null
+        },
+        "versus_tuned": {
+          "fixed": 0,
+          "fixed_fp": 0,
+          "fixed_fn": 0,
+          "new": 0,
+          "new_fp": 0,
+          "new_fn": 0,
+          "error_change": 0,
+          "f1_delta": null,
+          "recall_delta": 0.0,
+          "precision_delta": null,
+          "accuracy_delta": null
+        },
+        "timing": {
+          "historical_statuses": {
+            "success": 3
+          },
+          "new_attempts_with_elapsed_seconds": 3,
+          "new_attempts_elapsed_seconds": 19.94716862612404,
+          "pilot_attempts_with_http_seconds": 0,
+          "pilot_attempts_http_seconds": 0,
+          "missing_attempt_times": 0,
+          "successful_warm_http_samples": 3,
+          "successful_warm_http_mean_seconds": 6.648731486328567,
+          "successful_warm_http_p50_seconds": 5.466894916957244,
+          "successful_warm_http_p90_seconds": 8.848476483440027,
+          "observed_load_events": 0,
+          "observed_load_p50_seconds": null,
+          "estimated_warm_serial_seconds": 17.09599265598447
+        }
+      }
+    },
+    "non_scam_only_10pct": {
+      "original": {
+        "planned": 548,
+        "covered": 548,
+        "coverage": 1.0,
+        "correct": 539,
+        "errors": 9,
+        "missing": 0,
+        "correct_over_planned": 0.9835766423357665,
+        "precision": 0.968421052631579,
+        "recall": 1.0,
+        "f1": 0.983957219251337,
+        "accuracy": 0.9835766423357665,
+        "tn": 263,
+        "fp": 9,
+        "fn": 0,
+        "tp": 276,
+        "confusion_matrix": [
+          [
+            263,
+            9
+          ],
+          [
+            0,
+            276
+          ]
+        ],
+        "fixed": 1,
+        "fixed_fp": 0,
+        "fixed_fn": 1,
+        "new": 5,
+        "new_fp": 5,
+        "new_fn": 0,
+        "error_change": 4,
+        "routed": 55,
+        "routed_fraction": 0.10036496350364964,
+        "context_skips": 0,
+        "potential_calls": 55,
+        "potential_call_fraction": 0.10036496350364964,
+        "available_successes": 52,
+        "success_over_potential_calls": 0.9454545454545454,
+        "fallback": 3,
+        "fallback_after_guard": 3,
+        "changed_labels": 6,
+        "family": "non_scam_only",
+        "budget": 0.1,
+        "lower": 0.1974451411288899,
+        "upper": 0.5,
+        "distance_boundary": 0.3025548588711101,
+        "routed_ml_fp": 0,
+        "routed_ml_fn": 1,
+        "oracle_available_fixes": 1,
+        "fixed_per_potential_call": 0.01818181818181818,
+        "versus_standard": {
+          "f1_delta": -0.007033771739654027,
+          "recall_delta": 0.0036231884057971175,
+          "precision_delta": -0.017242029805697,
+          "accuracy_delta": -0.007299270072992692
+        },
+        "versus_tuned": {
+          "fixed": 0,
+          "fixed_fp": 0,
+          "fixed_fn": 0,
+          "new": 4,
+          "new_fp": 4,
+          "new_fn": 0,
+          "error_change": 4,
+          "f1_delta": -0.0070661200664368096,
+          "recall_delta": 0.0,
+          "precision_delta": -0.013785353062371164,
+          "accuracy_delta": -0.007299270072992692
+        },
+        "timing": {
+          "historical_statuses": {
+            "success": 52,
+            "failed": 3
+          },
+          "new_attempts_with_elapsed_seconds": 53,
+          "new_attempts_elapsed_seconds": 356.15506729111075,
+          "pilot_attempts_with_http_seconds": 2,
+          "pilot_attempts_http_seconds": 15.819773541064933,
+          "missing_attempt_times": 0,
+          "successful_warm_http_samples": 50,
+          "successful_warm_http_mean_seconds": 6.179307078314014,
+          "successful_warm_http_p50_seconds": 5.237507020996418,
+          "successful_warm_http_p90_seconds": 11.206873337202705,
+          "observed_load_events": 2,
+          "observed_load_p50_seconds": 1.8080353125,
+          "estimated_warm_serial_seconds": 437.50586783023124
+        }
+      },
+      "rewrite": {
+        "planned": 276,
+        "covered": 276,
+        "coverage": 1.0,
+        "correct": 273,
+        "errors": 3,
+        "missing": 0,
+        "correct_over_planned": 0.9891304347826086,
+        "precision": null,
+        "recall": 0.9891304347826086,
+        "f1": null,
+        "accuracy": null,
+        "tn": 0,
+        "fp": 0,
+        "fn": 3,
+        "tp": 273,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            3,
+            273
+          ]
+        ],
+        "fixed": 0,
+        "fixed_fp": 0,
+        "fixed_fn": 0,
+        "new": 0,
+        "new_fp": 0,
+        "new_fn": 0,
+        "error_change": 0,
+        "routed": 3,
+        "routed_fraction": 0.010869565217391304,
+        "context_skips": 0,
+        "potential_calls": 3,
+        "potential_call_fraction": 0.010869565217391304,
+        "available_successes": 3,
+        "success_over_potential_calls": 1.0,
+        "fallback": 0,
+        "fallback_after_guard": 0,
+        "changed_labels": 0,
+        "family": "non_scam_only",
+        "budget": 0.1,
+        "lower": 0.1974451411288899,
+        "upper": 0.5,
+        "distance_boundary": 0.3025548588711101,
+        "routed_ml_fp": 0,
+        "routed_ml_fn": 3,
+        "oracle_available_fixes": 0,
+        "fixed_per_potential_call": 0.0,
+        "versus_standard": {
+          "f1_delta": null,
+          "recall_delta": 0.0,
+          "precision_delta": null,
+          "accuracy_delta": null
+        },
+        "versus_tuned": {
+          "fixed": 0,
+          "fixed_fp": 0,
+          "fixed_fn": 0,
+          "new": 0,
+          "new_fp": 0,
+          "new_fn": 0,
+          "error_change": 0,
+          "f1_delta": null,
+          "recall_delta": 0.0,
+          "precision_delta": null,
+          "accuracy_delta": null
+        },
+        "timing": {
+          "historical_statuses": {
+            "success": 3
+          },
+          "new_attempts_with_elapsed_seconds": 3,
+          "new_attempts_elapsed_seconds": 19.94716862612404,
+          "pilot_attempts_with_http_seconds": 0,
+          "pilot_attempts_http_seconds": 0,
+          "missing_attempt_times": 0,
+          "successful_warm_http_samples": 3,
+          "successful_warm_http_mean_seconds": 6.648731486328567,
+          "successful_warm_http_p50_seconds": 5.466894916957244,
+          "successful_warm_http_p90_seconds": 8.848476483440027,
+          "observed_load_events": 0,
+          "observed_load_p50_seconds": null,
+          "estimated_warm_serial_seconds": 17.09599265598447
+        }
+      }
+    },
+    "non_scam_only_20pct": {
+      "original": {
+        "planned": 548,
+        "covered": 548,
+        "coverage": 1.0,
+        "correct": 532,
+        "errors": 16,
+        "missing": 0,
+        "correct_over_planned": 0.9708029197080292,
+        "precision": 0.9452054794520548,
+        "recall": 1.0,
+        "f1": 0.971830985915493,
+        "accuracy": 0.9708029197080292,
+        "tn": 256,
+        "fp": 16,
+        "fn": 0,
+        "tp": 276,
+        "confusion_matrix": [
+          [
+            256,
+            16
+          ],
+          [
+            0,
+            276
+          ]
+        ],
+        "fixed": 1,
+        "fixed_fp": 0,
+        "fixed_fn": 1,
+        "new": 12,
+        "new_fp": 12,
+        "new_fn": 0,
+        "error_change": 11,
+        "routed": 110,
+        "routed_fraction": 0.20072992700729927,
+        "context_skips": 1,
+        "potential_calls": 109,
+        "potential_call_fraction": 0.1989051094890511,
+        "available_successes": 106,
+        "success_over_potential_calls": 0.9724770642201835,
+        "fallback": 4,
+        "fallback_after_guard": 3,
+        "changed_labels": 13,
+        "family": "non_scam_only",
+        "budget": 0.2,
+        "lower": 0.14091933157854475,
+        "upper": 0.5,
+        "distance_boundary": 0.35908066842145525,
+        "routed_ml_fp": 0,
+        "routed_ml_fn": 1,
+        "oracle_available_fixes": 1,
+        "fixed_per_potential_call": 0.009174311926605505,
+        "versus_standard": {
+          "f1_delta": -0.019160005075497977,
+          "recall_delta": 0.0036231884057971175,
+          "precision_delta": -0.040457602985221164,
+          "accuracy_delta": -0.02007299270072993
+        },
+        "versus_tuned": {
+          "fixed": 0,
+          "fixed_fp": 0,
+          "fixed_fn": 0,
+          "new": 11,
+          "new_fp": 11,
+          "new_fn": 0,
+          "error_change": 11,
+          "f1_delta": -0.01919235340228076,
+          "recall_delta": 0.0,
+          "precision_delta": -0.03700092624189533,
+          "accuracy_delta": -0.02007299270072993
+        },
+        "timing": {
+          "historical_statuses": {
+            "success": 106,
+            "failed": 3
+          },
+          "new_attempts_with_elapsed_seconds": 106,
+          "new_attempts_elapsed_seconds": 673.2937686692458,
+          "pilot_attempts_with_http_seconds": 3,
+          "pilot_attempts_http_seconds": 23.37913624907378,
+          "missing_attempt_times": 0,
+          "successful_warm_http_samples": 104,
+          "successful_warm_http_mean_seconds": 6.092612149799466,
+          "successful_warm_http_p50_seconds": 5.41849127097521,
+          "successful_warm_http_p90_seconds": 9.785303195437884,
+          "observed_load_events": 2,
+          "observed_load_p50_seconds": 1.8080353125,
+          "estimated_warm_serial_seconds": 867.0570835180946
+        }
+      },
+      "rewrite": {
+        "planned": 276,
+        "covered": 276,
+        "coverage": 1.0,
+        "correct": 273,
+        "errors": 3,
+        "missing": 0,
+        "correct_over_planned": 0.9891304347826086,
+        "precision": null,
+        "recall": 0.9891304347826086,
+        "f1": null,
+        "accuracy": null,
+        "tn": 0,
+        "fp": 0,
+        "fn": 3,
+        "tp": 273,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            3,
+            273
+          ]
+        ],
+        "fixed": 0,
+        "fixed_fp": 0,
+        "fixed_fn": 0,
+        "new": 0,
+        "new_fp": 0,
+        "new_fn": 0,
+        "error_change": 0,
+        "routed": 3,
+        "routed_fraction": 0.010869565217391304,
+        "context_skips": 0,
+        "potential_calls": 3,
+        "potential_call_fraction": 0.010869565217391304,
+        "available_successes": 3,
+        "success_over_potential_calls": 1.0,
+        "fallback": 0,
+        "fallback_after_guard": 0,
+        "changed_labels": 0,
+        "family": "non_scam_only",
+        "budget": 0.2,
+        "lower": 0.14091933157854475,
+        "upper": 0.5,
+        "distance_boundary": 0.35908066842145525,
+        "routed_ml_fp": 0,
+        "routed_ml_fn": 3,
+        "oracle_available_fixes": 0,
+        "fixed_per_potential_call": 0.0,
+        "versus_standard": {
+          "f1_delta": null,
+          "recall_delta": 0.0,
+          "precision_delta": null,
+          "accuracy_delta": null
+        },
+        "versus_tuned": {
+          "fixed": 0,
+          "fixed_fp": 0,
+          "fixed_fn": 0,
+          "new": 0,
+          "new_fp": 0,
+          "new_fn": 0,
+          "error_change": 0,
+          "f1_delta": null,
+          "recall_delta": 0.0,
+          "precision_delta": null,
+          "accuracy_delta": null
+        },
+        "timing": {
+          "historical_statuses": {
+            "success": 3
+          },
+          "new_attempts_with_elapsed_seconds": 3,
+          "new_attempts_elapsed_seconds": 19.94716862612404,
+          "pilot_attempts_with_http_seconds": 0,
+          "pilot_attempts_http_seconds": 0,
+          "missing_attempt_times": 0,
+          "successful_warm_http_samples": 3,
+          "successful_warm_http_mean_seconds": 6.648731486328567,
+          "successful_warm_http_p50_seconds": 5.466894916957244,
+          "successful_warm_http_p90_seconds": 8.848476483440027,
+          "observed_load_events": 0,
+          "observed_load_p50_seconds": null,
+          "estimated_warm_serial_seconds": 17.09599265598447
+        }
+      }
+    },
+    "scam_only_5pct": {
+      "original": {
+        "planned": 548,
+        "covered": 548,
+        "coverage": 1.0,
+        "correct": 539,
+        "errors": 9,
+        "missing": 0,
+        "correct_over_planned": 0.9835766423357665,
+        "precision": 0.992619926199262,
+        "recall": 0.9746376811594203,
+        "f1": 0.9835466179159049,
+        "accuracy": 0.9835766423357665,
+        "tn": 270,
+        "fp": 2,
+        "fn": 7,
+        "tp": 269,
+        "confusion_matrix": [
+          [
+            270,
+            2
+          ],
+          [
+            7,
+            269
+          ]
+        ],
+        "fixed": 2,
+        "fixed_fp": 2,
+        "fixed_fn": 0,
+        "new": 6,
+        "new_fp": 0,
+        "new_fn": 6,
+        "error_change": 4,
+        "routed": 28,
+        "routed_fraction": 0.051094890510948905,
+        "context_skips": 1,
+        "potential_calls": 27,
+        "potential_call_fraction": 0.04927007299270073,
+        "available_successes": 26,
+        "success_over_potential_calls": 0.9629629629629629,
+        "fallback": 2,
+        "fallback_after_guard": 1,
+        "changed_labels": 8,
+        "family": "scam_only",
+        "budget": 0.05,
+        "lower": 0.5,
+        "upper": 0.7829216054303153,
+        "distance_boundary": 0.2829216054303153,
+        "routed_ml_fp": 3,
+        "routed_ml_fn": 0,
+        "oracle_available_fixes": 2,
+        "fixed_per_potential_call": 0.07407407407407407,
+        "versus_standard": {
+          "f1_delta": -0.007444373075086053,
+          "recall_delta": -0.021739130434782594,
+          "precision_delta": 0.00695684376198602,
+          "accuracy_delta": -0.007299270072992692
+        },
+        "versus_tuned": {
+          "fixed": 3,
+          "fixed_fp": 3,
+          "fixed_fn": 0,
+          "new": 7,
+          "new_fp": 0,
+          "new_fn": 7,
+          "error_change": 4,
+          "f1_delta": -0.0074767214018688355,
+          "recall_delta": -0.025362318840579712,
+          "precision_delta": 0.010413520505311857,
+          "accuracy_delta": -0.007299270072992692
+        },
+        "timing": {
+          "historical_statuses": {
+            "success": 26,
+            "failed": 1
+          },
+          "new_attempts_with_elapsed_seconds": 24,
+          "new_attempts_elapsed_seconds": 225.03085237799678,
+          "pilot_attempts_with_http_seconds": 3,
+          "pilot_attempts_http_seconds": 26.879665583954193,
+          "missing_attempt_times": 0,
+          "successful_warm_http_samples": 26,
+          "successful_warm_http_mean_seconds": 9.090670650632372,
+          "successful_warm_http_p50_seconds": 8.637517853989266,
+          "successful_warm_http_p90_seconds": 12.97312466695439,
+          "observed_load_events": 0,
+          "observed_load_p50_seconds": null,
+          "estimated_warm_serial_seconds": 214.77560784393168
+        }
+      },
+      "rewrite": {
+        "planned": 276,
+        "covered": 276,
+        "coverage": 1.0,
+        "correct": 231,
+        "errors": 45,
+        "missing": 0,
+        "correct_over_planned": 0.8369565217391305,
+        "precision": null,
+        "recall": 0.8369565217391305,
+        "f1": null,
+        "accuracy": null,
+        "tn": 0,
+        "fp": 0,
+        "fn": 45,
+        "tp": 231,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            45,
+            231
+          ]
+        ],
+        "fixed": 0,
+        "fixed_fp": 0,
+        "fixed_fn": 0,
+        "new": 42,
+        "new_fp": 0,
+        "new_fn": 42,
+        "error_change": 42,
+        "routed": 52,
+        "routed_fraction": 0.18840579710144928,
+        "context_skips": 0,
+        "potential_calls": 52,
+        "potential_call_fraction": 0.18840579710144928,
+        "available_successes": 52,
+        "success_over_potential_calls": 1.0,
+        "fallback": 0,
+        "fallback_after_guard": 0,
+        "changed_labels": 42,
+        "family": "scam_only",
+        "budget": 0.05,
+        "lower": 0.5,
+        "upper": 0.7829216054303153,
+        "distance_boundary": 0.2829216054303153,
+        "routed_ml_fp": 0,
+        "routed_ml_fn": 0,
+        "oracle_available_fixes": 0,
+        "fixed_per_potential_call": 0.0,
+        "versus_standard": {
+          "f1_delta": null,
+          "recall_delta": -0.15217391304347816,
+          "precision_delta": null,
+          "accuracy_delta": null
+        },
+        "versus_tuned": {
+          "fixed": 0,
+          "fixed_fp": 0,
+          "fixed_fn": 0,
+          "new": 42,
+          "new_fp": 0,
+          "new_fn": 42,
+          "error_change": 42,
+          "f1_delta": null,
+          "recall_delta": -0.15217391304347816,
+          "precision_delta": null,
+          "accuracy_delta": null
+        },
+        "timing": {
+          "historical_statuses": {
+            "success": 52
+          },
+          "new_attempts_with_elapsed_seconds": 50,
+          "new_attempts_elapsed_seconds": 287.6431794556556,
+          "pilot_attempts_with_http_seconds": 2,
+          "pilot_attempts_http_seconds": 15.360429457970895,
+          "missing_attempt_times": 0,
+          "successful_warm_http_samples": 52,
+          "successful_warm_http_mean_seconds": 5.8266727900190745,
+          "successful_warm_http_p50_seconds": 4.854987291502766,
+          "successful_warm_http_p90_seconds": 9.496462916058952,
+          "observed_load_events": 0,
+          "observed_load_p50_seconds": null,
+          "estimated_warm_serial_seconds": 296.3305393703975
+        }
+      }
+    },
+    "scam_only_10pct": {
+      "original": {
+        "planned": 548,
+        "covered": 548,
+        "coverage": 1.0,
+        "correct": 535,
+        "errors": 13,
+        "missing": 0,
+        "correct_over_planned": 0.9762773722627737,
+        "precision": 0.9962264150943396,
+        "recall": 0.9565217391304348,
+        "f1": 0.9759704251386322,
+        "accuracy": 0.9762773722627737,
+        "tn": 271,
+        "fp": 1,
+        "fn": 12,
+        "tp": 264,
+        "confusion_matrix": [
+          [
+            271,
+            1
+          ],
+          [
+            12,
+            264
+          ]
+        ],
+        "fixed": 3,
+        "fixed_fp": 3,
+        "fixed_fn": 0,
+        "new": 11,
+        "new_fp": 0,
+        "new_fn": 11,
+        "error_change": 8,
+        "routed": 55,
+        "routed_fraction": 0.10036496350364964,
+        "context_skips": 2,
+        "potential_calls": 53,
+        "potential_call_fraction": 0.09671532846715329,
+        "available_successes": 50,
+        "success_over_potential_calls": 0.9433962264150944,
+        "fallback": 5,
+        "fallback_after_guard": 3,
+        "changed_labels": 14,
+        "family": "scam_only",
+        "budget": 0.1,
+        "lower": 0.5,
+        "upper": 0.8123069634149815,
+        "distance_boundary": 0.31230696341498154,
+        "routed_ml_fp": 4,
+        "routed_ml_fn": 0,
+        "oracle_available_fixes": 3,
+        "fixed_per_potential_call": 0.05660377358490566,
+        "versus_standard": {
+          "f1_delta": -0.01502056585235878,
+          "recall_delta": -0.03985507246376807,
+          "precision_delta": 0.010563332657063662,
+          "accuracy_delta": -0.014598540145985495
+        },
+        "versus_tuned": {
+          "fixed": 4,
+          "fixed_fp": 4,
+          "fixed_fn": 0,
+          "new": 12,
+          "new_fp": 0,
+          "new_fn": 12,
+          "error_change": 8,
+          "f1_delta": -0.015052914179141563,
+          "recall_delta": -0.04347826086956519,
+          "precision_delta": 0.0140200094003895,
+          "accuracy_delta": -0.014598540145985495
+        },
+        "timing": {
+          "historical_statuses": {
+            "success": 50,
+            "failed": 3
+          },
+          "new_attempts_with_elapsed_seconds": 49,
+          "new_attempts_elapsed_seconds": 434.1555449181469,
+          "pilot_attempts_with_http_seconds": 4,
+          "pilot_attempts_http_seconds": 33.54508091695607,
+          "missing_attempt_times": 0,
+          "successful_warm_http_samples": 50,
+          "successful_warm_http_mean_seconds": 8.376300688311458,
+          "successful_warm_http_p50_seconds": 8.131059291481506,
+          "successful_warm_http_p90_seconds": 12.901729437569156,
+          "observed_load_events": 0,
+          "observed_load_p50_seconds": null,
+          "estimated_warm_serial_seconds": 421.59656354549554
+        }
+      },
+      "rewrite": {
+        "planned": 276,
+        "covered": 276,
+        "coverage": 1.0,
+        "correct": 209,
+        "errors": 67,
+        "missing": 0,
+        "correct_over_planned": 0.7572463768115942,
+        "precision": null,
+        "recall": 0.7572463768115942,
+        "f1": null,
+        "accuracy": null,
+        "tn": 0,
+        "fp": 0,
+        "fn": 67,
+        "tp": 209,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            67,
+            209
+          ]
+        ],
+        "fixed": 0,
+        "fixed_fp": 0,
+        "fixed_fn": 0,
+        "new": 64,
+        "new_fp": 0,
+        "new_fn": 64,
+        "error_change": 64,
+        "routed": 81,
+        "routed_fraction": 0.29347826086956524,
+        "context_skips": 0,
+        "potential_calls": 81,
+        "potential_call_fraction": 0.29347826086956524,
+        "available_successes": 81,
+        "success_over_potential_calls": 1.0,
+        "fallback": 0,
+        "fallback_after_guard": 0,
+        "changed_labels": 64,
+        "family": "scam_only",
+        "budget": 0.1,
+        "lower": 0.5,
+        "upper": 0.8123069634149815,
+        "distance_boundary": 0.31230696341498154,
+        "routed_ml_fp": 0,
+        "routed_ml_fn": 0,
+        "oracle_available_fixes": 0,
+        "fixed_per_potential_call": 0.0,
+        "versus_standard": {
+          "f1_delta": null,
+          "recall_delta": -0.2318840579710144,
+          "precision_delta": null,
+          "accuracy_delta": null
+        },
+        "versus_tuned": {
+          "fixed": 0,
+          "fixed_fp": 0,
+          "fixed_fn": 0,
+          "new": 64,
+          "new_fp": 0,
+          "new_fn": 64,
+          "error_change": 64,
+          "f1_delta": null,
+          "recall_delta": -0.2318840579710144,
+          "precision_delta": null,
+          "accuracy_delta": null
+        },
+        "timing": {
+          "historical_statuses": {
+            "success": 81
+          },
+          "new_attempts_with_elapsed_seconds": 78,
+          "new_attempts_elapsed_seconds": 444.4595284574898,
+          "pilot_attempts_with_http_seconds": 3,
+          "pilot_attempts_http_seconds": 19.23235070798546,
+          "missing_attempt_times": 0,
+          "successful_warm_http_samples": 81,
+          "successful_warm_http_mean_seconds": 5.724264736563243,
+          "successful_warm_http_p50_seconds": 4.6779671660624444,
+          "successful_warm_http_p90_seconds": 8.934985541040078,
+          "observed_load_events": 0,
+          "observed_load_p50_seconds": null,
+          "estimated_warm_serial_seconds": 461.59180171158073
+        }
+      }
+    },
+    "scam_only_20pct": {
+      "original": {
+        "planned": 548,
+        "covered": 548,
+        "coverage": 1.0,
+        "correct": 526,
+        "errors": 22,
+        "missing": 0,
+        "correct_over_planned": 0.9598540145985401,
+        "precision": 0.99609375,
+        "recall": 0.9239130434782609,
+        "f1": 0.9586466165413534,
+        "accuracy": 0.9598540145985401,
+        "tn": 271,
+        "fp": 1,
+        "fn": 21,
+        "tp": 255,
+        "confusion_matrix": [
+          [
+            271,
+            1
+          ],
+          [
+            21,
+            255
+          ]
+        ],
+        "fixed": 3,
+        "fixed_fp": 3,
+        "fixed_fn": 0,
+        "new": 20,
+        "new_fp": 0,
+        "new_fn": 20,
+        "error_change": 17,
+        "routed": 110,
+        "routed_fraction": 0.20072992700729927,
+        "context_skips": 3,
+        "potential_calls": 107,
+        "potential_call_fraction": 0.19525547445255476,
+        "available_successes": 103,
+        "success_over_potential_calls": 0.9626168224299065,
+        "fallback": 7,
+        "fallback_after_guard": 4,
+        "changed_labels": 23,
+        "family": "scam_only",
+        "budget": 0.2,
+        "lower": 0.5,
+        "upper": 0.8638214968757805,
+        "distance_boundary": 0.36382149687578047,
+        "routed_ml_fp": 4,
+        "routed_ml_fn": 0,
+        "oracle_available_fixes": 3,
+        "fixed_per_potential_call": 0.028037383177570093,
+        "versus_standard": {
+          "f1_delta": -0.03234437444963756,
+          "recall_delta": -0.07246376811594202,
+          "precision_delta": 0.010430667562724039,
+          "accuracy_delta": -0.031021897810219023
+        },
+        "versus_tuned": {
+          "fixed": 4,
+          "fixed_fp": 4,
+          "fixed_fn": 0,
+          "new": 21,
+          "new_fp": 0,
+          "new_fn": 21,
+          "error_change": 17,
+          "f1_delta": -0.03237672277642034,
+          "recall_delta": -0.07608695652173914,
+          "precision_delta": 0.013887344306049876,
+          "accuracy_delta": -0.031021897810219023
+        },
+        "timing": {
+          "historical_statuses": {
+            "success": 103,
+            "failed": 4
+          },
+          "new_attempts_with_elapsed_seconds": 102,
+          "new_attempts_elapsed_seconds": 931.0263467541663,
+          "pilot_attempts_with_http_seconds": 5,
+          "pilot_attempts_http_seconds": 37.857439666986465,
+          "missing_attempt_times": 0,
+          "successful_warm_http_samples": 103,
+          "successful_warm_http_mean_seconds": 8.785026779128193,
+          "successful_warm_http_p50_seconds": 8.643905958044343,
+          "successful_warm_http_p90_seconds": 12.8662430168828,
+          "observed_load_events": 0,
+          "observed_load_p50_seconds": null,
+          "estimated_warm_serial_seconds": 851.147779233359
+        }
+      },
+      "rewrite": {
+        "planned": 276,
+        "covered": 276,
+        "coverage": 1.0,
+        "correct": 166,
+        "errors": 110,
+        "missing": 0,
+        "correct_over_planned": 0.6014492753623188,
+        "precision": null,
+        "recall": 0.6014492753623188,
+        "f1": null,
+        "accuracy": null,
+        "tn": 0,
+        "fp": 0,
+        "fn": 110,
+        "tp": 166,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            110,
+            166
+          ]
+        ],
+        "fixed": 0,
+        "fixed_fp": 0,
+        "fixed_fn": 0,
+        "new": 107,
+        "new_fp": 0,
+        "new_fn": 107,
+        "error_change": 107,
+        "routed": 133,
+        "routed_fraction": 0.48188405797101447,
+        "context_skips": 0,
+        "potential_calls": 133,
+        "potential_call_fraction": 0.48188405797101447,
+        "available_successes": 133,
+        "success_over_potential_calls": 1.0,
+        "fallback": 0,
+        "fallback_after_guard": 0,
+        "changed_labels": 107,
+        "family": "scam_only",
+        "budget": 0.2,
+        "lower": 0.5,
+        "upper": 0.8638214968757805,
+        "distance_boundary": 0.36382149687578047,
+        "routed_ml_fp": 0,
+        "routed_ml_fn": 0,
+        "oracle_available_fixes": 0,
+        "fixed_per_potential_call": 0.0,
+        "versus_standard": {
+          "f1_delta": null,
+          "recall_delta": -0.3876811594202898,
+          "precision_delta": null,
+          "accuracy_delta": null
+        },
+        "versus_tuned": {
+          "fixed": 0,
+          "fixed_fp": 0,
+          "fixed_fn": 0,
+          "new": 107,
+          "new_fp": 0,
+          "new_fn": 107,
+          "error_change": 107,
+          "f1_delta": null,
+          "recall_delta": -0.3876811594202898,
+          "precision_delta": null,
+          "accuracy_delta": null
+        },
+        "timing": {
+          "historical_statuses": {
+            "success": 133
+          },
+          "new_attempts_with_elapsed_seconds": 128,
+          "new_attempts_elapsed_seconds": 723.3612222900847,
+          "pilot_attempts_with_http_seconds": 5,
+          "pilot_attempts_http_seconds": 32.96324375004042,
+          "missing_attempt_times": 0,
+          "successful_warm_http_samples": 133,
+          "successful_warm_http_mean_seconds": 5.686295077035771,
+          "successful_warm_http_p50_seconds": 4.699854000005871,
+          "successful_warm_http_p90_seconds": 9.429178999830036,
+          "observed_load_events": 0,
+          "observed_load_p50_seconds": null,
+          "estimated_warm_serial_seconds": 757.9223410819783
+        }
+      }
+    }
+  },
+  "matched_llm_successes": {
+    "original": {
+      "ml_0.50": {
+        "planned": 500,
+        "covered": 500,
+        "coverage": 1.0,
+        "correct": 495,
+        "errors": 5,
+        "missing": 0,
+        "correct_over_planned": 0.99,
+        "precision": 0.9849056603773585,
+        "recall": 0.9961832061068703,
+        "f1": 0.9905123339658444,
+        "accuracy": 0.99,
+        "tn": 234,
+        "fp": 4,
+        "fn": 1,
+        "tp": 261,
+        "confusion_matrix": [
+          [
+            234,
+            4
+          ],
+          [
+            1,
+            261
+          ]
+        ]
+      },
+      "ml_tuned": {
+        "planned": 500,
+        "covered": 500,
+        "coverage": 1.0,
+        "correct": 495,
+        "errors": 5,
+        "missing": 0,
+        "correct_over_planned": 0.99,
+        "precision": 0.9812734082397003,
+        "recall": 1.0,
+        "f1": 0.9905482041587902,
+        "accuracy": 0.99,
+        "tn": 233,
+        "fp": 5,
+        "fn": 0,
+        "tp": 262,
+        "confusion_matrix": [
+          [
+            233,
+            5
+          ],
+          [
+            0,
+            262
+          ]
+        ]
+      },
+      "llm_only": {
+        "planned": 500,
+        "covered": 500,
+        "coverage": 1.0,
+        "correct": 442,
+        "errors": 58,
+        "missing": 0,
+        "correct_over_planned": 0.884,
+        "precision": 0.9285714285714286,
+        "recall": 0.8435114503816794,
+        "f1": 0.884,
+        "accuracy": 0.884,
+        "tn": 221,
+        "fp": 17,
+        "fn": 41,
+        "tp": 221,
+        "confusion_matrix": [
+          [
+            221,
+            17
+          ],
+          [
+            41,
+            221
+          ]
+        ]
+      }
+    },
+    "rewrite": {
+      "ml_0.50": {
+        "planned": 276,
+        "covered": 276,
+        "coverage": 1.0,
+        "correct": 273,
+        "errors": 3,
+        "missing": 0,
+        "correct_over_planned": 0.9891304347826086,
+        "precision": null,
+        "recall": 0.9891304347826086,
+        "f1": null,
+        "accuracy": null,
+        "tn": 0,
+        "fp": 0,
+        "fn": 3,
+        "tp": 273,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            3,
+            273
+          ]
+        ]
+      },
+      "ml_tuned": {
+        "planned": 276,
+        "covered": 276,
+        "coverage": 1.0,
+        "correct": 273,
+        "errors": 3,
+        "missing": 0,
+        "correct_over_planned": 0.9891304347826086,
+        "precision": null,
+        "recall": 0.9891304347826086,
+        "f1": null,
+        "accuracy": null,
+        "tn": 0,
+        "fp": 0,
+        "fn": 3,
+        "tp": 273,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            3,
+            273
+          ]
+        ]
+      },
+      "llm_only": {
+        "planned": 276,
+        "covered": 276,
+        "coverage": 1.0,
+        "correct": 55,
+        "errors": 221,
+        "missing": 0,
+        "correct_over_planned": 0.19927536231884058,
+        "precision": null,
+        "recall": 0.19927536231884058,
+        "f1": null,
+        "accuracy": null,
+        "tn": 0,
+        "fp": 0,
+        "fn": 221,
+        "tp": 55,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            221,
+            55
+          ]
+        ]
+      }
+    }
+  },
+  "paired_transitions": {
+    "ml_0.50": {
+      "1_to_1": 272,
+      "1_to_0": 3,
+      "0_to_1": 1,
+      "0_to_0": 0,
+      "incomplete": 0
+    },
+    "ml_tuned": {
+      "1_to_1": 273,
+      "1_to_0": 3,
+      "0_to_1": 0,
+      "0_to_0": 0,
+      "incomplete": 0
+    },
+    "llm_only": {
+      "1_to_1": 54,
+      "1_to_0": 167,
+      "0_to_1": 0,
+      "0_to_0": 41,
+      "incomplete": 14
+    },
+    "oracle": {
+      "1_to_1": 273,
+      "1_to_0": 3,
+      "0_to_1": 0,
+      "0_to_0": 0,
+      "incomplete": 0
+    },
+    "symmetric_5pct": {
+      "1_to_1": 255,
+      "1_to_0": 17,
+      "0_to_1": 2,
+      "0_to_0": 2,
+      "incomplete": 0
+    },
+    "symmetric_10pct": {
+      "1_to_1": 238,
+      "1_to_0": 34,
+      "0_to_1": 0,
+      "0_to_0": 4,
+      "incomplete": 0
+    },
+    "symmetric_20pct": {
+      "1_to_1": 205,
+      "1_to_0": 60,
+      "0_to_1": 5,
+      "0_to_0": 6,
+      "incomplete": 0
+    },
+    "non_scam_only_5pct": {
+      "1_to_1": 273,
+      "1_to_0": 3,
+      "0_to_1": 0,
+      "0_to_0": 0,
+      "incomplete": 0
+    },
+    "non_scam_only_10pct": {
+      "1_to_1": 273,
+      "1_to_0": 3,
+      "0_to_1": 0,
+      "0_to_0": 0,
+      "incomplete": 0
+    },
+    "non_scam_only_20pct": {
+      "1_to_1": 273,
+      "1_to_0": 3,
+      "0_to_1": 0,
+      "0_to_0": 0,
+      "incomplete": 0
+    },
+    "scam_only_5pct": {
+      "1_to_1": 228,
+      "1_to_0": 41,
+      "0_to_1": 3,
+      "0_to_0": 4,
+      "incomplete": 0
+    },
+    "scam_only_10pct": {
+      "1_to_1": 203,
+      "1_to_0": 61,
+      "0_to_1": 6,
+      "0_to_0": 6,
+      "incomplete": 0
+    },
+    "scam_only_20pct": {
+      "1_to_1": 157,
+      "1_to_0": 98,
+      "0_to_1": 9,
+      "0_to_0": 12,
+      "incomplete": 0
+    }
+  },
+  "ml_batch_timing_seconds": {
+    "classifier_load_seconds": 0.23980525007937104,
+    "original_batch_predict_seconds": 0.1361719589913264,
+    "rewrite_batch_predict_seconds": 0.026205374975688756
+  },
+  "timing_reference_by_subset": {
+    "original": {
+      "historical_statuses": {
+        "success": 500,
+        "interrupted": 2,
+        "failed": 12
+      },
+      "new_attempts_with_elapsed_seconds": 490,
+      "new_attempts_elapsed_seconds": 4000.3222559611313,
+      "pilot_attempts_with_http_seconds": 22,
+      "pilot_attempts_http_seconds": 181.49080770544242,
+      "missing_attempt_times": 2,
+      "successful_warm_http_samples": 496,
+      "successful_warm_http_mean_seconds": 7.9546521423678405,
+      "successful_warm_http_p50_seconds": 7.807738228992093,
+      "successful_warm_http_p90_seconds": 11.834382125060074,
+      "observed_load_events": 4,
+      "observed_load_p50_seconds": 2.68592475
+    },
+    "rewrite": {
+      "historical_statuses": {
+        "success": 276
+      },
+      "new_attempts_with_elapsed_seconds": 264,
+      "new_attempts_elapsed_seconds": 1497.7309710023692,
+      "pilot_attempts_with_http_seconds": 12,
+      "pilot_attempts_http_seconds": 76.48412320902571,
+      "missing_attempt_times": 0,
+      "successful_warm_http_samples": 274,
+      "successful_warm_http_mean_seconds": 5.698664218661491,
+      "successful_warm_http_p50_seconds": 4.989395999989938,
+      "successful_warm_http_p90_seconds": 9.098157204524615,
+      "observed_load_events": 2,
+      "observed_load_p50_seconds": 1.0532296460000001
+    }
+  },
+  "timing_notes": "Successful HTTP latency with recorded load <= 0.5 s is a warm-call proxy. Warm estimates multiply potential calls by the subset warm mean. Cold startup, failures and queue time are excluded from that estimate. Historical new series elapsed time and pilot HTTP time are kept separate.",
+  "oracle_notes": "The oracle uses the true label to pick a correct cached LLM answer or keep ML at 0.5. It cannot obtain a new answer or fix a shared error.",
+  "limitations": [
+    "Comparisons and threshold selection use the same Validation.",
+    "Only positive originals have paired rewrites.",
+    "Unavailable responses cause fallback. There were no new LLM requests."
+  ]
+}
