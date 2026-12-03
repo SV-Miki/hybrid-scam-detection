@@ -30,6 +30,15 @@ jobs:
           --health-retries 10
 
     steps:
+      - name: Free disk space on GitHub-hosted Linux
+        if: ${{ runner.environment == 'github-hosted' && runner.os == 'Linux' }}
+        run: |
+          echo "Disk space before cleanup"
+          df -h
+          sudo rm -rf -- /usr/local/lib/android/sdk /usr/share/dotnet/sdk
+          echo "Disk space after cleanup"
+          df -h
+
       - name: Checkout
         uses: actions/checkout@v6
         with:
@@ -41,13 +50,17 @@ jobs:
           python-version: "3.12.3"
 
       - name: Install Poetry
-        run: python -m pip install poetry==2.2.1
+        run: python -m pip install --no-cache-dir poetry==2.2.1
 
       - name: Check lock file
         run: poetry check --lock
 
       - name: Install dependencies
-        run: poetry install --with research,dev --no-interaction
+        run: poetry --no-cache install --with research,dev --no-interaction
+
+      - name: Report disk space after dependency installation
+        if: ${{ !cancelled() }}
+        run: df -h
 
       - name: Check installed dependencies
         run: poetry run python -m pip check
